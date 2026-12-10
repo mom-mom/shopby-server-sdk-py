@@ -164,6 +164,7 @@ class ShopbyServerProductsApiClient(ShopbyServerApiClient):
         # Other
         custom_property_value_nos: str | None = None,
         admin_no: int | None = None,
+        partner_nos: list[int] | None = None,
     ) -> ProductSearchV2Response:
         """
         상품 검색하기 version 2.0 (검색엔진)
@@ -185,7 +186,8 @@ class ShopbyServerProductsApiClient(ShopbyServerApiClient):
             soldout_place_end: 품절상품 뒤로 배치 여부 (default: false)
             display_category_nos: 전시 카테고리 번호(여러개 일 경우 콤마 구분)
             display_brand_nos: 전시 브랜드 번호(여러개 일 경우 콤마 구분)
-            partner_no: 파트너 번호(상품 공급업체 번호)
+            partner_no: 파트너 번호(상품 공급업체 번호). 현행 스펙에서는 partner_nos 로 대체됨
+            partner_nos: 파트너 번호 목록 (콤마로 join 해 전송)
             page_number: 페이지 번호 (default: 1)
             page_size: 한 페이지당 노출 수 (최대 100)
             search_after: 검색 기준 값(lastId) - keySet search 용
@@ -253,6 +255,8 @@ class ShopbyServerProductsApiClient(ShopbyServerApiClient):
                 params["displayBrandNos"] = display_brand_nos
             if partner_no is not None:
                 params["partnerNo"] = partner_no
+            if partner_nos is not None:
+                params["partnerNos"] = ",".join(str(no) for no in partner_nos)
 
             # Pagination
             if page_number is not None:
@@ -494,11 +498,18 @@ class ShopbyServerProductsApiClient(ShopbyServerApiClient):
     # ------------------------------------------------------------------
     #  브랜드 (Brand)
     # ------------------------------------------------------------------
-    async def get_brands(self) -> list[BrandTreeItem]:
-        """브랜드 전체 조회하기 (트리 구조, version 2.0)"""
+    async def get_brands(self, including_extra_info: bool | None = None) -> list[BrandTreeItem]:
+        """브랜드 전체 조회하기 (트리 구조, version 2.0)
+
+        Args:
+            including_extra_info: True 면 응답에 브랜드 추가 설명(extraInfo)을 포함한다 (기본 false → null)
+        """
         async with httpx.AsyncClient(base_url=self.base_url, headers=self.common_header) as client:
             headers = {"version": "2.0"}
-            resp = await client.get("/brands", headers=headers)
+            params: dict[str, str] = {}
+            if including_extra_info is not None:
+                params["includingExtraInfo"] = str(including_extra_info).lower()
+            resp = await client.get("/brands", headers=headers, params=params)
             return self.handle_resp(resp, list[BrandTreeItem])
 
     async def get_brand_detail(self, display_brand_no: int) -> BrandDetailResponse:

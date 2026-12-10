@@ -6,15 +6,16 @@ from pydantic import Field
 
 from shopby_sdk.base.dto import BaseDto
 from shopby_sdk.base.kst import KstDatetime
+from shopby_sdk.base.open_enum import UnknownEnumValue
 
 
 # ------------------------------------
 #  Literal 타입 별칭 (Enum)
 # ------------------------------------
-SettlementPeriodType = Literal["DAY", "WEEK", "MONTH"]
+SettlementPeriodType = Literal["DAY", "WEEK", "MONTH"] | UnknownEnumValue
 """정산 유형 - DAY: 일 정산, WEEK: 주 정산, MONTH: 월 정산"""
 
-SettlementHolidayType = Literal["TOMORROW", "YESTERDAY"]
+SettlementHolidayType = Literal["TOMORROW", "YESTERDAY"] | UnknownEnumValue
 """정산 타입 - TOMORROW: 익일, YESTERDAY: 전일"""
 
 SettlementDayOfWeek = Literal[
@@ -25,7 +26,7 @@ SettlementDayOfWeek = Literal[
     "FRIDAY",
     "SATURDAY",
     "SUNDAY",
-]
+] | UnknownEnumValue
 """정산 요일"""
 
 SellerTaxationType = Literal[
@@ -35,15 +36,15 @@ SellerTaxationType = Literal[
     "CORPORATION",
     "FREE_CORPORATION",
     "ETC",
-]
+] | UnknownEnumValue
 """과세 형태 - NORMAL: 일반과세자, SIMPLE: 간이과세자, VAT_FREE: 부가세 면세사업자,
 CORPORATION: 법인사업자, FREE_CORPORATION: 면세법인사업자, ETC: 기타"""
 
-ContractStatusUpdateType = Literal["APPROVAL", "DISAPPROVAL", "SUSPEND", "UNSUSPEND"]
+ContractStatusUpdateType = Literal["APPROVAL", "DISAPPROVAL", "SUSPEND", "UNSUSPEND"] | UnknownEnumValue
 """계약 상태 변경 - APPROVAL: 계약 동의, DISAPPROVAL: 계약 반려,
 SUSPEND: 계약 일시정지, UNSUSPEND: 계약 일시정지 해제"""
 
-ContractType = Literal["ELECTRONIC", "HANDWRITING"]
+ContractType = Literal["ELECTRONIC", "HANDWRITING"] | UnknownEnumValue
 """거래 유형 - ELECTRONIC: 전자계약, HANDWRITING: 수기계약"""
 
 AdminStatus = Literal[
@@ -53,22 +54,22 @@ AdminStatus = Literal[
     "DELETE",
     "LOCKED",
     "DORMANT",
-]
+] | UnknownEnumValue
 """어드민 상태 - WAITING: 등록대기, INVESTIGATION: 검토중, ACTIVE: 등록완료,
 DELETE: 삭제, LOCKED: 로그인 잠금, DORMANT: 휴면"""
 
-AdminRole = Literal["MASTER", "NORMAL"]
+AdminRole = Literal["MASTER", "NORMAL"] | UnknownEnumValue
 """어드민 권한 - MASTER: 마스터, NORMAL: 일반"""
 
-AdminType = Literal["PLATFORM", "SERVICE", "PARTNER", "SHOPBY", "DEVELOPER"]
+AdminType = Literal["PLATFORM", "SERVICE", "PARTNER", "SHOPBY", "DEVELOPER"] | UnknownEnumValue
 """어드민 타입 - PLATFORM: 플랫폼 어드민, SERVICE: 서비스 어드민,
 PARTNER: 파트너 어드민, SHOPBY: 샵바이 어드민, DEVELOPER: 개발자"""
 
-PartnerType = Literal["NORMAL", "MALLDELIVERY", "DELIVERY", "SHOPBY"]
+PartnerType = Literal["NORMAL", "MALLDELIVERY", "DELIVERY", "SHOPBY"] | UnknownEnumValue
 """파트너 유형 - NORMAL: 일반, MALLDELIVERY: 배송파트너(deprecated),
 DELIVERY: 배송파트너, SHOPBY: 샵바이 파트너"""
 
-PartnerStatus = Literal["WAITING", "INVESTIGATION", "ACTIVE"]
+PartnerStatus = Literal["WAITING", "INVESTIGATION", "ACTIVE"] | UnknownEnumValue
 """파트너 상태 - WAITING: 등록대기, INVESTIGATION: 검토중, ACTIVE: 등록완료"""
 
 BankCode = Literal[
@@ -131,7 +132,7 @@ BankCode = Literal[
     "UFJ",
     "SMBC",
     "RESONA",
-]
+] | UnknownEnumValue
 """은행 코드"""
 
 ProductAuthorityType = Literal[
@@ -139,7 +140,7 @@ ProductAuthorityType = Literal[
     "MODIFY_PRODUCT",
     "SELL_SETTING",
     "DISPLAY_SETTING",
-]
+] | UnknownEnumValue
 """운영그룹 권한타입 - REGISTER_PRODUCT: 상품 등록, MODIFY_PRODUCT: 상품 수정,
 SELL_SETTING: 판매설정, DISPLAY_SETTING: 전시설정"""
 
@@ -213,7 +214,7 @@ ProductAuditType = Literal[
     "DELIVERY_TEMPLATE_NO",
     "DELIVERY_CUSTOMER_INFO",
     "PROP_NO_VALUE_MAP",
-]
+] | UnknownEnumValue
 """운영그룹 심사항목 타입 (상품 등록/수정 시 심사 대상 필드)"""
 
 
@@ -608,6 +609,9 @@ class ContractedPartner(BaseDto):
 class PartnerBusiness(BaseDto):
     """파트너 사업자 정보 (조회)"""
 
+    ecommerce_business_code: str | None = Field(
+        None, description="관세청 전자상거래업자 부호 (하이픈 표기, 예: K-26-000074)"
+    )
     condition: str | None = Field(None, description="업태")
     registration_no: str | None = Field(None, description="사업자 등록번호")
     type: str | None = Field(None, description="업종")

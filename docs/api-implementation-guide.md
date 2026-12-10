@@ -220,7 +220,7 @@ uv run --env-file .env.local python scripts/{script_name}.py <test_value>
   - 번호(No), 개수(Cnt), 순서(Order) 등 → `int`
   - 가격(Price), 금액(Amt), 비율(Rate) 등 → `float`
   - description과 example을 보고 판단
-- OpenAPI `type: string` + Enum → Python `Literal["A", "B"]`
+- OpenAPI `type: string` + Enum → Python `Literal["A", "B"] | UnknownEnumValue` (아래 "응답 Enum 허용" 참고)
 - OpenAPI `type: array` → Python `list[...]`
 - OpenAPI `nullable` → Python `| None`
 - **Datetime/Date 필드**: Shopby API는 timezone 명시가 없으면 KST 사용
@@ -286,6 +286,27 @@ async def get_orders(
 - IDE 자동완성 지원
 - 타입 검사로 오타 방지
 - API 스펙 변경 시 한 곳만 수정
+
+#### ⭐ 응답 Enum 허용 — `Literal[...] | UnknownEnumValue` (중요!)
+
+샵바이는 기존 enum 필드에 값을 예고 없이 추가한다. `Literal[...]` 만으로 선언하면 **값 하나 때문에
+응답 전체가 ValidationError** 로 떨어진다(v1.2.1 `SOLD_OUT`/`SOLDOUT` 사고). 그래서 models 의 모든
+문자열 enum 은 `UnknownEnumValue` 를 붙여 선언한다.
+
+```python
+from shopby_sdk.base.open_enum import UnknownEnumValue
+
+PayType = Literal["CREDIT_CARD", "ACCOUNT", ...] | UnknownEnumValue
+"""결제수단"""
+
+class Foo(BaseDto):
+    status: Literal["A", "B"] | UnknownEnumValue | None = Field(None, description="...")
+```
+
+- 선언된 값은 그냥 `str`, 미선언 값만 `UnknownEnumValue`(`str` 하위 클래스)로 들어온다.
+- 처음 보는 값은 프로세스당 한 번 `shopby_sdk.base.open_enum` 로거에 WARNING → 값 추가 신호.
+- 스펙 enum 이 실응답과 다를 수 있다(예: 옵션 saleType 스펙 `SOLD_OUT`, 실응답 `SOLDOUT`). 가능하면 실응답으로 확인한다.
+- client.py 메서드 시그니처의 인라인 `Literal` (요청 전용)은 그대로 둔다.
 
 #### ⭐ Comma-Separated 파라미터 처리 (중요!)
 

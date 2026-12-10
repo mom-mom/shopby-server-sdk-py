@@ -6,6 +6,7 @@
 from typing import Literal
 
 from shopby_sdk.base.dto import BaseDto
+from shopby_sdk.base.open_enum import UnknownEnumValue
 
 DeliveryConditionType = Literal[
     "FREE",
@@ -15,9 +16,9 @@ DeliveryConditionType = Literal[
     "PRICE_FEE",
     "QUANTITY_FEE",
     "WEIGHT_FEE",
-]
-DeliveryType = Literal["PARCEL_DELIVERY", "DIRECT_DELIVERY"]
-ShippingAreaType = Literal["PARTNER_SHIPPING_AREA", "MALL_SHIPPING_AREA"]
+] | UnknownEnumValue
+DeliveryType = Literal["PARCEL_DELIVERY", "DIRECT_DELIVERY"] | UnknownEnumValue
+ShippingAreaType = Literal["PARTNER_SHIPPING_AREA", "MALL_SHIPPING_AREA"] | UnknownEnumValue
 
 
 class RemoteDeliveryAreaFee(BaseDto):
@@ -40,7 +41,7 @@ class ReturnWarehouse(BaseDto):
 
     warehouse_no: int | None = None
     warehouse_name: str | None = None
-    warehouse_address_type: Literal["ADDRESS", "SUBSTITUTION"] | None = None
+    warehouse_address_type: Literal["ADDRESS", "SUBSTITUTION"] | UnknownEnumValue | None = None
     partner_no: int | None = None
     country_cd: str | None = None
     zip_cd: str | None = None

@@ -6,6 +6,7 @@ from pydantic import Field
 
 from shopby_sdk.base.dto import BaseDto
 from shopby_sdk.base.kst import KstDate, KstDatetime
+from shopby_sdk.base.open_enum import UnknownEnumValue
 
 from .base import MemberGradeDisplayInfo, MemberGroupDisplayInfo, PlatformDisplayInfo
 
@@ -22,7 +23,7 @@ class ListSearchCartInfo(BaseDto):
 class Commission(BaseDto):
     """수수료 정보"""
 
-    type: Literal["PRODUCT", "CATEGORY", "PARTNER", "PURCHASE_PRICE"] = Field(..., description="판매수수료타입")
+    type: Literal["PRODUCT", "CATEGORY", "PARTNER", "PURCHASE_PRICE"] | UnknownEnumValue = Field(..., description="판매수수료타입")
     rate: float = Field(..., description="수수료율")
 
 
@@ -43,7 +44,7 @@ class CategoryInfo(BaseDto):
 class SalePeriod(BaseDto):
     """판매 기간"""
 
-    period_type: Literal["REGULAR", "PERIOD"] = Field(..., description="판매기간설정")
+    period_type: Literal["REGULAR", "PERIOD"] | UnknownEnumValue = Field(..., description="판매기간설정")
     start_ymdt: KstDatetime = Field(..., description="판매 시작 시간")
     end_ymdt: KstDatetime = Field(..., description="판매 종료 시간")
 
@@ -51,7 +52,7 @@ class SalePeriod(BaseDto):
 class SaleInfo(BaseDto):
     """판매 정보"""
 
-    sale_method_type: Literal["PURCHASE", "CONSIGNMENT"] = Field(..., description="판매방식")
+    sale_method_type: Literal["PURCHASE", "CONSIGNMENT"] | UnknownEnumValue = Field(..., description="판매방식")
     sale_period: SalePeriod = Field(..., description="판매기간")
     sale_status_type: str = Field(..., description="판매상태")
     sale_setting_status_type: str = Field(..., description="판매 설정 상태")
@@ -62,7 +63,7 @@ class SaleInfo(BaseDto):
 class ImmediateDiscount(BaseDto):
     """즉시할인 정보 (리스트 검색용)"""
 
-    unit_type: Literal["AMOUNT", "PERCENT"] = Field(..., description="즉시할인 단위")
+    unit_type: Literal["AMOUNT", "PERCENT"] | UnknownEnumValue = Field(..., description="즉시할인 단위")
     amount: float = Field(..., description="즉시할인 양")
     period_yn: str = Field(..., description="즉시할인 기간설정 여부")
     start_ymdt: KstDatetime | None = Field(None, description="즉시할인 시작 시간")
@@ -135,7 +136,7 @@ class ProductOptionDetail(BaseDto):
     mall_product_no: int = Field(..., description="상품 번호")
     mall_no: int = Field(..., description="쇼핑몰 번호")
     stock_no: int = Field(..., description="옵션 재고 번호")
-    option_type: Literal["COMBINATION", "DEFAULT", "MAPPING", "REQUIRED"] = Field(..., description="옵션 타입")
+    option_type: Literal["COMBINATION", "DEFAULT", "MAPPING", "REQUIRED"] | UnknownEnumValue = Field(..., description="옵션 타입")
     option_name: str = Field(..., description="옵션 이름")
     option_value: str = Field(..., description="옵션 값")
     option_price: float = Field(..., description="옵션 가격")
@@ -235,12 +236,12 @@ class ProductListItem(BaseDto):
     brand_name: str | None = Field(None, description="브랜드 명")
 
     # 상품 타입
-    group_type: Literal["DELIVERY", "SERVICE"] = Field(..., description="상품군")
-    class_type: Literal["DEFAULT", "EVENT", "OFFLINE", "RENTAL"] = Field(..., description="상품 유형")
+    group_type: Literal["DELIVERY", "SERVICE"] | UnknownEnumValue = Field(..., description="상품군")
+    class_type: Literal["DEFAULT", "EVENT", "OFFLINE", "RENTAL"] | UnknownEnumValue = Field(..., description="상품 유형")
 
     # 옵션
     has_option: bool = Field(..., description="옵션 유무")
-    option_type: Literal["COMBINATION", "DEFAULT", "MAPPING", "REQUIRED"] = Field(..., description="옵션 타입")
+    option_type: Literal["COMBINATION", "DEFAULT", "MAPPING", "REQUIRED"] | UnknownEnumValue = Field(..., description="옵션 타입")
     use_customer_demand: bool = Field(..., description="구매자 작성형 옵션 사용 여부")
     options: list[ProductOptionDetail] = Field(default_factory=list, description="옵션 정보")
     customer_demands: list[CustomerDemand] = Field(default_factory=list, description="구매자 작성형 옵션")

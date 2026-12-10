@@ -6,15 +6,16 @@ from pydantic import Field
 
 from shopby_sdk.base.dto import BaseDto
 from shopby_sdk.base.kst import KstDatetime
+from shopby_sdk.base.open_enum import UnknownEnumValue
 
 
 # ------------------------------------
 #  Literal 타입 별칭 (Enum)
 # ------------------------------------
-ShippingAreaType = Literal["MALL_SHIPPING_AREA", "PARTNER_SHIPPING_AREA"]
+ShippingAreaType = Literal["MALL_SHIPPING_AREA", "PARTNER_SHIPPING_AREA"] | UnknownEnumValue
 """배송 구분 (MALL_SHIPPING_AREA: 쇼핑몰 배송, PARTNER_SHIPPING_AREA: 파트너사 배송)"""
 
-GroupDeliveryAmtType = Literal["MAXIMUM_SELECTED", "MINIMUM_SELECTED"]
+GroupDeliveryAmtType = Literal["MAXIMUM_SELECTED", "MINIMUM_SELECTED"] | UnknownEnumValue
 """배송비 템플릿 그룹 선택 유형 (MAXIMUM_SELECTED: 최대부과, MINIMUM_SELECTED: 최소부과)"""
 
 DeliveryConditionType = Literal[
@@ -25,12 +26,12 @@ DeliveryConditionType = Literal[
     "PRICE_FEE",
     "QUANTITY_FEE",
     "WEIGHT_FEE",
-]
+] | UnknownEnumValue
 """배송비 유형 (FREE: 무료, CONDITIONAL: 조건부 무료, FIXED_FEE: 유료(고정 배송비),
 QUANTITY_PROPOSITIONAL_FEE: 수량 비례, PRICE_FEE: 금액별 차등, QUANTITY_FEE: 수량별 차등,
 WEIGHT_FEE: 중량별 차등)"""
 
-DeliveryType = Literal["PARCEL_DELIVERY", "DIRECT_DELIVERY"]
+DeliveryType = Literal["PARCEL_DELIVERY", "DIRECT_DELIVERY"] | UnknownEnumValue
 """배송 방법 (PARCEL_DELIVERY: 택배/등기/소포, DIRECT_DELIVERY: 직접배송(화물배달))"""
 
 DeliveryCompanyType = Literal[
@@ -90,7 +91,7 @@ DeliveryCompanyType = Literal[
     "EXMATE",
     "WINION_LOGIS",
     "ETC",
-]
+] | UnknownEnumValue
 """배송 회사 (택배사 코드)"""
 
 CountryCode = Literal[
@@ -125,7 +126,7 @@ CountryCode = Literal[
     "SJ", "SZ", "SY", "TJ", "TZ", "TG", "TK", "TO",
     "TT", "TN", "TM", "TC", "TV", "VI", "UG", "UA",
     "UZ", "VU", "VA", "VE", "WF", "EH", "ZM", "ZW",
-]
+] | UnknownEnumValue
 """국가코드 (ISO 기반 Shopby 국가코드)"""
 
 

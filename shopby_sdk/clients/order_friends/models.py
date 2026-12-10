@@ -8,11 +8,12 @@ from typing import Literal
 from pydantic import Field
 
 from shopby_sdk.base.dto import BaseDto
+from shopby_sdk.base.open_enum import UnknownEnumValue
 
 # ------------------------------------
 #  Literal 타입 별칭
 # ------------------------------------
-CsType = Literal["PAY", "PRODUCT", "DELIVERY", "CLAIM", "REFUND", "ETC"]
+CsType = Literal["PAY", "PRODUCT", "DELIVERY", "CLAIM", "REFUND", "ETC"] | UnknownEnumValue
 """CS 타입 (PAY: 결제, PRODUCT: 주문상품, DELIVERY: 배송, CLAIM: 취소/교환/반품, REFUND: 환불, ETC: 기타)"""
 
 CsChannelType = Literal[
@@ -23,25 +24,25 @@ CsChannelType = Literal[
     "SYSTEM",
     "SERVER",
     "PLATFORM",
-]
+] | UnknownEnumValue
 """CS 채널 타입"""
 
-CsStatusType = Literal["PROCESSING", "DONE"]
+CsStatusType = Literal["PROCESSING", "DONE"] | UnknownEnumValue
 """CS 상태 타입 (PROCESSING: 처리중, DONE: 처리완료)"""
 
-CsPathType = Literal["IN_BOUND", "OUT_BOUND", "ETC", "SYSTEM"]
+CsPathType = Literal["IN_BOUND", "OUT_BOUND", "ETC", "SYSTEM"] | UnknownEnumValue
 """CS 경로 타입"""
 
-SettlementPartnerType = Literal["DOMESTIC", "OVERSEAS"]
+SettlementPartnerType = Literal["DOMESTIC", "OVERSEAS"] | UnknownEnumValue
 """파트너 구분 (DOMESTIC: 국내파트너, OVERSEAS: 해외파트너)"""
 
-CouponType = Literal["PRODUCT", "CART", "GIFT"]
+CouponType = Literal["PRODUCT", "CART", "GIFT"] | UnknownEnumValue
 """쿠폰 타입"""
 
-GenderType = Literal["MALE", "FEMALE", "UNKNOWN"]
+GenderType = Literal["MALE", "FEMALE", "UNKNOWN"] | UnknownEnumValue
 """회원 성별"""
 
-MemberJoinType = Literal["MEMBER", "NON_MEMBER"]
+MemberJoinType = Literal["MEMBER", "NON_MEMBER"] | UnknownEnumValue
 """회원 구분"""
 
 MemberType = Literal[
@@ -62,22 +63,22 @@ MemberType = Literal[
     "GOOGLE",
     "APPLE",
     "APP_CARD",
-]
+] | UnknownEnumValue
 """회원 가입유형"""
 
-PlatformType = Literal["PC", "MOBILE_WEB", "MOBILE_APP"]
+PlatformType = Literal["PC", "MOBILE_WEB", "MOBILE_APP"] | UnknownEnumValue
 """플랫폼 구분"""
 
-PromotionKeywordType = Literal["NO", "NAME", "REGISTRANT"]
+PromotionKeywordType = Literal["NO", "NAME", "REGISTRANT"] | UnknownEnumValue
 """프로모션 검색 키워드 타입"""
 
-ProductKeywordType = Literal["NO", "NAME", "MANAGEMENT_CD"]
+ProductKeywordType = Literal["NO", "NAME", "MANAGEMENT_CD"] | UnknownEnumValue
 """상품 검색 키워드 타입"""
 
-ProductType = Literal["PRODUCT", "OPTION"]
+ProductType = Literal["PRODUCT", "OPTION"] | UnknownEnumValue
 """상품 조회 기준"""
 
-SaleMethodType = Literal["PURCHASE", "CONSIGNMENT"]
+SaleMethodType = Literal["PURCHASE", "CONSIGNMENT"] | UnknownEnumValue
 """판매방식 구분 (PURCHASE: 사입, CONSIGNMENT: 위탁)"""
 
 PayType = Literal[
@@ -124,7 +125,7 @@ PayType = Literal[
     "PAY_PAY",
     "E_CONTEXT",
     "HAPPY_VOUCHER",
-]
+] | UnknownEnumValue
 """결제수단"""
 
 

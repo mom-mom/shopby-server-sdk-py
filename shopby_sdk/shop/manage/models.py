@@ -13,6 +13,7 @@ from pydantic import Field
 
 from shopby_sdk.base.dto import BaseDto
 from shopby_sdk.base.kst import KstDate, KstDatetime
+from shopby_sdk.base.open_enum import UnknownEnumValue
 
 # =====================================================================
 # Address (주소)
@@ -120,13 +121,13 @@ class BoardCategory(BaseDto):
     label: str | None = Field(None, description="카테고리 명")
 
 
-BoardDirection = Literal["ASC", "DESC", "RECOMMEND_COUNT", "READ_COUNT"]
+BoardDirection = Literal["ASC", "DESC", "RECOMMEND_COUNT", "READ_COUNT"] | UnknownEnumValue
 """게시글 정렬 방식."""
 
-PostSearchType = Literal["ALL", "TITLE", "CONTENT", "WRITER"]
+PostSearchType = Literal["ALL", "TITLE", "CONTENT", "WRITER"] | UnknownEnumValue
 """게시글 검색 유형."""
 
-RegisterType = Literal["MEMBER", "ADMIN", "GUEST"]
+RegisterType = Literal["MEMBER", "ADMIN", "GUEST"] | UnknownEnumValue
 """작성자/수정자 유형."""
 
 
@@ -373,8 +374,8 @@ class PostPreviewItem(BaseDto):
 # 1:1문의 설정(configurations) 응답은 공통 board 설정 스키마와 동일하며
 # 필드가 명확해 타입화한다.
 
-InquiryDisplayType = Literal["LIST", "GALLERY"]
-InquiryImageDisplayType = Literal["NOT_USED", "ATTACHMENT", "CONTENT"]
+InquiryDisplayType = Literal["LIST", "GALLERY"] | UnknownEnumValue
+InquiryImageDisplayType = Literal["NOT_USED", "ATTACHMENT", "CONTENT"] | UnknownEnumValue
 
 
 class InquiryConfigurationResponse(BaseDto):
@@ -405,7 +406,7 @@ class InquiryType(BaseDto):
     display_order: int | None = Field(None, description="노출 순서")
 
 
-InquiryTypeDirection = Literal["ADMIN", "CREATED_ASC", "CREATED_DESC"]
+InquiryTypeDirection = Literal["ADMIN", "CREATED_ASC", "CREATED_DESC"] | UnknownEnumValue
 """1:1 문의 유형 정렬 방식."""
 
 
@@ -485,10 +486,10 @@ TermsType = Literal[
     "PI_GIFT_ACCEPT_COLLECTION_AND_USE",
     "MARKETING_RECEIVE",
     "MARKETING_INFO_USAGE",
-]
+] | UnknownEnumValue
 """몰 약관 타입."""
 
-CustomTermsCategoryType = Literal["MEMBER", "ORDER"]
+CustomTermsCategoryType = Literal["MEMBER", "ORDER"] | UnknownEnumValue
 """추가 약관 카테고리 유형."""
 
 

@@ -6,14 +6,15 @@ from pydantic import Field
 
 from shopby_sdk.base.dto import BaseDto
 from shopby_sdk.base.kst import KstDatetime
+from shopby_sdk.base.open_enum import UnknownEnumValue
 
 # ------------------------------------
 #  Literal 타입 별칭 (Enum)
 # ------------------------------------
-CouponType = Literal["PRODUCT", "PRODUCT_PLUS", "CART", "CART_DELIVERY", "GIFT"]
+CouponType = Literal["PRODUCT", "PRODUCT_PLUS", "CART", "CART_DELIVERY", "GIFT"] | UnknownEnumValue
 """혜택 구분 타입 (PRODUCT: 상품적용, CART: 주문적용, CART_DELIVERY: 장바구니 배송비, GIFT: 기프트)"""
 
-CouponSubType = Literal["CART", "DELIVERY_DEFAULT", "DELIVERY_ALL", "NONE"]
+CouponSubType = Literal["CART", "DELIVERY_DEFAULT", "DELIVERY_ALL", "NONE"] | UnknownEnumValue
 """쿠폰 하위 타입"""
 
 IssueType = Literal[
@@ -22,19 +23,19 @@ IssueType = Literal[
     "CODE_RANDOM",
     "INSERT",
     "CODE_DESIGNATE_ADMIN_ONLY",
-]
+] | UnknownEnumValue
 """쿠폰 발급 타입"""
 
-CouponStatusType = Literal["ISSUE_READY", "ISSUE_ING", "ISSUE_STOP", "ISSUE_END"]
+CouponStatusType = Literal["ISSUE_READY", "ISSUE_ING", "ISSUE_STOP", "ISSUE_END"] | UnknownEnumValue
 """쿠폰 상태 타입"""
 
-CouponTargetType = Literal["ALL_PRODUCT", "PRODUCT", "BRAND", "CATEGORY", "PARTNER"]
+CouponTargetType = Literal["ALL_PRODUCT", "PRODUCT", "BRAND", "CATEGORY", "PARTNER"] | UnknownEnumValue
 """쿠폰 대상 타입"""
 
-PlatformType = Literal["PC", "MOBILE_WEB", "MOBILE_APP"]
+PlatformType = Literal["PC", "MOBILE_WEB", "MOBILE_APP"] | UnknownEnumValue
 """플랫폼 타입"""
 
-GiftCouponType = Literal["ACCUMULATION"]
+GiftCouponType = Literal["ACCUMULATION"] | UnknownEnumValue
 """기프트 쿠폰 타입"""
 
 PayType = Literal[
@@ -78,24 +79,26 @@ PayType = Literal[
     "PAY_PAY",
     "E_CONTEXT",
     "HAPPY_VOUCHER",
+    "ROCKET_PAY",
+    "EXTERNAL_ORDER",
     "ETC",
-]
+] | UnknownEnumValue
 """결제수단"""
 
 # 검색 파라미터용 Literal
-CouponSearchDateType = Literal["REGISTER_YMD", "ISSUE_START_YMD", "ISSUE_END_YMD", "UPDATE_YMD", "USE_END_YMD"]
+CouponSearchDateType = Literal["REGISTER_YMD", "ISSUE_START_YMD", "ISSUE_END_YMD", "UPDATE_YMD", "USE_END_YMD"] | UnknownEnumValue
 """쿠폰 검색 날짜 타입"""
 
-CouponSearchKeywordType = Literal["ALL", "COUPON_NAME", "COUPON_NO", "REGISTER_ADMIN"]
+CouponSearchKeywordType = Literal["ALL", "COUPON_NAME", "COUPON_NO", "REGISTER_ADMIN"] | UnknownEnumValue
 """쿠폰 검색어 타입"""
 
-CouponIssueSearchDateType = Literal["ISSUE_START_YMD", "ISSUE_END_YMD", "ISSUE_YMD", "USE_END_YMD"]
+CouponIssueSearchDateType = Literal["ISSUE_START_YMD", "ISSUE_END_YMD", "ISSUE_YMD", "USE_END_YMD"] | UnknownEnumValue
 """지급 쿠폰 검색 날짜 타입"""
 
-CouponUseSearchKeywordType = Literal["ORDER_NO", "COUPON_NO"]
+CouponUseSearchKeywordType = Literal["ORDER_NO", "COUPON_NO"] | UnknownEnumValue
 """사용 쿠폰 검색어 타입"""
 
-CouponUseSearchDateType = Literal["ISSUE_YMD", "USE_YMD"]
+CouponUseSearchDateType = Literal["ISSUE_YMD", "USE_YMD"] | UnknownEnumValue
 """사용 쿠폰 검색 날짜 타입"""
 
 

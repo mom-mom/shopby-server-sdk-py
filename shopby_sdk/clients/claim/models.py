@@ -11,15 +11,16 @@ from pydantic import Field
 
 from shopby_sdk.base.dto import BaseDto
 from shopby_sdk.base.kst import KstDatetime
+from shopby_sdk.base.open_enum import UnknownEnumValue
 
 # ---------------------------------------------------------------------------
 # Literal 타입 별칭 (enum)
 # ---------------------------------------------------------------------------
 
-ResponsibleObjectType = Literal["BUYER", "SELLER"]
+ResponsibleObjectType = Literal["BUYER", "SELLER"] | UnknownEnumValue
 """귀책 대상 (BUYER: 구매자귀책, SELLER: 판매자귀책)"""
 
-ClaimType = Literal["CANCEL", "RETURN", "EXCHANGE"]
+ClaimType = Literal["CANCEL", "RETURN", "EXCHANGE"] | UnknownEnumValue
 """클레임 유형 (CANCEL: 취소, RETURN: 반품, EXCHANGE: 교환)"""
 
 ClaimReasonType = Literal[
@@ -35,7 +36,7 @@ ClaimReasonType = Literal[
     "OUT_OF_STOCK",
     "LATER_INPUT_ORDER",
     "LATER_INPUT_ORDER_RECEIVER_CANCEL",
-]
+] | UnknownEnumValue
 """클레임 사유"""
 
 RefundType = Literal[
@@ -45,19 +46,19 @@ RefundType = Literal[
     "ZERO_REFUND",
     "EXTERNAL_PAY",
     "ADMIN_ETC",
-]
+] | UnknownEnumValue
 """환불 방법"""
 
-ReturnWayType = Literal["SELLER_COLLECT", "BUYER_DIRECT_RETURN"]
+ReturnWayType = Literal["SELLER_COLLECT", "BUYER_DIRECT_RETURN"] | UnknownEnumValue
 """반품수거 방법 (SELLER_COLLECT: 판매자수거요청, BUYER_DIRECT_RETURN: 구매자직접반품)"""
 
-AdditionalPayType = Literal["CASH", "ACCUMULATION", "NAVER_PAY"]
+AdditionalPayType = Literal["CASH", "ACCUMULATION", "NAVER_PAY"] | UnknownEnumValue
 """추가결제 방법 (CASH: 무통장입금, ACCUMULATION: 적립금 전액 사용, NAVER_PAY: 네이버페이 주문형)"""
 
-ClaimSearchType = Literal["ALL", "CLAIM_NO", "ORDER_NO", "MEMBER_NO"]
+ClaimSearchType = Literal["ALL", "CLAIM_NO", "ORDER_NO", "MEMBER_NO"] | UnknownEnumValue
 """클레임 검색 타입"""
 
-ClaimSearchDateType = Literal["APPLY_YMDT", "COMPLETE_YMDT"]
+ClaimSearchDateType = Literal["APPLY_YMDT", "COMPLETE_YMDT"] | UnknownEnumValue
 """클레임 검색일자 타입 (APPLY_YMDT: 클레임일자, COMPLETE_YMDT: 클레임완료일자)"""
 
 ClaimStatusType = Literal[
@@ -85,7 +86,7 @@ ClaimStatusType = Literal[
     "RETURN_PROC_WAITING_REFUND",
     "RETURN_DONE",
     "RETURN_REFUND_AMT_ADJUST_REQUESTED",
-]
+] | UnknownEnumValue
 """클레임 상태"""
 
 TreatmentStatusType = Literal[
@@ -99,7 +100,7 @@ TreatmentStatusType = Literal[
     "CONFIRM_DEPOSIT",
     "REFUND_DONE",
     "DELETE",
-]
+] | UnknownEnumValue
 """클레임 처리 상태"""
 
 BankType = Literal[
@@ -158,7 +159,7 @@ BankType = Literal[
     "BOOKOOK",
     "SHINYOUNG",
     "CAPE",
-]
+] | UnknownEnumValue
 """은행 코드"""
 
 DeliveryCompanyType = Literal[
@@ -215,7 +216,7 @@ DeliveryCompanyType = Literal[
     "EXMATE",
     "WINION_LOGIS",
     "ETC",
-]
+] | UnknownEnumValue
 """택배사 타입"""
 
 

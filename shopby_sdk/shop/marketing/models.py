@@ -8,8 +8,9 @@ from typing import Literal
 from pydantic import Field
 
 from shopby_sdk.base.dto import BaseDto
+from shopby_sdk.base.open_enum import UnknownEnumValue
 
-SnsShareImageType = Literal["PRODUCT_IMAGE", "REPRESENTATIVE_IMAGE"]
+SnsShareImageType = Literal["PRODUCT_IMAGE", "REPRESENTATIVE_IMAGE"] | UnknownEnumValue
 """SNS 공유 이미지 설정.
 
 - PRODUCT_IMAGE: 상품 이미지

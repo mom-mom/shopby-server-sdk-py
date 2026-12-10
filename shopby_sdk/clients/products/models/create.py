@@ -22,39 +22,40 @@ from pydantic import Field
 
 from shopby_sdk.base.dto import BaseDto
 from shopby_sdk.base.kst import KstDatetime
+from shopby_sdk.base.open_enum import UnknownEnumValue
 
 
 # ======================================================================
 #  공통 Enum (Literal)
 # ======================================================================
-ProductGroupType = Literal["DELIVERY", "SERVICE"]
+ProductGroupType = Literal["DELIVERY", "SERVICE"] | UnknownEnumValue
 """상품군 (DELIVERY: 배송상품군, SERVICE: 서비스상품군)"""
 
-ProductClassType = Literal["DEFAULT", "OFFLINE", "RENTAL", "EVENT"]
+ProductClassType = Literal["DEFAULT", "OFFLINE", "RENTAL", "EVENT"] | UnknownEnumValue
 """상품분류 (DEFAULT: 일반상품, OFFLINE: 오프라인상품, RENTAL: 렌탈상품)"""
 
-ProductSaleMethodType = Literal["PURCHASE", "CONSIGNMENT"]
+ProductSaleMethodType = Literal["PURCHASE", "CONSIGNMENT"] | UnknownEnumValue
 """판매방식 (PURCHASE: 사입, CONSIGNMENT: 위탁)"""
 
-ProductSalePeriodType = Literal["REGULAR", "PERIOD"]
+ProductSalePeriodType = Literal["REGULAR", "PERIOD"] | UnknownEnumValue
 """판매기간설정 (REGULAR: 상시 판매, PERIOD: 기간지정 판매)"""
 
-ProductOptionType = Literal["COMBINATION", "NONE", "DEFAULT", "REQUIRED"]
+ProductOptionType = Literal["COMBINATION", "NONE", "DEFAULT", "REQUIRED"] | UnknownEnumValue
 """옵션 유형 (COMBINATION: 조합형, NONE/DEFAULT: 기본생성, REQUIRED: 필수/선택형)"""
 
-ProductValueAddedTaxType = Literal["DUTY", "DUTYFREE", "SMALL"]
+ProductValueAddedTaxType = Literal["DUTY", "DUTYFREE", "SMALL"] | UnknownEnumValue
 """과세 적용 기준 (DUTY: 과세, DUTYFREE: 면세, SMALL: 영세)"""
 
-ProductShippingAreaType = Literal["PARTNER_SHIPPING_AREA", "MALL_SHIPPING_AREA"]
+ProductShippingAreaType = Literal["PARTNER_SHIPPING_AREA", "MALL_SHIPPING_AREA"] | UnknownEnumValue
 """출고유형 (PARTNER_SHIPPING_AREA: 파트너 배송, MALL_SHIPPING_AREA: 쇼핑몰 배송)"""
 
-ProductImmediateDiscountUnitType = Literal["WON", "RATE"]
+ProductImmediateDiscountUnitType = Literal["WON", "RATE"] | UnknownEnumValue
 """즉시할인 단위 (WON: 원, RATE: %)"""
 
-ProductImageUrlType = Literal["IMAGE_URL", "VIDEO_URL"]
+ProductImageUrlType = Literal["IMAGE_URL", "VIDEO_URL"] | UnknownEnumValue
 """이미지 url 타입 (IMAGE_URL: 이미지, VIDEO_URL: 비디오)"""
 
-YnFlag = Literal["Y", "N"]
+YnFlag = Literal["Y", "N"] | UnknownEnumValue
 """Y/N 플래그"""
 
 
@@ -86,7 +87,7 @@ class PCUnitPriceInfo(BaseDto):
 class PCImmediateDiscountInfo(BaseDto):
     """즉시 할인 정보 (price.immediateDiscountInfo)"""
 
-    unit_type: Literal["AMOUNT", "PERCENT"] | None = Field(None, description="즉시 할인 단위")
+    unit_type: Literal["AMOUNT", "PERCENT"] | UnknownEnumValue | None = Field(None, description="즉시 할인 단위")
     amount: float | None = Field(None, description="즉시 할인 값")
     period_yn: YnFlag | None = Field(None, description="즉시 할인 기간 여부")
     start_ymdt: KstDatetime | None = Field(None, description="즉시 할인 시작 일시")
@@ -96,14 +97,14 @@ class PCImmediateDiscountInfo(BaseDto):
 class PCAccumulationLimitInfo(BaseDto):
     """적립금 사용 한도율 (accumulationLimitInfo / price.accumulationLimitInfo)"""
 
-    unit_type: Literal["AMOUNT", "PERCENT"] | None = Field(None, description="적립금 사용 금액 단위")
+    unit_type: Literal["AMOUNT", "PERCENT"] | UnknownEnumValue | None = Field(None, description="적립금 사용 금액 단위")
     limit_value: float | None = Field(None, description="적립금 사용 양")
 
 
 class PCCommissionInfo(BaseDto):
     """수수료 정보 (price.commissionInfo)"""
 
-    type: Literal["PRODUCT", "CATEGORY", "PARTNER", "PURCHASE_PRICE"] | None = Field(
+    type: Literal["PRODUCT", "CATEGORY", "PARTNER", "PURCHASE_PRICE"] | UnknownEnumValue | None = Field(
         None, description="판매수수료 타입"
     )
     rate: float | None = Field(None, description="판매수수료")
@@ -127,7 +128,7 @@ class PCPriceInfo(BaseDto):
 class PCMemberDisplayInfo(BaseDto):
     """회원 등급/그룹 노출 설정 정보 (display.memberGradeDisplayInfo / memberGroupDisplayInfo)"""
 
-    check: Literal["NONE", "ANY", "ALL"] | None = Field(None, description="노출 설정")
+    check: Literal["NONE", "ANY", "ALL"] | UnknownEnumValue | None = Field(None, description="노출 설정")
     info: list[int] | None = Field(None, description="노출 설정할 회원 등급/그룹 번호 리스트")
 
 
@@ -135,7 +136,7 @@ class PCPlatformDisplayInfo(BaseDto):
     """플랫폼 별 노출 설정 (display.platformDisplayInfo)"""
 
     is_all: bool | None = Field(None, description="전체 노출 여부 (false인 경우 anyValues 필수)")
-    any_values: list[Literal["PC", "MOBILE_WEB", "MOBILE"]] | None = Field(
+    any_values: list[Literal["PC", "MOBILE_WEB", "MOBILE"] | UnknownEnumValue] | None = Field(
         None, description="노출할 플랫폼 리스트"
     )
 
@@ -211,7 +212,7 @@ class PCProductGuide(BaseDto):
     """상품 안내 정보 (productGuides[])"""
 
     template_no: int | None = Field(None, description="상품 안내 정보 - 템플릿 번호")
-    type: Literal["DELIVERY", "AFTER_SERVICE", "REFUND", "EXCHANGE", "DELEGATION_BY_LIQUOR"] | None = Field(
+    type: Literal["DELIVERY", "AFTER_SERVICE", "REFUND", "EXCHANGE", "DELEGATION_BY_LIQUOR"] | UnknownEnumValue | None = Field(
         None, description="상품 안내 정보 - 템플릿 유형"
     )
     content: str | None = Field(None, description="상품 안내 정보 - 직접 입력하는 경우에만 입력")
@@ -236,10 +237,10 @@ class PCRefundableInfo(BaseDto):
 
     refundable: bool | None = Field(None, description="환불 가능 여부")
     refundable_yn: YnFlag | None = Field(None, description="환불가능 여부")
-    non_refund_types: list[Literal["RETURN", "EXCHANGE"]] | None = Field(
+    non_refund_types: list[Literal["RETURN", "EXCHANGE"] | UnknownEnumValue] | None = Field(
         None, description="환불 불가인 경우, 불가능 항목"
     )
-    non_refundable_info: list[Literal["CANCEL", "RETURN", "EXCHANGE"]] | None = Field(
+    non_refundable_info: list[Literal["CANCEL", "RETURN", "EXCHANGE"] | UnknownEnumValue] | None = Field(
         None, description="환불 불가능 항목"
     )
 
@@ -261,7 +262,7 @@ class PCBrandNameInfo(BaseDto):
 class PCBrandInfo(BaseDto):
     """브랜드 정보 (brand)"""
 
-    input_type: Literal["NO", "NAME"] | None = Field(None, description="브랜드 입력 유형")
+    input_type: Literal["NO", "NAME"] | UnknownEnumValue | None = Field(None, description="브랜드 입력 유형")
     brand_no_info: PCBrandNoInfo | None = Field(None, description="브랜드 번호 정보")
     brand_name_info: PCBrandNameInfo | None = Field(None, description="브랜드명 정보")
 
@@ -295,7 +296,7 @@ class PCCustomerDemand(BaseDto):
 
     customer_demand_no: int | None = Field(None, description="작성형 옵션 번호 (신규 생성 0)")
     content: str | None = Field(None, description="작성형 옵션 텍스트 내용")
-    target_type: Literal["OPTION", "PRODUCT", "AMOUNT"] | None = Field(None, description="작성형 옵션 매칭 유형")
+    target_type: Literal["OPTION", "PRODUCT", "AMOUNT"] | UnknownEnumValue | None = Field(None, description="작성형 옵션 매칭 유형")
     required: bool | None = Field(None, description="작성형 옵션 입력 필수 여부")
     usable: bool | None = Field(None, description="작성형 옵션 사용 여부")
 
@@ -304,7 +305,7 @@ class PCOptionInfo(BaseDto):
     """옵션 설정 (option)"""
 
     options: list[PCOption] | None = Field(None, description="옵션 목록")
-    option_select_type: Literal["MULTI", "FLAT"] | None = Field(None, description="옵션 노출 유형")
+    option_select_type: Literal["MULTI", "FLAT"] | UnknownEnumValue | None = Field(None, description="옵션 노출 유형")
     customer_demands: list[PCCustomerDemand] | None = Field(None, description="구매자 작성형 옵션")
 
 
@@ -385,8 +386,8 @@ class PCRelatedProduct(BaseDto):
 class PCRelatedProductInfo(BaseDto):
     """관련 상품 정보 (relatedProductInfo)"""
 
-    config_type: Literal["DISPLAY_CATEGORY", "SELECTED"] | None = Field(None, description="관련 상품 설정")
-    sort_criterion: Literal["LATEST_REGISTER_DATE", "SALES_COUNT", "REVIEW_COUNT", "CUSTOM_ORDER"] | None = Field(
+    config_type: Literal["DISPLAY_CATEGORY", "SELECTED"] | UnknownEnumValue | None = Field(None, description="관련 상품 설정")
+    sort_criterion: Literal["LATEST_REGISTER_DATE", "SALES_COUNT", "REVIEW_COUNT", "CUSTOM_ORDER"] | UnknownEnumValue | None = Field(
         None, description="관련 상품 진열 순서"
     )
     product_nos: list[int] | None = Field(None, description="상품 번호 리스트 (configType=SELECTED)")
@@ -396,7 +397,7 @@ class PCRelatedProductInfo(BaseDto):
 class PCMaxBuyQuantityInfo(BaseDto):
     """최대구매수량 정보 (purchaseLimitQuantity.maxBuyQuantityInfo)"""
 
-    type: Literal["PER_TIME", "PER_PERIOD", "PER_PERSON", "PER_DAY"] | None = Field(
+    type: Literal["PER_TIME", "PER_PERIOD", "PER_PERSON", "PER_DAY"] | UnknownEnumValue | None = Field(
         None, description="최대구매수량 유형"
     )
     max_buy_quantity: int | None = Field(None, description="최대구매수량")
@@ -421,7 +422,7 @@ class PCProductListImageInfo(BaseDto):
 class PCOptionDataInput(BaseDto):
     """구매자작성형 (optionData.inputs[])"""
 
-    input_matching_type: Literal["OPTION", "PRODUCT", "AMOUNT"] | None = Field(None, description="구매자작성형 매칭타입")
+    input_matching_type: Literal["OPTION", "PRODUCT", "AMOUNT"] | UnknownEnumValue | None = Field(None, description="구매자작성형 매칭타입")
     input_text: str | None = Field(None, description="구매자작성형 텍스트 내용")
     use_yn: YnFlag | None = Field(None, description="사용여부")
     required: bool | None = Field(None, description="필수 여부")
@@ -440,8 +441,8 @@ class PCOptionDataOption(BaseDto):
 
     option_name: str | None = Field(None, description="옵션명 (조합형일 경우 |로 구분)")
     option_value: str | None = Field(None, description="옵션값 (조합형일 경우 |로 구분)")
-    option_type: Literal["COMBINATION", "DEFAULT", "REQUIRED"] | None = Field(None, description="옵션 타입")
-    option_select_type: Literal["MULTI", "FLAT"] | None = Field(None, description="옵션 선택 방식")
+    option_type: Literal["COMBINATION", "DEFAULT", "REQUIRED"] | UnknownEnumValue | None = Field(None, description="옵션 타입")
+    option_select_type: Literal["MULTI", "FLAT"] | UnknownEnumValue | None = Field(None, description="옵션 선택 방식")
     add_price: float | None = Field(None, description="옵션 추가 가격")
     purchase_price: float | None = Field(None, description="매입가/공급가")
     stock_cnt: int | None = Field(None, description="재고 수량")
@@ -542,7 +543,7 @@ class CreateProductRequest(BaseDto):
     accumulation_limit_info: PCAccumulationLimitInfo = Field(..., description="적립금 사용 한도율")
     value_added_tax_type: ProductValueAddedTaxType | None = Field(None, description="과세 적용 기준")
     commission_rate: float | None = Field(None, description="판매수수료 비율")
-    commission_rate_type: Literal["PRODUCT", "CATEGORY", "PARTNER", "PURCHASE_PRICE"] | None = Field(
+    commission_rate_type: Literal["PRODUCT", "CATEGORY", "PARTNER", "PURCHASE_PRICE"] | UnknownEnumValue | None = Field(
         None, description="판매수수료타입"
     )
 
@@ -999,7 +1000,7 @@ class CopiedProductGuide(BaseDto):
     """상품 안내 (productGuides[])"""
 
     template_no: int | None = Field(None, description="상품 안내 템플릿 번호")
-    type: Literal["DELIVERY", "AFTER_SERVICE", "REFUND", "EXCHANGE", "DELEGATION_BY_LIQUOR"] | None = Field(
+    type: Literal["DELIVERY", "AFTER_SERVICE", "REFUND", "EXCHANGE", "DELEGATION_BY_LIQUOR"] | UnknownEnumValue | None = Field(
         None, description="상품 안내 타입"
     )
     content: str | None = Field(None, description="상품 안내 내용")
@@ -1023,7 +1024,7 @@ class CopiedDeliveryDueDatePeriod(BaseDto):
 class CopiedDeliveryDueDate(BaseDto):
     """배송지정일 (deliveryDueDate)"""
 
-    days_of_the_week: list[Literal["MON", "TUE", "WED", "THU", "FRI", "SAT", "SUN"]] | None = Field(
+    days_of_the_week: list[Literal["MON", "TUE", "WED", "THU", "FRI", "SAT", "SUN"] | UnknownEnumValue] | None = Field(
         None, description="요일"
     )
     period: CopiedDeliveryDueDatePeriod | None = Field(None, description="기간")
@@ -1100,7 +1101,7 @@ class CopiedCommissionInfo(BaseDto):
     """판매수수료 정보 (commissionInfo)"""
 
     rate: float | None = Field(None, description="수수료율")
-    type: Literal["PRODUCT", "CATEGORY", "PARTNER", "PURCHASE_PRICE"] | None = Field(
+    type: Literal["PRODUCT", "CATEGORY", "PARTNER", "PURCHASE_PRICE"] | UnknownEnumValue | None = Field(
         None, description="판매수수료타입"
     )
 
@@ -1123,21 +1124,21 @@ class CopiedCertificationDataItem(BaseDto):
 class CopiedCertificationInfo(BaseDto):
     """인증정보 (certificationInfo)"""
 
-    type: Literal["TARGET", "NOT_TARGET", "DETAIL_PAGE"] | None = Field(None, description="인증정보타입")
+    type: Literal["TARGET", "NOT_TARGET", "DETAIL_PAGE"] | UnknownEnumValue | None = Field(None, description="인증정보타입")
     data: list[CopiedCertificationDataItem] | None = Field(None, description="인증정보")
 
 
 class CopiedComparingPriceSiteInfo(BaseDto):
     """가격비교사이트 정보 (comparingPriceSiteInfo, deprecated)"""
 
-    check: Literal["NONE", "ANY", "ALL"] | None = Field(None, description="전체설정 여부")
+    check: Literal["NONE", "ANY", "ALL"] | UnknownEnumValue | None = Field(None, description="전체설정 여부")
     info: list[str] | None = Field(None, description="가격비교사이트")
 
 
 class CopiedImmediateDiscountInfo(BaseDto):
     """즉시할인 정보 (immediateDiscountInfo)"""
 
-    unit_type: Literal["AMOUNT", "PERCENT"] | None = Field(None, description="즉시할인 단위")
+    unit_type: Literal["AMOUNT", "PERCENT"] | UnknownEnumValue | None = Field(None, description="즉시할인 단위")
     amount: float | None = Field(None, description="즉시할인 양")
     period_yn: YnFlag | None = Field(None, description="즉시할인 기간설정 여부")
     start_ymdt: KstDatetime | None = Field(None, description="즉시할인 시작 시간")
@@ -1154,8 +1155,8 @@ class CopiedRelatedProduct(BaseDto):
 class CopiedRelatedProductInfo(BaseDto):
     """관련 상품 정보 (relatedProductInfo)"""
 
-    config_type: Literal["DISPLAY_CATEGORY", "SELECTED"] | None = Field(None, description="관련 상품 설정")
-    sort_criterion: Literal["LATEST_REGISTER_DATE", "SALES_COUNT", "REVIEW_COUNT", "CUSTOM_ORDER"] | None = Field(
+    config_type: Literal["DISPLAY_CATEGORY", "SELECTED"] | UnknownEnumValue | None = Field(None, description="관련 상품 설정")
+    sort_criterion: Literal["LATEST_REGISTER_DATE", "SALES_COUNT", "REVIEW_COUNT", "CUSTOM_ORDER"] | UnknownEnumValue | None = Field(
         None, description="진열 순서"
     )
     products: list[CopiedRelatedProduct] | None = Field(None, description="관련 상품")
@@ -1185,7 +1186,7 @@ class CopiedCustomerDemand(BaseDto):
     input_no: int | None = Field(None, description="구매자작성형 번호 (신규생성: 0)")
     input_text: str | None = Field(None, description="구매자작성형 문구")
     use_yn: YnFlag | None = Field(None, description="사용 여부")
-    matching_type: Literal["OPTION", "PRODUCT", "AMOUNT"] | None = Field(None, description="매칭타입")
+    matching_type: Literal["OPTION", "PRODUCT", "AMOUNT"] | UnknownEnumValue | None = Field(None, description="매칭타입")
     required: bool | None = Field(None, description="필수 여부")
 
 
@@ -1207,7 +1208,7 @@ class CopiedDutyInfo(BaseDto):
 class CopiedMemberDisplayInfo(BaseDto):
     """회원등급/그룹 노출 설정 정보 (memberGradeDisplayInfo / memberGroupDisplayInfo)"""
 
-    check: Literal["NONE", "ANY", "ALL"] | None = Field(None, description="노출 설정")
+    check: Literal["NONE", "ANY", "ALL"] | UnknownEnumValue | None = Field(None, description="노출 설정")
     info: list[int] | None = Field(None, description="회원 등급/그룹 리스트")
 
 
@@ -1279,7 +1280,7 @@ class CreateCopiedProductRequest(BaseDto):
     product_name_en: str | None = Field(None, description="영문 상품명")
     supplier_product_name: str | None = Field(None, description="매입처 상품명")
     group_type: ProductGroupType = Field(..., description="상품군")
-    class_type: Literal["DEFAULT", "OFFLINE", "RENTAL"] = Field(..., description="상품유형")
+    class_type: Literal["DEFAULT", "OFFLINE", "RENTAL"] | UnknownEnumValue = Field(..., description="상품유형")
     sale_method_type: ProductSaleMethodType = Field(..., description="판매방식")
     category_no: int = Field(..., description="표준 카테고리 번호")
     display_category_nos: list[int] = Field(default_factory=list, description="전시 카테고리 번호")
@@ -1307,8 +1308,8 @@ class CreateCopiedProductRequest(BaseDto):
 
     # 재고/옵션
     product_stock_cnt: int = Field(..., description="상품 재고수량")
-    option_type: Literal["COMBINATION", "DEFAULT", "REQUIRED"] = Field(..., description="옵션타입")
-    option_select_type: Literal["MULTI", "FLAT"] | None = Field(None, description="옵션 선택 유형")
+    option_type: Literal["COMBINATION", "DEFAULT", "REQUIRED"] | UnknownEnumValue = Field(..., description="옵션타입")
+    option_select_type: Literal["MULTI", "FLAT"] | UnknownEnumValue | None = Field(None, description="옵션 선택 유형")
     options: list[CopiedOption] | None = Field(None, description="옵션정보")
     customer_demands: list[CopiedCustomerDemand] | None = Field(None, description="구매자 작성형")
 
@@ -1373,7 +1374,7 @@ class CreateCopiedProductRequest(BaseDto):
             "ESCROW_REALTIME_TRANSFER",
             "ESCROW_VIRTUAL_ACCOUNT",
             "RENTAL",
-        ]
+        ] | UnknownEnumValue
     ] = Field(default_factory=list, description="결제수단항목")
     payment_means_control_yn: YnFlag = Field(..., description="결제수단제어 여부")
 

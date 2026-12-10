@@ -67,6 +67,8 @@ class ProductDetailBaseInfo(BaseDto):
     """상품 상세 기본정보(baseInfo)."""
 
     product_no: int | None = None
+    parent_product_no: int | None = None
+    """재고연동 원본 상품번호 (재고연동 복사 상품이면 원본 번호, 원본 · 일반 상품은 0, 글로벌 서브몰 상품은 대표몰 상품번호)"""
     sale_start_ymdt: KstDatetime | None = None
     sale_end_ymdt: KstDatetime | None = None
     sale_period_type: str | None = None
@@ -112,7 +114,12 @@ class ProductDetailBaseInfo(BaseDto):
 
 
 class ProductDetailStock(BaseDto):
-    """재고 정보(stock)."""
+    """재고 정보(stock).
+
+    2026-11-17 부터 stock_cnt 는 판매가능 재고 합(일시품절 · 사용안함 옵션 재고 제외, 0 미만이면 0)이고,
+    status.soldout 도 같은 기준(판매가능 재고 0 이하면 품절)이다. 재고노출설정이 '노출 안 함' 이면
+    -999 (판매가능 재고가 0 이하면 0).
+    """
 
     sale_cnt: int | None = None
     stock_cnt: int | None = None
@@ -142,6 +149,12 @@ class ProductDetailPrice(BaseDto):
     max_coupon_amt: float | None = None
     coupon_discount_amt: float | None = None
     coupon_discount_unit_type: str | None = None
+    max_coupon_no: int | None = None
+    """최대 쿠폰 할인 금액(maxCouponAmt)에 해당하는 쿠폰번호"""
+    discount_coupon_no: int | None = None
+    """쿠폰 할인 금액(couponDiscountAmt)에 해당하는 쿠폰번호"""
+    coupon_discount_rate: float | None = None
+    """쿠폰 할인율(%) — couponDiscountAmt 에 해당하는 쿠폰이 정률일 때만 값이 있다"""
     accumulation_amt_when_buy_confirm: float | None = None
     accumulation_rate: float | None = None
     accumulation_rate_of_member: float | None = None
@@ -160,7 +173,8 @@ class ProductDetailDeliveryFee(BaseDto):
     delivery_company_type: str | None = None
     per_order_cnt: int | None = None
     default_delivery_condition_label: str | None = None
-    delivery_amt_labels: str | None = None
+    delivery_amt_labels: list[str] | str | None = None
+    """구간 배송비 요약. 스펙상 string 배열 (기존 str 선언 호환 위해 str 도 허용)"""
     delivery_company_type_label: str | None = None
     delivery_condition_details: list[DeliveryConditionDetail] | None = None
     remote_delivery_area_fees: list[RemoteDeliveryAreaFee] | None = None

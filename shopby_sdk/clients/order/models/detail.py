@@ -9,6 +9,7 @@ from shopby_sdk.clients.order.models.base import (
     Balance,
     ClaimStatusType,
     ClaimType,
+    CouponSubType,
     DeliveryCompanyType,
     ExternalPayInfo,
     PaymentInfo,
@@ -62,6 +63,10 @@ class Shipping(BaseDto):
     original_shipping_no: int | None = Field(None, description="원배송번호")
     invoice_no: str | None = Field(None, description="송장번호")
     customs_id_number: str | None = Field(None, description="통관고유부호")
+    customs_id_number_certification_no: str | None = Field(
+        None, description="구매자 일회용 인증번호(해외배송 개인통관 인증용, 평문)"
+    )
+    request_shipping_date: str | None = Field(None, description="배송희망일(출고희망일, YYYY-MM-DD, 미지정 시 null)")
     delivery_company_type: DeliveryCompanyType | None = Field(None, description="택배사타입")
     delivery_company_type_label: str | None = Field(None, description="택배사라벨")
     uses_shipping_info_later_input: bool | None = Field(None, description="배송지나중입력여부")
@@ -115,6 +120,9 @@ class ClaimInfo(BaseDto):
     withdraw_reason: str | None = Field(None, description="철회사유")
     treatment_status_type: str | None = Field(None, description="처리상태")
     treatment_ymdt: KstDatetime | None = Field(None, description="처리일시")
+    return_delivery_adjust_amt: float | None = Field(None, description="반품배송비 조정 금액")
+    refund_adjust_amt: float | None = Field(None, description="환불 금액조정")
+    refund_adjust_request_amt: float | None = Field(None, description="판매자 환불조정 요청 금액")
 
 
 class OrderDetailOption(BaseDto):
@@ -169,6 +177,8 @@ class OrderDetailOption(BaseDto):
     delivered: bool | None = Field(None, description="배송완료여부")
     product_name_for_display: str | None = Field(None, description="전시용 상품명")
     option_name_for_display: str | None = Field(None, description="전시용 옵션명")
+    free_gift_yn: str | None = Field(None, description="사은품 여부 (Y/N)")
+    free_gift_discount_amt: float | None = Field(None, description="사은품으로 지급된 상품의 가액(할인적용가×수량)")
 
 
 class OrderDetailProduct(BaseDto):
@@ -200,6 +210,10 @@ class OrderDetailResponse(BaseDto):
     pg_type: str | None = Field(None, description="PG사")
     pay_type: PayType | None = Field(None, description="결제수단")
     platform_type: PlatformType | None = Field(None, description="플랫폼타입")
+    coupon_sub_type: CouponSubType | None = Field(
+        None,
+        description="주문쿠폰 종류. 주문쿠폰 할인액(cartCouponDiscountAmt)이 배송비 쿠폰 할인인지 구분 (2026-12-09 추가)",
+    )
     member_no: int | None = Field(None, description="회원번호")
     is_member_order: bool | None = Field(None, description="회원주문여부")
     last_main_pay_amt: float | None = Field(None, description="최종실결제금액")

@@ -10,17 +10,18 @@ from pydantic import Field
 
 from shopby_sdk.base.dto import BaseDto
 from shopby_sdk.base.kst import KstDatetime
+from shopby_sdk.base.open_enum import UnknownEnumValue
 
 # ------------------------------------
 #  공통 Literal 별칭
 # ------------------------------------
-BrandNameType = Literal["NAME_KO", "NAME_EN", "NONE"]
+BrandNameType = Literal["NAME_KO", "NAME_EN", "NONE"] | UnknownEnumValue
 """브랜드명 타입 (NAME_KO: 한글, NAME_EN: 영문, NONE: 없음)"""
 
-DiscountUnitType = Literal["WON", "RATE"]
+DiscountUnitType = Literal["WON", "RATE"] | UnknownEnumValue
 """할인 단위 타입 (WON: 정액, RATE: 정률)"""
 
-ImmediateDiscountAmountUnitType = Literal["AMOUNT", "PERCENT"]
+ImmediateDiscountAmountUnitType = Literal["AMOUNT", "PERCENT"] | UnknownEnumValue
 """즉시할인 단위 (AMOUNT: 원, PERCENT: %)"""
 
 SaleStatusType = Literal[
@@ -31,13 +32,13 @@ SaleStatusType = Literal[
     "PROHIBITION",
     "RESERVATION_ONSALE",
     "RESERVATION_FINISHED",
-]
+] | UnknownEnumValue
 """판매상태"""
 
-PartialSaleStatusType = Literal["READY", "STOP", "PROHIBITION"]
+PartialSaleStatusType = Literal["READY", "STOP", "PROHIBITION"] | UnknownEnumValue
 """부분수정용 판매상태 (READY: 판매가능, STOP: 판매중지, PROHIBITION: 판매금지)"""
 
-OptionSaleType = Literal["AVAILABLE", "SOLDOUT", "UNAVAILABLE"]
+OptionSaleType = Literal["AVAILABLE", "SOLDOUT", "UNAVAILABLE"] | UnknownEnumValue
 """옵션 재고수량에 따른 상태.
 
 품절은 언더스코어 없는 `SOLDOUT` 이다 — shop-api 실응답으로 확인했고, server-api 를
@@ -45,13 +46,13 @@ OptionSaleType = Literal["AVAILABLE", "SOLDOUT", "UNAVAILABLE"]
 (`wonder-weekly-airflow` `dags/shopby/externals/shopby_stock_client.py` 의 `SaleType`).
 """
 
-OptionSelectType = Literal["MULTI", "FLAT"]
+OptionSelectType = Literal["MULTI", "FLAT"] | UnknownEnumValue
 """옵션 선택 방식 (MULTI: 분리형, FLAT: 일체형)"""
 
-OptionType = Literal["STANDARD", "COMBINATION", "DEFAULT", "MAPPING", "REQUIRED"]
+OptionType = Literal["STANDARD", "COMBINATION", "DEFAULT", "MAPPING", "REQUIRED"] | UnknownEnumValue
 """옵션 타입"""
 
-InputMatchingType = Literal["OPTION", "PRODUCT", "AMOUNT"]
+InputMatchingType = Literal["OPTION", "PRODUCT", "AMOUNT"] | UnknownEnumValue
 """구매자작성형 매칭타입"""
 
 DeliveryConditionType = Literal[
@@ -62,18 +63,18 @@ DeliveryConditionType = Literal[
     "PRICE_FEE",
     "QUANTITY_FEE",
     "WEIGHT_FEE",
-]
+] | UnknownEnumValue
 """배송비 타입"""
 
-SalePeriodType = Literal["REGULAR", "PERIOD"]
+SalePeriodType = Literal["REGULAR", "PERIOD"] | UnknownEnumValue
 """판매기간 타입 (REGULAR: 상시 판매, PERIOD: 기간지정 판매)"""
 
 ProductGuideType = Literal[
     "DELIVERY", "AFTER_SERVICE", "REFUND", "EXCHANGE", "DELEGATION_BY_LIQUOR"
-]
+] | UnknownEnumValue
 """상품 안내 타입"""
 
-PartialQuickStatus = Literal["SUCCESS", "PARTIAL_SUCCESS", "FAILURE"]
+PartialQuickStatus = Literal["SUCCESS", "PARTIAL_SUCCESS", "FAILURE"] | UnknownEnumValue
 """상품 부분수정(quick) 처리 결과 상태"""
 
 
@@ -336,6 +337,12 @@ class LikeProductItem(BaseDto):
     has_coupons: LikeProductHasCoupons | None = Field(None, description="쿠폰 태그 정보")
     max_coupon_amt: float | None = Field(None, description="최대 쿠폰 할인 금액")
     coupon_discount_amt: float | None = Field(None, description="적용 가능한 최대 쿠폰 할인가")
+    max_coupon_no: int | None = Field(None, description="최대 쿠폰 할인 금액(maxCouponAmt)에 해당하는 쿠폰번호 (없으면 null)")
+    discount_coupon_no: int | None = Field(None, description="쿠폰 할인 금액(couponDiscountAmt)에 해당하는 쿠폰번호 (없으면 null)")
+    coupon_discount_rate: float | None = Field(
+        None, description="쿠폰 할인율(%) — couponDiscountAmt 에 해당하는 쿠폰이 정률일 때만 값이 있다"
+    )
+    coupon_discount_unit_type: DiscountUnitType | None = Field(None, description="쿠폰 할인 타입 (WON: 정액, RATE: 정률)")
     register_ymdt: KstDatetime | None = Field(None, description="상품 등록일")
     contents_if_pausing: str | None = Field(None, description="가격대체문구")
     display_category_nos: str | None = Field(None, description="전시카테고리 번호 정보")

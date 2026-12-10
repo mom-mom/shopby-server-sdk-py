@@ -10,9 +10,10 @@
 from typing import Literal
 
 from shopby_sdk.base.dto import BaseDto
+from shopby_sdk.base.open_enum import UnknownEnumValue
 from shopby_sdk.shop.product.models.catalog_item import RentalInfo
 
-OptionSaleType = Literal["AVAILABLE", "SOLDOUT", "UNAVAILABLE"]
+OptionSaleType = Literal["AVAILABLE", "SOLDOUT", "UNAVAILABLE"] | UnknownEnumValue
 """옵션 재고수량에 따른 상태.
 
 품절은 언더스코어 없는 `SOLDOUT` 이다 — 실응답으로 확인했다
@@ -20,8 +21,8 @@ OptionSaleType = Literal["AVAILABLE", "SOLDOUT", "UNAVAILABLE"]
 `SOLD_OUT` 으로 두면 품절 옵션이 하나라도 있는 상품에서 응답 전체가 ValidationError 로
 떨어져, 호출부는 "옵션 조회 실패" 와 구분할 수 없게 된다.
 """
-OptionSelectType = Literal["MULTI", "FLAT"]
-OptionType = Literal["STANDARD", "COMBINATION", "DEFAULT", "MAPPING", "REQUIRED"]
+OptionSelectType = Literal["MULTI", "FLAT"] | UnknownEnumValue
+OptionType = Literal["STANDARD", "COMBINATION", "DEFAULT", "MAPPING", "REQUIRED"] | UnknownEnumValue
 
 
 class OptionImage(BaseDto):
@@ -46,9 +47,16 @@ class OptionValue(BaseDto):
     add_price: int | None = None
     buy_price: int | None = None
     stock_cnt: int | None = None
+    """옵션 재고. 재고노출설정이 '노출 안 함' 이면 -999 (재고 0 이면 0).
+
+    2026-11-17 부터 상품 조회 계열 응답에서 일시품절(forcedSoldOut) · 사용안함 옵션은 실제 재고와
+    무관하게 0 으로 내려온다. 옵션 조회(/products/{productNo}/options)가 같은 기준인지는 공지에
+    명시되지 않았으므로, 판매 가능 여부는 stock_cnt 가 아니라 sale_type · forced_sold_out 으로 판단한다.
+    """
     sale_cnt: int | None = None
     reservation_stock_cnt: int | None = None
     forced_sold_out: bool | None = None
+    """일시품절 여부"""
     option_management_cd: str | None = None
     extra_management_cd: str | None = None
     images: list[OptionImage] | None = None
@@ -61,17 +69,17 @@ class OptionInput(BaseDto):
 
     input_no: int | None = None
     input_label: str | None = None
-    input_matching_type: Literal["OPTION", "PRODUCT", "AMOUNT"] | None = None
+    input_matching_type: Literal["OPTION", "PRODUCT", "AMOUNT"] | UnknownEnumValue | None = None
     required: bool | None = None
 
 
-class MultiLevelOption(BaseDto):
-    """다단계(분리형) 옵션 노드."""
+class MultiLevelOption(OptionValue):
+    """다단계(분리형) 옵션 노드.
 
-    label: str | None = None
-    value: str | None = None
-    is_required_option: bool | None = None
-    children: list[OptionValue] | None = None
+    스펙은 label · value · isRequiredOption · children 만 적고 있으나, 1단 옵션이면 이 노드가 곧
+    말단이라 optionNo · saleType · stockCnt · forcedSoldOut 등 OptionValue 필드가 함께 온다
+    (실응답 확인). 그래서 OptionValue 를 그대로 상속한다.
+    """
 
 
 class ProductOptionsResponse(BaseDto):

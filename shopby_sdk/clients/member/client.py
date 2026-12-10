@@ -75,6 +75,9 @@ class ShopbyServerMemberApiClient(ShopbyServerApiClient):
         # 마지막 로그인일자 (가입일자 필수)
         start_last_login_date: date | None = None,
         end_last_login_date: date | None = None,
+        # 등급변경일자
+        start_grade_update_date: date | None = None,
+        end_grade_update_date: date | None = None,
         # V1.2 전용 파라미터
         includes_count: bool | None = None,
         search_after: str | None = None,
@@ -106,6 +109,8 @@ class ShopbyServerMemberApiClient(ShopbyServerApiClient):
             group_no: 그룹 번호
             start_last_login_date: 마지막 로그인일자 검색 시작일
             end_last_login_date: 마지막 로그인일자 검색 종료일
+            start_grade_update_date: 등급변경일자 검색 시작일
+            end_grade_update_date: 등급변경일자 검색 종료일
             includes_count: totalCount 포함 여부 (기본값: false)
             search_after: keySet search용 값 (response의 lastId 사용)
             page_number: 페이지 번호
@@ -132,6 +137,10 @@ class ShopbyServerMemberApiClient(ShopbyServerApiClient):
                 params["startLastLoginDate"] = start_last_login_date.isoformat()
             if end_last_login_date is not None:
                 params["endLastLoginDate"] = end_last_login_date.isoformat()
+            if start_grade_update_date is not None:
+                params["startGradeUpdateDate"] = start_grade_update_date.isoformat()
+            if end_grade_update_date is not None:
+                params["endGradeUpdateDate"] = end_grade_update_date.isoformat()
 
             # 검색 파라미터
             if search_type is not None:

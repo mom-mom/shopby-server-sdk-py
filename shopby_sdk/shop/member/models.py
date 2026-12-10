@@ -12,6 +12,7 @@ from typing import Any, Literal
 from pydantic import Field
 
 from shopby_sdk.base.dto import BaseDto
+from shopby_sdk.base.open_enum import UnknownEnumValue
 
 # ---------------------------------------------------------------------------
 #  Company — 사업자등록번호 중복체크
@@ -31,10 +32,10 @@ class BusinessExistResponse(BaseDto):
 #  Member-Config — 회원정보 추가항목 Config
 # ---------------------------------------------------------------------------
 
-ExtraInfoType = Literal["TEXTBOX", "RADIOBUTTON", "CHECKBOX", "DROPDOWN", "IMAGE"]
+ExtraInfoType = Literal["TEXTBOX", "RADIOBUTTON", "CHECKBOX", "DROPDOWN", "IMAGE"] | UnknownEnumValue
 """추가항목 타입: 텍스트박스/라디오버튼/체크박스/드롭다운/이미지."""
 
-ExtraInfoStatus = Literal["REQUIRED", "USED"]
+ExtraInfoStatus = Literal["REQUIRED", "USED"] | UnknownEnumValue
 """추가항목 사용 상태: 필수(REQUIRED)/사용(USED)."""
 
 
@@ -80,7 +81,7 @@ class MemberExtraInfoConfigResponse(BaseDto):
 #  Member-Grade — 회원 등급 정보
 # ---------------------------------------------------------------------------
 
-AutoSupplyingType = Literal["NONE", "ONCE", "MONTHLY"]
+AutoSupplyingType = Literal["NONE", "ONCE", "MONTHLY"] | UnknownEnumValue
 """자동지급 유형: 사용안함(NONE)/1회지급(ONCE)/매월지급(MONTHLY)."""
 
 
