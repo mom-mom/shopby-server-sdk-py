@@ -4,7 +4,7 @@ info:
   description: ' 클레임(claim) 관련 server API입니다.'
   version: unspecified
 servers:
-- url: https://server-api.e-ncp.com
+- url: https://server-api.shopby.co.kr
 tags: []
 paths:
   /cancel-exchanges:
@@ -12,11 +12,22 @@ paths:
       tags:
       - CancelExchange
       summary: 취소교환 신청
-      description: |2+
+      description: |2
 
         ## 부가설명 및 특이사항
         옵션 취소 교환을 신청하는 API입니다.
+        `Version` 헤더 값에 따라 배송비 처리 방식이 달라집니다.
 
+        ### Version 1.0
+        초도배송비와 교환 재발송 배송비는 자동으로 계산됩니다.<br>
+
+        ### Version 1.1
+        초도배송비 조정금액(`calculateParam.deliveryProposedAmt`)과 조정 사유(`deliveryAdjustReason`)를 직접 입력할 수 있습니다.<br>
+        교환 재발송 배송비 조정금액(`calculateParam.exchangeDeliveryProposedAmt`)과 조정 사유(`exchangeDeliveryAdjustReason`)를 직접 입력할 수 있습니다.<br>
+        조정금액을 입력하지 않으면 해당 배송비는 자동으로 계산됩니다.<br>
+        상품 조정금액과 각 배송비 조정금액의 파트너·서비스 분담금을 입력할 수 있으며, 모두 입력하지 않으면 파트너가 전액 부담합니다.<br>
+
+        버전별 요청 예시는 하단 `Examples` 의 콤보박스에서 조회할 수 있습니다.
       operationId: post-cancel-exchanges
       parameters:
       - name: systemKey
@@ -52,13 +63,28 @@ paths:
         required: true
         schema:
           type: string
-        example: "1.0"
+        example: "1.1"
       requestBody:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/cancel-exchanges-753066568'
+              $ref: '#/components/schemas/cancel-exchanges-1655490586'
             examples:
+              post-cancel-exchanges-v11:
+                value: "{\"calculateParam\":{\"orderNo\":\"202001100000000001\",\"\
+                  cancelOrderOptionNo\":1,\"cancelCnt\":1,\"exchangeProductNo\":1,\"\
+                  exchangeOptionNo\":1,\"exchangeCnt\":1,\"responsibleObjectType\"\
+                  :\"BUYER\",\"refundType\":\"PG\",\"complexRefundAdjust\":null,\"\
+                  productAdjustAmt\":0,\"sellerPaysClaimedDelivery\":false,\"deliveryProposedAmt\"\
+                  :null,\"exchangeDeliveryProposedAmt\":null},\"additionalPayType\"\
+                  :null,\"reasonDetail\":\"test\",\"reasonType\":\"CHANGE_MIND\",\"\
+                  refundBankAccount\":null,\"additionalPayBankAccount\":null,\"purchaserInputs\"\
+                  :[{\"inputLabel\":\"test label\",\"inputValue\":\"test value\"}],\"\
+                  additionalPayRemitter\":null,\"productAdjustReason\":null,\"deliveryAdjustReason\"\
+                  :null,\"exchangeDeliveryAdjustReason\":null,\"productAdjustAmtPartnerShareAmt\"\
+                  :0,\"productAdjustAmtServiceShareAmt\":0,\"deliveryProposedAmtPartnerShareAmt\"\
+                  :0,\"deliveryProposedAmtServiceShareAmt\":0,\"exchangeDeliveryProposedAmtPartnerShareAmt\"\
+                  :0,\"exchangeDeliveryProposedAmtServiceShareAmt\":0}"
               post-cancel-exchanges:
                 value: "{\"calculateParam\":{\"orderNo\":\"202001100000000001\",\"\
                   cancelOrderOptionNo\":1,\"cancelCnt\":1,\"exchangeProductNo\":1,\"\
@@ -70,6 +96,17 @@ paths:
                   :[{\"inputLabel\":\"test label\",\"inputValue\":\"test value\"}],\"\
                   additionalPayRemitter\":null,\"productAdjustReason\":null}"
       responses:
+        "200":
+          description: "200"
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/cancel-exchanges1157243429'
+              examples:
+                post-cancel-exchanges-v11:
+                  value: "{\"claimNo\":1,\"claimedOptions\":[{\"originOrderOptionNo\"\
+                    :null,\"originOrderCnt\":null,\"orderOptionNo\":1,\"orderCnt\"\
+                    :1}]}"
         "204":
           description: "204"
   /cancel-exchanges/{no}/confirm-deposit:
@@ -90,12 +127,12 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/cancel-exchanges-no-confirm-deposit1217307166'
+              $ref: '#/components/schemas/return-exchanges-no-confirm-deposit-349468104'
             examples:
               put-cancel-exchanges-no-confirm-deposit:
                 value: "{\"additionalPayBankAccount\":{\"bank\":\"KB\",\"account\"\
-                  :\"136584\",\"depositorName\":\"와쳡맨\",\"bankName\":\"KOOKMIN BANK\"\
-                  },\"additionalPayRemitter\":\"홍길맨\"}"
+                  :\"136584\",\"depositorName\":\"와쳡맨\",\"bankName\":\"국민은행\"},\"\
+                  additionalPayRemitter\":\"홍길맨\"}"
       responses:
         "204":
           description: "204"
@@ -242,109 +279,121 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/claims2026232036'
+                $ref: '#/components/schemas/claims923741924'
               examples:
                 get-claims:
-                  value: "{\"contents\":[{\"claimNo\":1,\"claimYmdt\":\"2026-04-09\
-                    \ 09:54:09\",\"claimCompleteYmdt\":\"2026-04-09 09:54:09\",\"\
+                  value: "{\"contents\":[{\"claimNo\":1,\"claimYmdt\":\"2026-12-09\
+                    \ 08:59:07\",\"claimCompleteYmdt\":\"2026-12-09 08:59:07\",\"\
                     mallNo\":1,\"memberNo\":1,\"claimType\":\"CANCEL\",\"orderNo\"\
                     :\"1\",\"refundPayType\":\"CREDIT_CARD\",\"refundType\":\"PG\"\
-                    ,\"claimStatusType\":\"CANCEL_REQUEST\",\"treatmentStatusType\"\
-                    :null,\"claimAmt\":0,\"returnWayType\":null,\"returnAddress\"\
-                    :{\"name\":\"홍길동\",\"contact1\":\"010-1234-1234\",\"contact2\"\
-                    :null,\"mobileCountryCd\":\"82\",\"zipCd\":\"01234\",\"address\"\
-                    :\"서울특별시 구로구 구로동\",\"jibunAddress\":\"서울특별시 구로구 구로동 구로아파트\",\"\
-                    detailAddress\":\"101동 101호\",\"receiverCity\":null,\"receiverState\"\
-                    :null,\"note\":null,\"customsIdNumber\":null,\"countryCd\":\"\
-                    KR\",\"shippingEtcInfo\":null,\"addressView\":\"(01234) 서울특별시\
-                    \ 구로구 구로동 101동 101호\"},\"returnDeliveryCompanyType\":null,\"returnInvoiceNo\"\
-                    :null,\"orderOptionNos\":[1],\"claimedOptions\":[],\"responsibleObjectType\"\
-                    :\"BUYER\",\"treatmentAdminNo\":0,\"partnerNo\":null,\"claimReasonType\"\
-                    :\"CHANGE_MIND\",\"claimReasonDetail\":\"변심\",\"claimImageUrls\"\
-                    :[],\"claimData\":{\"amounts\":{\"before\":{\"order\":{\"payAmt\"\
+                    ,\"refundBankAccount\":null,\"claimStatusType\":\"CANCEL_REQUEST\"\
+                    ,\"treatmentStatusType\":null,\"claimAmt\":0,\"returnWayType\"\
+                    :null,\"returnAddress\":{\"name\":\"홍길동\",\"contact1\":\"010-1234-1234\"\
+                    ,\"contact2\":null,\"mobileCountryCd\":\"82\",\"zipCd\":\"01234\"\
+                    ,\"address\":\"서울특별시 구로구 구로동\",\"jibunAddress\":\"서울특별시 구로구 구로\
+                    동 구로아파트\",\"detailAddress\":\"101동 101호\",\"receiverCity\":null,\"\
+                    receiverState\":null,\"note\":null,\"customsIdNumber\":null,\"\
+                    countryCd\":\"KR\",\"shippingEtcInfo\":null,\"addressView\":\"\
+                    (01234) 서울특별시 구로구 구로동 101동 101호\"},\"returnDeliveryCompanyType\"\
+                    :null,\"returnInvoiceNo\":null,\"orderOptionNos\":[1],\"claimedOptions\"\
+                    :[],\"responsibleObjectType\":\"BUYER\",\"treatmentAdminNo\":0,\"\
+                    partnerNo\":null,\"claimReasonType\":\"CHANGE_MIND\",\"claimReasonDetail\"\
+                    :\"변심\",\"claimImageUrls\":[],\"claimData\":{\"amounts\":{\"before\"\
+                    :{\"order\":{\"payAmt\":0,\"accumulationPayAmt\":0,\"standardAmt\"\
+                    :0,\"immediateDiscountAmt\":0,\"additionalDiscountAmt\":0,\"remainingPgPayAmt\"\
+                    :0,\"remainingMainPayAmt\":0,\"freeGiftDiscountAmt\":0,\"externalPayAmt\"\
+                    :0,\"externalPayInfos\":[],\"mainPayAmt\":0},\"delivery\":{\"\
+                    deliveryGroupAmounts\":{\"deliveryAmt\":0,\"remoteDeliveryAmt\"\
+                    :0,\"prepaidDeliveryAmt\":0,\"prepaidRemoteDeliveryAmt\":0,\"\
+                    payOnDeliveryAmt\":0,\"payOnRemoteDeliveryAmt\":0,\"alreadyPaidTotalDeliveryAmt\"\
+                    :0,\"remainedBuyerPaidDeliveryAmt\":0,\"unfinishedDeliveryAdjustAmt\"\
+                    :0,\"finishedDeliveryAdjustAmt\":0,\"priorManualAdjustUnrefundedDecreaseAmt\"\
+                    :0,\"prepaid\":false,\"totalPrepaidDeliveryAmt\":0,\"totalDeliveryAmt\"\
+                    :0},\"deliveryAmt\":0,\"remoteDeliveryAmt\":0,\"totalDeliveryAmt\"\
+                    :0},\"accumulation\":{\"accumulationAmt\":0},\"coupon\":{\"cartCouponDiscountAmt\"\
+                    :0,\"productCouponDiscountAmt\":0,\"productCouponDiscountAmounts\"\
+                    :[{\"orderProductNo\":0,\"couponDiscountAmt\":0,\"mallProductNo\"\
+                    :0}]}},\"after\":{\"order\":{\"payAmt\":0,\"accumulationPayAmt\"\
+                    :0,\"standardAmt\":0,\"immediateDiscountAmt\":0,\"additionalDiscountAmt\"\
+                    :0,\"remainingPgPayAmt\":0,\"remainingMainPayAmt\":0,\"freeGiftDiscountAmt\"\
+                    :0,\"externalPayAmt\":0,\"externalPayInfos\":[],\"mainPayAmt\"\
+                    :0},\"delivery\":{\"deliveryGroupAmounts\":{\"deliveryAmt\":0,\"\
+                    remoteDeliveryAmt\":0,\"prepaidDeliveryAmt\":0,\"prepaidRemoteDeliveryAmt\"\
+                    :0,\"payOnDeliveryAmt\":0,\"payOnRemoteDeliveryAmt\":0,\"alreadyPaidTotalDeliveryAmt\"\
+                    :0,\"remainedBuyerPaidDeliveryAmt\":0,\"unfinishedDeliveryAdjustAmt\"\
+                    :0,\"finishedDeliveryAdjustAmt\":0,\"priorManualAdjustUnrefundedDecreaseAmt\"\
+                    :0,\"prepaid\":false,\"totalPrepaidDeliveryAmt\":0,\"totalDeliveryAmt\"\
+                    :0},\"deliveryAmt\":0,\"remoteDeliveryAmt\":0,\"totalDeliveryAmt\"\
+                    :0},\"accumulation\":{\"accumulationAmt\":0},\"coupon\":{\"cartCouponDiscountAmt\"\
+                    :0,\"productCouponDiscountAmt\":0,\"productCouponDiscountAmounts\"\
+                    :[{\"orderProductNo\":0,\"couponDiscountAmt\":0,\"mallProductNo\"\
+                    :0}]}},\"returnDelivery\":{\"returnDeliveryAmt\":0,\"returnRemoteDeliveryAmt\"\
+                    :0,\"processedDeliveryAmt\":0,\"prepaid\":true,\"isEmptyRemainedOptionsSameShipping\"\
+                    :false,\"totalPureReturnDeliveryAmt\":0,\"prepaidReturnDeliveryAmt\"\
+                    :0,\"prepaidReturnRemoteDeliveryAmt\":0,\"prepaidTotalReturnDeliveryAmt\"\
+                    :0,\"prepaidTotalPureReturnDeliveryAmt\":0,\"prepaidProcessedDeliveryAmt\"\
+                    :0,\"totalReturnDeliveryAmt\":0},\"exchangeDelivery\":{\"deliveryAmt\"\
+                    :0,\"remoteDeliveryAmt\":0,\"prepaidDeliveryAmt\":0,\"prepaidRemoteDeliveryAmt\"\
+                    :0,\"prepaid\":true,\"totalPrepaidDeliveryAmt\":0,\"totalDeliveryAmt\"\
+                    :0},\"deliveryAdjustAmt\":0,\"refundDeliveryAmt\":0,\"buyerPaidBeforeDeliveryAmt\"\
+                    :null,\"buyerPaidAfterDeliveryAmt\":null,\"sellerPaidInitialDeliveryAmt\"\
+                    :null,\"maxAdjustableInitialDeliveryAmt\":null,\"adjustedAmounts\"\
+                    :{\"payAmt\":0,\"mainPayAmt\":0,\"accumulationPayAmt\":0,\"additionalPayAmt\"\
+                    :0,\"externalPayAmt\":0,\"externalPayInfos\":[],\"complexRefundPgAmt\"\
+                    :0,\"complexRefundAccountAmt\":0,\"claimAmt\":0},\"productAdjustAmt\"\
+                    :0,\"returnDeliveryAdjustAmt\":0,\"exchangeDeliveryAdjustAmt\"\
+                    :0,\"initialDeliveryAmt\":0,\"refund\":{\"order\":{\"payAmt\"\
                     :0,\"accumulationPayAmt\":0,\"standardAmt\":0,\"immediateDiscountAmt\"\
                     :0,\"additionalDiscountAmt\":0,\"remainingPgPayAmt\":0,\"remainingMainPayAmt\"\
                     :0,\"freeGiftDiscountAmt\":0,\"externalPayAmt\":0,\"externalPayInfos\"\
                     :[],\"mainPayAmt\":0},\"delivery\":{\"deliveryGroupAmounts\":{\"\
                     deliveryAmt\":0,\"remoteDeliveryAmt\":0,\"prepaidDeliveryAmt\"\
                     :0,\"prepaidRemoteDeliveryAmt\":0,\"payOnDeliveryAmt\":0,\"payOnRemoteDeliveryAmt\"\
-                    :0,\"alreadyPaidTotalDeliveryAmt\":0,\"totalPrepaidDeliveryAmt\"\
-                    :0,\"totalDeliveryAmt\":0},\"deliveryAmt\":0,\"remoteDeliveryAmt\"\
-                    :0,\"totalDeliveryAmt\":0},\"accumulation\":{\"accumulationAmt\"\
-                    :0},\"coupon\":{\"cartCouponDiscountAmt\":0,\"productCouponDiscountAmt\"\
-                    :0,\"productCouponDiscountAmounts\":[{\"orderProductNo\":0,\"\
-                    couponDiscountAmt\":0}]}},\"after\":{\"order\":{\"payAmt\":0,\"\
-                    accumulationPayAmt\":0,\"standardAmt\":0,\"immediateDiscountAmt\"\
-                    :0,\"additionalDiscountAmt\":0,\"remainingPgPayAmt\":0,\"remainingMainPayAmt\"\
-                    :0,\"freeGiftDiscountAmt\":0,\"externalPayAmt\":0,\"externalPayInfos\"\
-                    :[],\"mainPayAmt\":0},\"delivery\":{\"deliveryGroupAmounts\":{\"\
-                    deliveryAmt\":0,\"remoteDeliveryAmt\":0,\"prepaidDeliveryAmt\"\
-                    :0,\"prepaidRemoteDeliveryAmt\":0,\"payOnDeliveryAmt\":0,\"payOnRemoteDeliveryAmt\"\
-                    :0,\"alreadyPaidTotalDeliveryAmt\":0,\"totalPrepaidDeliveryAmt\"\
-                    :0,\"totalDeliveryAmt\":0},\"deliveryAmt\":0,\"remoteDeliveryAmt\"\
-                    :0,\"totalDeliveryAmt\":0},\"accumulation\":{\"accumulationAmt\"\
-                    :0},\"coupon\":{\"cartCouponDiscountAmt\":0,\"productCouponDiscountAmt\"\
-                    :0,\"productCouponDiscountAmounts\":[{\"orderProductNo\":0,\"\
-                    couponDiscountAmt\":0}]}},\"returnDelivery\":{\"returnDeliveryAmt\"\
-                    :0,\"returnRemoteDeliveryAmt\":0,\"processedDeliveryAmt\":0,\"\
-                    prepaid\":true,\"totalPureReturnDeliveryAmt\":0,\"prepaidReturnDeliveryAmt\"\
-                    :0,\"prepaidReturnRemoteDeliveryAmt\":0,\"prepaidTotalReturnDeliveryAmt\"\
-                    :0,\"prepaidTotalPureReturnDeliveryAmt\":0,\"totalReturnDeliveryAmt\"\
-                    :0,\"prepaidProcessedDeliveryAmt\":0},\"exchangeDelivery\":{\"\
-                    deliveryAmt\":0,\"remoteDeliveryAmt\":0,\"prepaidDeliveryAmt\"\
-                    :0,\"prepaidRemoteDeliveryAmt\":0,\"prepaid\":true,\"totalPrepaidDeliveryAmt\"\
-                    :0,\"totalDeliveryAmt\":0},\"deliveryAdjustAmt\":0,\"refundDeliveryAmt\"\
-                    :0,\"adjustedAmounts\":{\"payAmt\":0,\"mainPayAmt\":0,\"accumulationPayAmt\"\
-                    :0,\"additionalPayAmt\":0,\"externalPayAmt\":0,\"externalPayInfos\"\
-                    :[],\"complexRefundPgAmt\":0,\"complexRefundAccountAmt\":0,\"\
-                    claimAmt\":0},\"productAdjustAmt\":0,\"returnDeliveryAdjustAmt\"\
-                    :0,\"exchangeDeliveryAdjustAmt\":0,\"initialDeliveryAmt\":0,\"\
-                    refund\":{\"order\":{\"payAmt\":0,\"accumulationPayAmt\":0,\"\
-                    standardAmt\":0,\"immediateDiscountAmt\":0,\"additionalDiscountAmt\"\
-                    :0,\"remainingPgPayAmt\":0,\"remainingMainPayAmt\":0,\"freeGiftDiscountAmt\"\
-                    :0,\"externalPayAmt\":0,\"externalPayInfos\":[],\"mainPayAmt\"\
-                    :0},\"delivery\":{\"deliveryGroupAmounts\":{\"deliveryAmt\":0,\"\
-                    remoteDeliveryAmt\":0,\"prepaidDeliveryAmt\":0,\"prepaidRemoteDeliveryAmt\"\
-                    :0,\"payOnDeliveryAmt\":0,\"payOnRemoteDeliveryAmt\":0,\"alreadyPaidTotalDeliveryAmt\"\
-                    :0,\"totalPrepaidDeliveryAmt\":0,\"totalDeliveryAmt\":0},\"deliveryAmt\"\
+                    :0,\"alreadyPaidTotalDeliveryAmt\":0,\"remainedBuyerPaidDeliveryAmt\"\
+                    :0,\"unfinishedDeliveryAdjustAmt\":0,\"finishedDeliveryAdjustAmt\"\
+                    :0,\"priorManualAdjustUnrefundedDecreaseAmt\":0,\"prepaid\":false,\"\
+                    totalPrepaidDeliveryAmt\":0,\"totalDeliveryAmt\":0},\"deliveryAmt\"\
                     :0,\"remoteDeliveryAmt\":0,\"totalDeliveryAmt\":0},\"accumulation\"\
                     :{\"accumulationAmt\":0},\"coupon\":{\"cartCouponDiscountAmt\"\
                     :0,\"productCouponDiscountAmt\":0,\"productCouponDiscountAmounts\"\
-                    :[{\"orderProductNo\":0,\"couponDiscountAmt\":0}]}}},\"shipping\"\
-                    :{\"originalShippingNo\":0,\"shippingNo\":0,\"deliveryGroupNo\"\
-                    :0,\"deliveryTemplateNo\":0,\"deliveryType\":\"PARCEL_DELIVERY\"\
-                    ,\"requiresShipping\":true,\"combined\":false,\"divided\":false,\"\
-                    prepaid\":true,\"hasAdjustedExchangeDeliveryAmt\":false,\"address\"\
+                    :[{\"orderProductNo\":0,\"couponDiscountAmt\":0,\"mallProductNo\"\
+                    :0}]}}},\"shipping\":{\"originalShippingNo\":0,\"shippingNo\"\
+                    :0,\"deliveryGroupNo\":0,\"deliveryTemplateNo\":0,\"deliveryType\"\
+                    :\"PARCEL_DELIVERY\",\"requiresShipping\":true,\"combined\":false,\"\
+                    divided\":false,\"prepaid\":true,\"hasAdjustedExchangeDeliveryAmt\"\
+                    :false,\"address\":{\"zipCd\":\"\",\"address\":\"\",\"jibunAddress\"\
+                    :null,\"receiverCity\":null,\"receiverState\":null,\"name\":\"\
+                    \",\"detailAddress\":null,\"contact1\":\"\",\"contact2\":null,\"\
+                    mobileCountryCd\":null,\"customsIdNumber\":null,\"countryCd\"\
+                    :\"KR\",\"shippingEtcInfo\":null},\"invoiceNo\":null,\"deliveryCompanyType\"\
+                    :null,\"customsIdNumber\":null},\"exchangeShipping\":{\"originalShippingNo\"\
+                    :0,\"shippingNo\":0,\"deliveryGroupNo\":0,\"deliveryTemplateNo\"\
+                    :0,\"deliveryType\":\"PARCEL_DELIVERY\",\"requiresShipping\":true,\"\
+                    combined\":false,\"divided\":false,\"prepaid\":true,\"address\"\
                     :{\"zipCd\":\"\",\"address\":\"\",\"jibunAddress\":null,\"receiverCity\"\
                     :null,\"receiverState\":null,\"name\":\"\",\"detailAddress\":null,\"\
                     contact1\":\"\",\"contact2\":null,\"mobileCountryCd\":null,\"\
                     customsIdNumber\":null,\"countryCd\":\"KR\",\"shippingEtcInfo\"\
-                    :null},\"invoiceNo\":null,\"deliveryCompanyType\":null,\"customsIdNumber\"\
-                    :null},\"exchangeShipping\":{\"originalShippingNo\":0,\"shippingNo\"\
-                    :0,\"deliveryGroupNo\":0,\"deliveryTemplateNo\":0,\"deliveryType\"\
-                    :\"PARCEL_DELIVERY\",\"requiresShipping\":true,\"combined\":false,\"\
-                    divided\":false,\"prepaid\":true,\"address\":{\"zipCd\":\"\",\"\
-                    address\":\"\",\"jibunAddress\":null,\"receiverCity\":null,\"\
-                    receiverState\":null,\"name\":\"\",\"detailAddress\":null,\"contact1\"\
-                    :\"\",\"contact2\":null,\"mobileCountryCd\":null,\"customsIdNumber\"\
-                    :null,\"countryCd\":\"KR\",\"shippingEtcInfo\":null},\"deliveryAmt\"\
-                    :0,\"remoteDeliveryAmt\":0,\"returnDeliveryAmt\":0,\"receiverInputLater\"\
-                    :false},\"coupon\":{\"cartCoupon\":{\"couponNo\":1,\"couponIssueNo\"\
-                    :1,\"couponName\":\"쿠폰\",\"couponSubType\":\"NONE\",\"orderProductNo\"\
-                    :1,\"restores\":false},\"productCoupons\":[{\"couponNo\":1,\"\
-                    couponIssueNo\":1,\"couponName\":\"쿠폰\",\"couponSubType\":\"NONE\"\
-                    ,\"orderProductNo\":1,\"restores\":false}]},\"exchangeProduct\"\
-                    :{\"additionalDiscountAmt\":0},\"cancelProduct\":{\"adjustedAmt\"\
-                    :0},\"refundType\":\"ZERO_REFUND\",\"overflowsPgAmt\":false},\"\
-                    additionalPayType\":null,\"additionalPayBankAccount\":null,\"\
-                    additionalPayRemitter\":null,\"sellerPaysClaimedDelivery\":true,\"\
-                    firstOrderOptionNo\":null,\"claimClassType\":\"RETURN_EXCHANGE\"\
-                    ,\"returnDeliveryCompanyTypeLabel\":null}],\"totalCount\":1}"
+                    :null},\"deliveryAmt\":0,\"remoteDeliveryAmt\":0,\"returnDeliveryAmt\"\
+                    :0,\"receiverInputLater\":false},\"coupon\":{\"cartCoupon\":{\"\
+                    couponNo\":1,\"couponIssueNo\":1,\"couponName\":\"쿠폰\",\"couponSubType\"\
+                    :\"NONE\",\"orderProductNo\":1,\"restores\":false},\"productCoupons\"\
+                    :[{\"couponNo\":1,\"couponIssueNo\":1,\"couponName\":\"쿠폰\",\"\
+                    couponSubType\":\"NONE\",\"orderProductNo\":1,\"restores\":false}]},\"\
+                    exchangeProduct\":{\"additionalDiscountAmt\":0,\"appliedImmediateDiscountPrice\"\
+                    :0,\"cartCouponNo\":null},\"cancelProduct\":{\"adjustedAmt\":0},\"\
+                    refundType\":\"ZERO_REFUND\",\"couponRetention\":{\"retainsCartCoupon\"\
+                    :false},\"overflowsPgAmt\":false},\"additionalPayType\":null,\"\
+                    additionalPayBankAccount\":null,\"additionalPayRemitter\":null,\"\
+                    sellerPaysClaimedDelivery\":true,\"firstOrderOptionNo\":null,\"\
+                    claimClassType\":\"RETURN_EXCHANGE\",\"returnDeliveryAmtAdjustReason\"\
+                    :\"반품배송비 조정\",\"refundHoldReason\":\"파손 확인 후 환불\",\"refundNo\"\
+                    :1,\"returnDeliveryCompanyTypeLabel\":null}],\"totalCount\":1}"
   /claims/available-complex-refund-amt:
     post:
       tags:
       - Claim
-      summary: 관리자 지정 환불 - 환불 가능 금액 조회하기 (개발중)
+      summary: 관리자 지정 환불 - 환불 가능 금액 조회하기
       description: "\n## 부가설명 및 특이사항\n관리자 지정 환불 클레임 신청시, 각 환불수단 별 최대로 입력 가능한 환불금액을\
         \ 반환합니다. <br/>\n각 환불수단 별 금액 합계는 환불 금액 (refundAmt) 과 동일해야 합니다.<br/>\n<br/>\n\
         refundAmt 가 양수인 경우, 고객에게 환불되는 금액을 의미합니다.<br/>\nrefundAmt 가 음수인 경우, 고객이 추가로\
@@ -469,7 +518,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/claims-claimNo-already-delivery-1650250404'
+              $ref: '#/components/schemas/claims-claimNo-already-delivery1091531869'
             examples:
               put-claims-no-already-delivery:
                 value: "{\"releaseYmd\":\"2020-01-01\",\"invoiceNo\":\"123456\",\"\
@@ -588,10 +637,83 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/claims-claimNo-assign-return-invoice-2002730596'
+              $ref: '#/components/schemas/claims-claimNo-assign-return-invoice-411181291'
             examples:
               put-claims-no-assign-return-invoice:
                 value: "{\"deliveryCompanyType\":\"CJ\",\"returnInvoiceNo\":\"\"}"
+      responses:
+        "204":
+          description: "204"
+  /claims/{claimNo}/complete-refund:
+    put:
+      tags:
+      - Claim
+      summary: 환불완료 처리
+      description: |2
+
+        ## 부가설명 및 특이사항
+        환불 보류 클레임을 완료 시키는 API 입니다.
+        **실제 금전 환불은 일어나지 않습니다** — 외부 시스템에서 실제 환불을 먼저 완료한 뒤 호출해야 합니다.
+        환불 금액·환불 계좌는 변경하지 않습니다.
+
+        ### 호출 조건
+        - **서비스 권한으로만** 호출할 수 있습니다. 파트너 권한으로는 호출할 수 없습니다.
+        - 대상 클레임 종류는 **주문취소·옵션취소·반품** 입니다. 교환 클레임은 거부됩니다.
+        - 대상 클레임 상태는 **환불보류** 입니다. 환불대기 등 다른 상태는 거부됩니다.
+        - 대상 환불수단은 **무통장입금·외부연동주문·0원환불** (관리자 지정 환불은 현금 환불액이 있는 경우) 입니다.
+        PG 결제 등 그 밖의 환불수단은 거부됩니다.
+        - 외부연동주문·0원환불이 아니면 클레임에 **환불계좌가 등록되어 있어야** 합니다. 없으면 거부됩니다.
+        이 API 는 계좌를 받지 않으므로, 계좌 등록이 필요하면 어드민에서 처리해야 합니다.
+
+        ### 연동 전 반드시 알아야 할 동작
+        - **묶인 클레임이 함께 완료됩니다.** 하나의 환불 건에 여러 클레임이 묶여 있으면 그중 하나의
+        클레임번호로 호출해도 묶인 클레임 전부가 완료됩니다. 클레임마다 반복 호출하면 두 번째부터는
+        "이미 처리됨" 오류가 납니다.
+        - **주문 상태 동기화가 늦거나 실패할 수 있습니다.** 클레임 완료 후 주문 상태 동기화가 별도로
+        진행되며, 이 동기화가 실패해도 API 는 성공을 반환하고 클레임은 완료 상태로 남습니다.
+      operationId: put-claims-no-complete-refund
+      parameters:
+      - name: claimNo
+        in: path
+        description: 클레임 번호^|1
+        required: true
+        schema:
+          type: integer
+          format: int32
+      - name: systemKey
+        in: header
+        description: "\n 시스템 키 (외부시스템 연동을 위한 server API 호출 키)\n - 발급경로: 워크스페이스> 셀러\
+          어드민> 신규 앱(App) 등록 시 수정페이지에서 확인가능 \n - 앱 기준으로 systemKey 발급됨\n^|test-system-key"
+        required: true
+        schema:
+          type: string
+        example: test-system-key
+      - name: Authorization
+        in: header
+        description: "\n \n 인증토큰 (Bearer 발급받은 엑세스 토큰)\n \n - 형식: Bearer {access_token}\
+          \ (중간에 띄어쓰기 필수입니다.)\n\n - 발급경로: POST /auth/token 또는 POST /auth/token/long-lived\
+          \ 의 응답 값으로 내려온 access_token\n^|Bearer ABCDERAdjflaskjdfosiaetlkfs"
+        required: false
+        schema:
+          type: string
+        example: Bearer ABCDERAdjflaskjdfosiaetlkfs
+      - name: mallKey
+        in: header
+        description: " 외부 API 연동키 (외부시스템연동 코드)\n \n ※ server API 호출하는 기존 방식으로, 향후\
+          \ fade out될 수 있습니다.<br />\n\n Authorization을 입력을 통한 serverAPI 호출방식 권장드립니\
+          다.<br />\n\n (Authorization 입력했을 경우, mallKey는 null로 보내시길 바랍니다.)<br />\n\n\
+          \ ^|각 어드민에서 복사된 값"
+        required: false
+        schema:
+          type: string
+        example: QUZjUHlHV0JtdUFrSWVyUmhnRUFTcUt1SzR3ckFRSk0
+      - name: Version
+        in: header
+        description: API 버전^|1.0
+        required: true
+        schema:
+          type: string
+        example: "1.0"
       responses:
         "204":
           description: "204"
@@ -721,7 +843,22 @@ paths:
       tags:
       - OptionCancel
       summary: 옵션 취소 신청하기
-      description: "\n## 부가설명 및 특이사항\n옵션 취소 신청 API입니다.\n       "
+      description: |2
+
+        ## 부가설명 및 특이사항
+        옵션 취소 신청 API입니다.
+        `Version` 헤더 값에 따라 초도배송비 처리 방식이 달라집니다.
+
+        ### Version 1.0
+        초도배송비는 자동으로 계산됩니다.<br>
+
+        ### Version 1.1
+        초도배송비 조정금액(`deliveryProposedAmt`)과 조정 사유(`deliveryAdjustReason`)를 직접 입력할 수 있습니다.<br>
+        조정금액을 입력하지 않으면 초도배송비는 자동으로 계산됩니다.<br>
+        조정금액의 파트너·서비스 분담금(`deliveryProposedAmtPartnerShareAmt`, `deliveryProposedAmtServiceShareAmt`)을 입력할 수 있으며,
+        모두 입력하지 않으면 파트너가 전액 부담합니다.<br>
+
+        버전별 요청 예시는 하단 `Examples` 의 콤보박스에서 조회할 수 있습니다.
       operationId: post-option-cancels
       parameters:
       - name: systemKey
@@ -762,15 +899,24 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/option-cancels1365966632'
+              $ref: '#/components/schemas/option-cancels830721019'
             examples:
               post-option-cancels:
                 value: "{\"orderNo\":\"202003141914010000\",\"orderOptionParams\"\
                   :[{\"orderOptionNo\":1,\"claimCnt\":1,\"reasonType\":null,\"reasonDetail\"\
                   :null}],\"responsibleObjectType\":\"SELLER\",\"reasonType\":null,\"\
                   reasonDetail\":null,\"refundBankAccount\":{\"bank\":\"KB\",\"account\"\
-                  :\"\",\"depositorName\":\"\",\"bankName\":\"KOOKMIN BANK\"},\"complexRefundAdjust\"\
+                  :\"\",\"depositorName\":\"\",\"bankName\":\"국민은행\"},\"complexRefundAdjust\"\
                   :null,\"sellerPaysClaimedDelivery\":true}"
+              post-option-cancels-v1-1:
+                value: "{\"orderNo\":\"202003141914010000\",\"orderOptionParams\"\
+                  :[{\"orderOptionNo\":1,\"claimCnt\":1,\"reasonType\":null,\"reasonDetail\"\
+                  :null}],\"responsibleObjectType\":\"SELLER\",\"reasonType\":null,\"\
+                  reasonDetail\":null,\"refundBankAccount\":{\"bank\":\"KB\",\"account\"\
+                  :\"\",\"depositorName\":\"\",\"bankName\":\"국민은행\"},\"complexRefundAdjust\"\
+                  :null,\"sellerPaysClaimedDelivery\":true,\"deliveryProposedAmt\"\
+                  :null,\"deliveryAdjustReason\":null,\"deliveryProposedAmtPartnerShareAmt\"\
+                  :0,\"deliveryProposedAmtServiceShareAmt\":0}"
       responses:
         "204":
           description: "204"
@@ -934,7 +1080,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/order-cancels1019577912'
+              $ref: '#/components/schemas/order-cancels1069848186'
             examples:
               post-order-cancels:
                 value: "{\"orderNo\":\"202003141914010000\",\"reasonType\":\"CHANGE_MIND\"\
@@ -944,6 +1090,74 @@ paths:
       responses:
         "204":
           description: "204"
+  /refunds/{refundNo}:
+    get:
+      tags:
+      - Refund
+      summary: 환불번호로 환불 정보 조회하기
+      description: |-
+        환불번호로 환불의 금액·세금 정보를 조회합니다. 개인정보(환불계좌 등)는 응답하지 않습니다.
+
+        - 요청 몰의 환불이 아니거나 존재하지 않으면 404
+        - partnerNo 헤더의 파트너가 NORMAL 파트너이면 403
+      operationId: get-refund
+      parameters:
+      - name: refundNo
+        in: path
+        description: 환불번호^|1
+        required: true
+        schema:
+          type: integer
+          format: int32
+      - name: systemKey
+        in: header
+        description: "\n 시스템 키 (외부시스템 연동을 위한 server API 호출 키)\n - 발급경로: 워크스페이스> 셀러\
+          어드민> 신규 앱(App) 등록 시 수정페이지에서 확인가능 \n - 앱 기준으로 systemKey 발급됨\n^|test-system-key"
+        required: true
+        schema:
+          type: string
+        example: test-system-key
+      - name: Authorization
+        in: header
+        description: "\n \n 인증토큰 (Bearer 발급받은 엑세스 토큰)\n \n - 형식: Bearer {access_token}\
+          \ (중간에 띄어쓰기 필수입니다.)\n\n - 발급경로: POST /auth/token 또는 POST /auth/token/long-lived\
+          \ 의 응답 값으로 내려온 access_token\n^|Bearer ABCDERAdjflaskjdfosiaetlkfs"
+        required: false
+        schema:
+          type: string
+        example: Bearer ABCDERAdjflaskjdfosiaetlkfs
+      - name: mallKey
+        in: header
+        description: " 외부 API 연동키 (외부시스템연동 코드)\n \n ※ server API 호출하는 기존 방식으로, 향후\
+          \ fade out될 수 있습니다.<br />\n\n Authorization을 입력을 통한 serverAPI 호출방식 권장드립니\
+          다.<br />\n\n (Authorization 입력했을 경우, mallKey는 null로 보내시길 바랍니다.)<br />\n\n\
+          \ ^|각 어드민에서 복사된 값"
+        required: false
+        schema:
+          type: string
+        example: test-mall-key
+      - name: Version
+        in: header
+        description: API 버전^|1.0
+        required: true
+        schema:
+          type: string
+        example: "1.0"
+      responses:
+        "200":
+          description: "200"
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/refunds-refundNo-1143194112'
+              examples:
+                get-refund:
+                  value: "{\"refundNo\":1,\"orderNo\":\"202611010000000001\",\"refundStatusType\"\
+                    :\"DONE\",\"refundType\":\"PG\",\"payType\":\"CREDIT_CARD\",\"\
+                    refundAmt\":9900,\"mainRefundAmt\":9900,\"subRefundAmt\":0,\"\
+                    salesTaxAmt\":0,\"customsDutyAmt\":0,\"remainCancelPossibleAmt\"\
+                    :0,\"externalPayAmt\":0,\"refundTax\":{\"taxFreeAmt\":0,\"taxableAmt\"\
+                    :9000,\"vatAmt\":900}}"
   /return-exchanges:
     post:
       tags:
@@ -954,13 +1168,21 @@ paths:
         ## 부가설명 및 특이사항
         반품 교환을 신청하는 API입니다.
         배송안함 상품에는 사용할 수 없습니다.
+        `Version` 헤더 값에 따라 배송비 처리 방식이 달라집니다.
 
-        ### V1.1 (중요사항)
-        `판매자 귀책`에서도 반품배송비, 교환배송비 조정이 가능합니다.<br>
-        V1.0 에서는 반품배송비/교환배송비 조정금액을 입력하지 않아도 전액 판매자 부담이었으나,<br>
+        ### Version 1.0
+        초도배송비는 자동으로 계산됩니다.<br>
+        `판매자 귀책`이면 반품배송비/교환 재발송 배송비 조정금액을 입력하지 않아도 전액 판매자가 부담합니다.<br>
+
+        ### Version 1.1
+        초도배송비 조정금액(`calculateParam.deliveryProposedAmt`)과 조정 사유(`deliveryAdjustReason`)를 직접 입력할 수 있습니다.<br>
+        조정금액을 입력하지 않으면 초도배송비는 자동으로 계산됩니다.<br>
+        `판매자 귀책`에서도 반품배송비, 교환 재발송 배송비 조정이 가능합니다.<br>
+        (중요) `판매자 귀책`일 때 V1.0 에서는 반품배송비/교환 재발송 배송비 조정금액을 입력하지 않아도 전액 판매자 부담이었으나,
         V1.1 에서는 `입력하지 않으면 전액 고객에게 부과`되오니, 염두하시어 사용하시기 바랍니다.<br>
+        상품 조정금액과 각 배송비 조정금액의 파트너·서비스 분담금을 입력할 수 있으며, 모두 입력하지 않으면 파트너가 전액 부담합니다.<br>
 
-        V1.1 API Spec 은 하단 `Examples` 의 콤보박스를 통해 v11 API Spec을 조회할 수 있습니다.
+        버전별 요청 예시는 하단 `Examples` 의 콤보박스에서 조회할 수 있습니다.
       operationId: post-return-exchanges-v1
       parameters:
       - name: systemKey
@@ -1001,34 +1223,38 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/return-exchanges525691568'
+              $ref: '#/components/schemas/return-exchanges1472824080'
             examples:
               post-return-exchanges-v11:
                 value: "{\"calculateParam\":{\"orderNo\":\"202001100000000001\",\"\
                   cancelOrderOptionNo\":1,\"cancelCnt\":1,\"exchangeProductNo\":1,\"\
                   exchangeOptionNo\":1,\"exchangeCnt\":1,\"responsibleObjectType\"\
                   :\"BUYER\",\"refundType\":\"PG\",\"complexRefundAdjust\":null,\"\
-                  productAdjustAmt\":0,\"sellerPaysClaimedDelivery\":false,\"returnDeliveryProposedAmt\"\
-                  :0,\"exchangeDeliveryProposedAmt\":0,\"returnWayType\":\"SELLER_COLLECT\"\
-                  ,\"returnAddress\":{\"zipCd\":\"12312\",\"address\":\"test\",\"\
-                  jibunAddress\":\"test\",\"receiverCity\":null,\"receiverState\"\
-                  :null,\"name\":\"hello\",\"detailAddress\":\"my address\",\"contact1\"\
-                  :\"01012341234\",\"contact2\":null,\"mobileCountryCd\":\"82\",\"\
-                  customsIdNumber\":null,\"countryCd\":\"KR\",\"receiverFirstName\"\
-                  :null,\"receiverLastName\":null},\"exchangeAddress\":{\"zipCd\"\
+                  productAdjustAmt\":0,\"sellerPaysClaimedDelivery\":false,\"deliveryProposedAmt\"\
+                  :null,\"returnDeliveryProposedAmt\":0,\"exchangeDeliveryProposedAmt\"\
+                  :0,\"returnWayType\":\"SELLER_COLLECT\",\"returnAddress\":{\"zipCd\"\
                   :\"12312\",\"address\":\"test\",\"jibunAddress\":\"test\",\"receiverCity\"\
                   :null,\"receiverState\":null,\"name\":\"hello\",\"detailAddress\"\
                   :\"my address\",\"contact1\":\"01012341234\",\"contact2\":null,\"\
                   mobileCountryCd\":\"82\",\"customsIdNumber\":null,\"countryCd\"\
-                  :\"KR\",\"receiverFirstName\":null,\"receiverLastName\":null}},\"\
-                  invoiceNo\":\"\",\"deliveryCompanyType\":null,\"additionalPayType\"\
+                  :\"KR\",\"receiverFirstName\":null,\"receiverLastName\":null},\"\
+                  exchangeAddress\":{\"zipCd\":\"12312\",\"address\":\"test\",\"jibunAddress\"\
+                  :\"test\",\"receiverCity\":null,\"receiverState\":null,\"name\"\
+                  :\"hello\",\"detailAddress\":\"my address\",\"contact1\":\"01012341234\"\
+                  ,\"contact2\":null,\"mobileCountryCd\":\"82\",\"customsIdNumber\"\
+                  :null,\"countryCd\":\"KR\",\"receiverFirstName\":null,\"receiverLastName\"\
+                  :null}},\"invoiceNo\":\"\",\"deliveryCompanyType\":null,\"additionalPayType\"\
                   :null,\"reasonDetail\":\"test\",\"reasonType\":\"CHANGE_MIND\",\"\
                   refundBankAccount\":null,\"additionalPayBankAccount\":null,\"additionalPayRemitter\"\
-                  :null,\"productAdjustReason\":null,\"returnDeliveryAdjustReason\"\
-                  :\"test\",\"exchangeDeliveryAdjustReason\":\"test\",\"returnExchangeImages\"\
-                  :[],\"returnDeliveryNote\":null,\"exchangeDeliveryNote\":null,\"\
-                  purchaserInputs\":[{\"inputLabel\":\"test label\",\"inputValue\"\
-                  :\"test value\"}]}"
+                  :null,\"productAdjustReason\":null,\"deliveryAdjustReason\":null,\"\
+                  returnDeliveryAdjustReason\":\"test\",\"exchangeDeliveryAdjustReason\"\
+                  :\"test\",\"returnExchangeImages\":[],\"returnDeliveryNote\":null,\"\
+                  exchangeDeliveryNote\":null,\"purchaserInputs\":[{\"inputLabel\"\
+                  :\"test label\",\"inputValue\":\"test value\"}],\"productAdjustAmtPartnerShareAmt\"\
+                  :0,\"productAdjustAmtServiceShareAmt\":0,\"deliveryProposedAmtPartnerShareAmt\"\
+                  :0,\"deliveryProposedAmtServiceShareAmt\":0,\"returnDeliveryProposedAmtPartnerShareAmt\"\
+                  :0,\"returnDeliveryProposedAmtServiceShareAmt\":0,\"exchangeDeliveryProposedAmtPartnerShareAmt\"\
+                  :0,\"exchangeDeliveryProposedAmtServiceShareAmt\":0}"
               post-return-exchanges-v10:
                 value: "{\"calculateParam\":{\"orderNo\":\"202001100000000001\",\"\
                   cancelOrderOptionNo\":1,\"cancelCnt\":1,\"exchangeProductNo\":1,\"\
@@ -1061,7 +1287,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/returns1157243429'
+                $ref: '#/components/schemas/cancel-exchanges1157243429'
               examples:
                 post-return-exchanges-v11:
                   value: "{\"claimNo\":1,\"claimedOptions\":[{\"originOrderOptionNo\"\
@@ -1183,12 +1409,12 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/cancel-exchanges-no-confirm-deposit1217307166'
+              $ref: '#/components/schemas/return-exchanges-no-confirm-deposit-349468104'
             examples:
               put-return-exchanges-no-confirm-deposit:
                 value: "{\"additionalPayBankAccount\":{\"bank\":\"KB\",\"account\"\
-                  :\"136584\",\"depositorName\":\"와쳡맨\",\"bankName\":\"KOOKMIN BANK\"\
-                  },\"additionalPayRemitter\":\"홍길맨\"}"
+                  :\"136584\",\"depositorName\":\"와쳡맨\",\"bankName\":\"국민은행\"},\"\
+                  additionalPayRemitter\":\"홍길맨\"}"
       responses:
         "204":
           description: "204"
@@ -1197,18 +1423,25 @@ paths:
       tags:
       - Return
       summary: 반품신청하기
-      description: |2+
+      description: |2
 
         ## 부가설명 및 특이사항
         반품 신청 API입니다.
+        `Version` 헤더 값에 따라 배송비 처리 방식이 달라집니다.
 
-        ### V1.1 (중요사항)
-        `판매자 귀책`에서도 반품배송비, 교환배송비 조정이 가능합니다.<br>
-        V1.0 에서는 반품배송비/교환배송비 조정금액을 입력하지 않아도 전액 판매자 부담이었으나,<br>
-        V1.1 에서는 `입력하지 않으면 전액 고객에게 부과`되오니, 염두하시어 사용하시기 바랍니다.<br>
+        ### Version 1.0
+        초도배송비는 자동으로 계산됩니다.<br>
+        `판매자 귀책`이면 반품배송비는 전액 판매자가 부담합니다.<br>
 
-        V1.1 API Spec 은 하단 `Examples` 의 콤보박스를 통해 v11 API Spec을 조회할 수 있습니다.
+        ### Version 1.1
+        초도배송비 조정금액(`deliveryProposedAmt`)과 조정 사유(`deliveryAdjustReason`)를 직접 입력할 수 있습니다.<br>
+        조정금액을 입력하지 않으면 초도배송비는 자동으로 계산됩니다.<br>
+        `판매자 귀책`에서도 반품배송비 조정금액(`returnDeliveryProposedAmt`)을 입력할 수 있습니다.<br>
+        (중요) `판매자 귀책`일 때 V1.0 에서는 반품배송비가 전액 판매자 부담이었으나,
+        V1.1 에서는 반품배송비 조정금액을 `입력하지 않으면 전액 고객에게 부과`되오니, 염두하시어 사용하시기 바랍니다.<br>
+        각 조정금액의 파트너·서비스 분담금을 입력할 수 있으며, 모두 입력하지 않으면 파트너가 전액 부담합니다.<br>
 
+        버전별 요청 예시는 하단 `Examples` 의 콤보박스에서 조회할 수 있습니다.
       operationId: post-returns-v1
       parameters:
       - name: systemKey
@@ -1249,7 +1482,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/returns-495843492'
+              $ref: '#/components/schemas/returns203393714'
             examples:
               post-returns-v11:
                 value: "{\"claimImageUrls\":null,\"claimReasonType\":\"CHANGE_MIND\"\
@@ -1263,8 +1496,11 @@ paths:
                   :\"SELLER_COLLECT\",\"claimedProductOptions\":[{\"orderProductOptionNo\"\
                   :1,\"productCnt\":1,\"reasonType\":null,\"reasonDetail\":null}],\"\
                   deliveryCompanyType\":\"CJ\",\"invoiceNo\":\"12312312\",\"responsibleObjectType\"\
-                  :\"BUYER\",\"returnDeliveryProposedAmt\":0,\"returnDeliveryAdjustReason\"\
-                  :\"\",\"complexRefundRequest\":null,\"refundAdjustRequestAmt\":null,\"\
+                  :\"BUYER\",\"deliveryProposedAmt\":null,\"deliveryAdjustReason\"\
+                  :null,\"deliveryProposedAmtPartnerShareAmt\":0,\"deliveryProposedAmtServiceShareAmt\"\
+                  :0,\"returnDeliveryProposedAmt\":0,\"returnDeliveryAdjustReason\"\
+                  :\"\",\"returnDeliveryProposedAmtPartnerShareAmt\":0,\"returnDeliveryProposedAmtServiceShareAmt\"\
+                  :0,\"complexRefundRequest\":null,\"refundAdjustRequestAmt\":null,\"\
                   refundAdjustReason\":null,\"isRefundAdjust\":null}"
               post-returns-v10:
                 value: "{\"claimImageUrls\":null,\"claimReasonType\":\"CHANGE_MIND\"\
@@ -1286,7 +1522,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/returns1157243429'
+                $ref: '#/components/schemas/cancel-exchanges1157243429'
               examples:
                 post-returns-v11:
                   value: "{\"claimNo\":1,\"claimedOptions\":[{\"originOrderOptionNo\"\
@@ -1357,7 +1593,174 @@ paths:
           description: "204"
 components:
   schemas:
-    claims2026232036:
+    option-cancels-sold-out2041411915:
+      required:
+      - orderOptionNos
+      type: object
+      properties:
+        orderOptionNos:
+          type: array
+          description: "품절 주문 옵션번호^|[1,2,3]"
+          items:
+            type: number
+    option-cancels-sold-out-set-option1925829967:
+      required:
+      - orderOptions
+      type: object
+      properties:
+        orderOptions:
+          type: array
+          description: 품절 주문 옵션
+          items:
+            required:
+            - orderOptionNo
+            - soldOutMallOptionNos
+            type: object
+            properties:
+              soldOutMallOptionNos:
+                type: array
+                description: "품절이 된 세트 상품 옵션번호^|[1,2,3]"
+                items:
+                  type: number
+              orderOptionNo:
+                type: number
+                description: 품절 주문 옵션번호^|1
+    claims-claimNo-assign-return-invoice-411181291:
+      required:
+      - deliveryCompanyType
+      - returnInvoiceNo
+      type: object
+      properties:
+        returnInvoiceNo:
+          type: string
+          description: 반품 송장번호
+        deliveryCompanyType:
+          type: string
+          description: 택배사^|CJ
+          enum:
+          - "CJ: CJ대한통운"
+          - "POST: 우체국택배"
+          - "HANJIN: 한진택배"
+          - "GTX: gtx로지스"
+          - "LOTTE: 롯데택배"
+          - "KGB: kgb택배"
+          - "LOGEN: 로젠택배"
+          - "GSI: gsi Express"
+          - "KGL: KG로지스"
+          - "INTRAS: INTRAS"
+          - "UPS: UPS"
+          - "CHUNIL: 천일택배"
+          - "KDEXP: 경동택배"
+          - "HDEXP: 합동택배"
+          - "ILYANG: 일양택배"
+          - "POST_EMS: 우체국 EMS"
+          - "DAESIN: 대신택배"
+          - "CVS: GSPostbox택배"
+          - "DHL: DHL"
+          - "FEDEX: FEDEX"
+          - "GSM: GSM국제택배"
+          - "WARPEX: WarpEx"
+          - "WIZWA: WIZWA"
+          - "ACI: ACI Express"
+          - "PANTOS: 범한판토스"
+          - "CJ_INTERNATIONAL: CJ대한통운(국제택배)"
+          - "TNT: TNT"
+          - "CU: CU편의점택배"
+          - "KUNYOUNG: 건영택배"
+          - "LOTTE_INTERNATIONAL: 롯데택배(국제택배)"
+          - "HONAM: 호남택배"
+          - "HANIPS: 한의사랑"
+          - "IPARCEL: i-Parcel"
+          - "SLX: SLX택배"
+          - "USPS: USPS"
+          - "WONDERS: 원더스퀵"
+          - "REGISTPOST: 우편등기"
+          - "DHLDE: DHL(독일)"
+          - "EZUSA: EZUSA"
+          - "SWGEXP: 성원글로벌"
+          - "DAEWOON: 대운글로벌"
+          - "DODOFLEX: 도도플렉스"
+          - "NH_LOGIS: 농협택배"
+          - "UFO: 유에프오"
+          - "TODAY_PICKUP: 카카오 T 당일배송"
+          - "QEXPRESS: 큐익스프레스"
+          - "PINGPONG: 핑퐁"
+          - "CR_LOGITECH: CR Logitech"
+          - "TODAY: 투데이"
+          - "SELLUV: 셀럽"
+          - "EXMATE: 이엑스메이트"
+          - "WINION_LOGIS: 위니온로지스"
+          - "SELLEX: 셀익스"
+          - "DOOBALHERO: 두발히어로"
+          - "ETC: 기타"
+    claims-available-complex-refund-amt840466610:
+      required:
+      - claimType
+      - claimedOptions
+      - orderNo
+      - responsibleObjectType
+      - sellerPaysClaimedDelivery
+      type: object
+      properties:
+        responsibleObjectType:
+          type: string
+          description: "귀책사유^|BUYER, SELLER"
+          enum:
+          - "BUYER: 구매자귀책"
+          - "SELLER: 판매자귀책"
+        claimedOptions:
+          type: array
+          description: 클레임 옵션 정보
+          items:
+            required:
+            - claimCnt
+            - orderOptionNo
+            type: object
+            properties:
+              claimCnt:
+                type: number
+                description: 클레임 수량^|1
+              orderOptionNo:
+                type: number
+                description: 주문옵션번호^|100000001
+        claimType:
+          type: string
+          description: "클레임유형^|CANCEL, RETURN, EXCHANGE"
+          enum:
+          - "CANCEL: 취소"
+          - "RETURN: 반품"
+          - "EXCHANGE: 교환"
+        orderNo:
+          type: string
+          description: 주문번호^|202003171021582677
+        exchangeOption:
+          required:
+          - exchangeCnt
+          - mallOptionNo
+          - mallProductNo
+          type: object
+          properties:
+            mallOptionNo:
+              type: number
+              description: 교환옵션번호^|300000001
+            exchangeCnt:
+              type: number
+              description: 교환수량^|1
+            mallProductNo:
+              type: number
+              description: 교환상품번호^|200000001
+          description: 교환 옵션 정보
+        sellerPaysClaimedDelivery:
+          type: boolean
+          description: "판매자 초도배송비 부담 여부(판매자 귀책에서만 사용, true이면 판매자가 반품배송비를 부담)^|false"
+        returnWayType:
+          type: string
+          description: "반품 배송 유형 (nullable)^|SELLER_COLLECT, BUYER_DIRECT_RETURN"
+          nullable: true
+          enum:
+          - "SELLER_COLLECT: 판매자수거요청"
+          - "BUYER_DIRECT_RETURN: 구매자직접반품"
+    claims923741924:
       required:
       - contents
       - totalCount
@@ -1528,6 +1931,10 @@ components:
                     description: 계좌번호 (nullable)^|42200201234567
                     nullable: true
                 description: 추가결제 - 입금계좌정보 (nullable)
+              refundNo:
+                type: number
+                description: 환불번호(환불이 생성되기 전인 클레임은 null) (nullable)^|1
+                nullable: true
               returnDeliveryCompanyTypeLabel:
                 type: string
                 description: 반품 택배사명 (nullable)^|로젠택배
@@ -1542,6 +1949,10 @@ components:
               claimReasonDetail:
                 type: string
                 description: 클레임상세사유 (nullable)^|변심
+                nullable: true
+              returnDeliveryAmtAdjustReason:
+                type: string
+                description: 반품배송비 조정 사유 (nullable)^|반품배송비 조정
                 nullable: true
               additionalPayRemitter:
                 type: string
@@ -1575,6 +1986,11 @@ components:
                 type: string
                 description: 클레임완료일자 (nullable)^|yyyy-mm-dd hh:mm:ss
                 nullable: true
+              refundHoldReason:
+                type: string
+                description: 환불보류 사유 - 반품 승인·수거 시 환불보류하며 입력한 환불조정 사유 (nullable)^|파손
+                  확인 후 환불
+                nullable: true
               orderOptionNos:
                 type: array
                 description: "주문옵션번호 (nullable)^|[1,2,3]"
@@ -1606,10 +2022,20 @@ components:
               claimData:
                 required:
                 - amounts
+                - couponRetention
                 - overflowsPgAmt
                 - shipping
                 type: object
                 properties:
+                  couponRetention:
+                    required:
+                    - retainsCartCoupon
+                    type: object
+                    properties:
+                      retainsCartCoupon:
+                        type: boolean
+                        description: 주문쿠폰·배송비쿠폰 유지 여부^|false
+                    description: 이 금액을 계산할 때 쓴 쿠폰 유지 판정
                   refundType:
                     type: string
                     description: 환불방법 (nullable)^|PG
@@ -1818,9 +2244,6 @@ components:
                     - returnDeliveryAdjustAmt
                     type: object
                     properties:
-                      deliveryAdjustAmt:
-                        type: number
-                        description: 초도 배송비차액 조정액^|0
                       exchangeDelivery:
                         required:
                         - deliveryAmt
@@ -1856,6 +2279,7 @@ components:
                         description: 교환 배송비 (nullable)
                       returnDelivery:
                         required:
+                        - isEmptyRemainedOptionsSameShipping
                         - prepaid
                         - prepaidProcessedDeliveryAmt
                         - prepaidReturnDeliveryAmt
@@ -1872,6 +2296,9 @@ components:
                           totalReturnDeliveryAmt:
                             type: number
                             description: 반품배송비 + 지역별추가배송비 + 기집행배송비^|0
+                          isEmptyRemainedOptionsSameShipping:
+                            type: boolean
+                            description: 이 클레임으로 같은 초도배송의 실물(비사은품) 옵션이 모두 소진되는지 여부^|false
                           prepaidTotalPureReturnDeliveryAmt:
                             type: number
                             description: 반품배송비 + 지역별추가배송비^|0
@@ -1903,42 +2330,6 @@ components:
                             type: number
                             description: 착불 반품 배송비 (template에 명시된)^|0
                         description: 반품 배송비 (nullable)
-                      returnDeliveryAdjustAmt:
-                        type: number
-                        description: 반품배송비 조정액^|0
-                      adjustedAmounts:
-                        required:
-                        - accumulationPayAmt
-                        - additionalPayAmt
-                        - claimAmt
-                        - mainPayAmt
-                        - payAmt
-                        type: object
-                        properties:
-                          mainPayAmt:
-                            type: number
-                            description: 실환불액^|0
-                          accumulationPayAmt:
-                            type: number
-                            description: 복원적립금^|0
-                          claimAmt:
-                            type: number
-                            description: "클레임금액(마이너스인 경우 환불, 플러스인경우 추가 결제)^|0"
-                          additionalPayAmt:
-                            type: number
-                            description: 추가결제금액^|0
-                          complexRefundPgAmt:
-                            type: number
-                            description: (관리자 지정 환불시에만 응답) PG 환불금액 (nullable)^|0
-                            nullable: true
-                          payAmt:
-                            type: number
-                            description: 환불금액^|0
-                          complexRefundAccountAmt:
-                            type: number
-                            description: (관리자 지정 환불시에만 응답) 현금 환불금액 (nullable)^|0
-                            nullable: true
-                        description: 최종환불액
                       before:
                         required:
                         - accumulation
@@ -1968,21 +2359,42 @@ components:
                                 required:
                                 - alreadyPaidTotalDeliveryAmt
                                 - deliveryAmt
+                                - finishedDeliveryAdjustAmt
                                 - payOnDeliveryAmt
                                 - payOnRemoteDeliveryAmt
+                                - prepaid
                                 - prepaidDeliveryAmt
                                 - prepaidRemoteDeliveryAmt
+                                - remainedBuyerPaidDeliveryAmt
                                 - remoteDeliveryAmt
                                 - totalDeliveryAmt
                                 - totalPrepaidDeliveryAmt
+                                - unfinishedDeliveryAdjustAmt
                                 type: object
                                 properties:
-                                  prepaidRemoteDeliveryAmt:
-                                    type: number
-                                    description: 선불 지역별 추가배송비^|0
                                   payOnRemoteDeliveryAmt:
                                     type: number
                                     description: 착불 지역별 추가배송비^|0
+                                  unfinishedDeliveryAdjustAmt:
+                                    type: number
+                                    description: 같은 초도배송의 진행중 선행 수동조정 금액 합(양수 = 고객
+                                      부담 감소 방향)^|0
+                                  prepaid:
+                                    type: boolean
+                                    description: 선불여부^|false
+                                  remainedBuyerPaidDeliveryAmt:
+                                    type: number
+                                    description: 귀책 기준 고객 부담 초도배송비 baseline(선행 진행중
+                                      반품의 델타를 귀책 규칙으로 누적)^|0
+                                  remoteDeliveryAmt:
+                                    type: number
+                                    description: 지역별 추가배송비^|0
+                                  totalDeliveryAmt:
+                                    type: number
+                                    description: 총 배송비(배송비 + 지역별 추가배송비)^|0
+                                  prepaidRemoteDeliveryAmt:
+                                    type: number
+                                    description: 선불 지역별 추가배송비^|0
                                   deliveryAmt:
                                     type: number
                                     description: 배송비^|0
@@ -1990,18 +2402,16 @@ components:
                                     type: number
                                     description: 고객이 낸 배송비 - 지역별추가포함(shipping.adjustedAmt
                                       기반)^|0
-                                  remoteDeliveryAmt:
-                                    type: number
-                                    description: 지역별 추가배송비^|0
                                   payOnDeliveryAmt:
                                     type: number
                                     description: 착불 배송비^|0
-                                  totalDeliveryAmt:
-                                    type: number
-                                    description: 총 배송비(배송비 + 지역별 추가배송비)^|0
                                   prepaidDeliveryAmt:
                                     type: number
                                     description: 선불 배송비^|0
+                                  finishedDeliveryAdjustAmt:
+                                    type: number
+                                    description: 같은 초도배송의 완료된(철회 제외) 선행 수동조정 금액 합(양수
+                                      = 고객 부담 감소 방향). 과거 클레임은 0^|0
                                   totalPrepaidDeliveryAmt:
                                     type: number
                                     description: 총 선불배송비(선불 배송비 + 선불 지역별 추가 배송비)^|0
@@ -2022,6 +2432,7 @@ components:
                                 items:
                                   required:
                                   - couponDiscountAmt
+                                  - mallProductNo
                                   - orderProductNo
                                   type: object
                                   properties:
@@ -2031,6 +2442,9 @@ components:
                                     orderProductNo:
                                       type: number
                                       description: 상품번호^|1
+                                    mallProductNo:
+                                      type: number
+                                      description: 몰상품번호^|0
                               productCouponDiscountAmt:
                                 type: number
                                 description: 상품쿠폰할인금액^|0
@@ -2093,6 +2507,54 @@ components:
                       refundDeliveryAmt:
                         type: number
                         description: 초도 배송비 환불액^|0
+                      deliveryAdjustAmt:
+                        type: number
+                        description: 초도 배송비차액 조정액^|0
+                      returnDeliveryAdjustAmt:
+                        type: number
+                        description: 반품배송비 조정액^|0
+                      buyerPaidAfterDeliveryAmt:
+                        type: number
+                        description: "변경 후 고객 실지불 초도배송비(지역별추가 포함, v1.1 수동조정 반영). 과\
+                          거 클레임은 null (nullable)^|2500"
+                        nullable: true
+                      buyerPaidBeforeDeliveryAmt:
+                        type: number
+                        description: 변경 전 고객 실지불 초도배송비(지역별추가 포함). 과거 클레임은 null (nullable)^|2500
+                        nullable: true
+                      adjustedAmounts:
+                        required:
+                        - accumulationPayAmt
+                        - additionalPayAmt
+                        - claimAmt
+                        - mainPayAmt
+                        - payAmt
+                        type: object
+                        properties:
+                          mainPayAmt:
+                            type: number
+                            description: 실환불액^|0
+                          accumulationPayAmt:
+                            type: number
+                            description: 복원적립금^|0
+                          claimAmt:
+                            type: number
+                            description: "클레임금액(마이너스인 경우 환불, 플러스인경우 추가 결제)^|0"
+                          additionalPayAmt:
+                            type: number
+                            description: 추가결제금액^|0
+                          complexRefundPgAmt:
+                            type: number
+                            description: (관리자 지정 환불시에만 응답) PG 환불금액 (nullable)^|0
+                            nullable: true
+                          payAmt:
+                            type: number
+                            description: 환불금액^|0
+                          complexRefundAccountAmt:
+                            type: number
+                            description: (관리자 지정 환불시에만 응답) 현금 환불금액 (nullable)^|0
+                            nullable: true
+                        description: 최종환불액
                       after:
                         required:
                         - accumulation
@@ -2122,21 +2584,42 @@ components:
                                 required:
                                 - alreadyPaidTotalDeliveryAmt
                                 - deliveryAmt
+                                - finishedDeliveryAdjustAmt
                                 - payOnDeliveryAmt
                                 - payOnRemoteDeliveryAmt
+                                - prepaid
                                 - prepaidDeliveryAmt
                                 - prepaidRemoteDeliveryAmt
+                                - remainedBuyerPaidDeliveryAmt
                                 - remoteDeliveryAmt
                                 - totalDeliveryAmt
                                 - totalPrepaidDeliveryAmt
+                                - unfinishedDeliveryAdjustAmt
                                 type: object
                                 properties:
-                                  prepaidRemoteDeliveryAmt:
-                                    type: number
-                                    description: 선불 지역별 추가배송비^|0
                                   payOnRemoteDeliveryAmt:
                                     type: number
                                     description: 착불 지역별 추가배송비^|0
+                                  unfinishedDeliveryAdjustAmt:
+                                    type: number
+                                    description: 같은 초도배송의 진행중 선행 수동조정 금액 합(양수 = 고객
+                                      부담 감소 방향)^|0
+                                  prepaid:
+                                    type: boolean
+                                    description: 선불여부^|false
+                                  remainedBuyerPaidDeliveryAmt:
+                                    type: number
+                                    description: 귀책 기준 고객 부담 초도배송비 baseline(선행 진행중
+                                      반품의 델타를 귀책 규칙으로 누적)^|0
+                                  remoteDeliveryAmt:
+                                    type: number
+                                    description: 지역별 추가배송비^|0
+                                  totalDeliveryAmt:
+                                    type: number
+                                    description: 총 배송비(배송비 + 지역별 추가배송비)^|0
+                                  prepaidRemoteDeliveryAmt:
+                                    type: number
+                                    description: 선불 지역별 추가배송비^|0
                                   deliveryAmt:
                                     type: number
                                     description: 배송비^|0
@@ -2144,18 +2627,16 @@ components:
                                     type: number
                                     description: 고객이 낸 배송비 - 지역별추가포함(shipping.adjustedAmt
                                       기반)^|0
-                                  remoteDeliveryAmt:
-                                    type: number
-                                    description: 지역별 추가배송비^|0
                                   payOnDeliveryAmt:
                                     type: number
                                     description: 착불 배송비^|0
-                                  totalDeliveryAmt:
-                                    type: number
-                                    description: 총 배송비(배송비 + 지역별 추가배송비)^|0
                                   prepaidDeliveryAmt:
                                     type: number
                                     description: 선불 배송비^|0
+                                  finishedDeliveryAdjustAmt:
+                                    type: number
+                                    description: 같은 초도배송의 완료된(철회 제외) 선행 수동조정 금액 합(양수
+                                      = 고객 부담 감소 방향). 과거 클레임은 0^|0
                                   totalPrepaidDeliveryAmt:
                                     type: number
                                     description: 총 선불배송비(선불 배송비 + 선불 지역별 추가 배송비)^|0
@@ -2176,6 +2657,7 @@ components:
                                 items:
                                   required:
                                   - couponDiscountAmt
+                                  - mallProductNo
                                   - orderProductNo
                                   type: object
                                   properties:
@@ -2185,6 +2667,9 @@ components:
                                     orderProductNo:
                                       type: number
                                       description: 상품번호^|1
+                                    mallProductNo:
+                                      type: number
+                                      description: 몰상품번호^|0
                               productCouponDiscountAmt:
                                 type: number
                                 description: 상품쿠폰할인금액^|0
@@ -2247,6 +2732,11 @@ components:
                       exchangeDeliveryAdjustAmt:
                         type: number
                         description: 교환재발송 배송비 조정액^|0
+                      maxAdjustableInitialDeliveryAmt:
+                        type: number
+                        description: 초도배송비 최대 조정 가능 금액(쇼핑몰·파트너 부담 조정액 상한) = 판매자 흡수·수동조정
+                          반영 전 변경후 고객 부담. v1.0·과거 클레임은 null (nullable)^|3000
+                        nullable: true
                       refund:
                         required:
                         - accumulation
@@ -2276,21 +2766,42 @@ components:
                                 required:
                                 - alreadyPaidTotalDeliveryAmt
                                 - deliveryAmt
+                                - finishedDeliveryAdjustAmt
                                 - payOnDeliveryAmt
                                 - payOnRemoteDeliveryAmt
+                                - prepaid
                                 - prepaidDeliveryAmt
                                 - prepaidRemoteDeliveryAmt
+                                - remainedBuyerPaidDeliveryAmt
                                 - remoteDeliveryAmt
                                 - totalDeliveryAmt
                                 - totalPrepaidDeliveryAmt
+                                - unfinishedDeliveryAdjustAmt
                                 type: object
                                 properties:
-                                  prepaidRemoteDeliveryAmt:
-                                    type: number
-                                    description: 선불 지역별 추가배송비^|0
                                   payOnRemoteDeliveryAmt:
                                     type: number
                                     description: 착불 지역별 추가배송비^|0
+                                  unfinishedDeliveryAdjustAmt:
+                                    type: number
+                                    description: 같은 초도배송의 진행중 선행 수동조정 금액 합(양수 = 고객
+                                      부담 감소 방향)^|0
+                                  prepaid:
+                                    type: boolean
+                                    description: 선불여부^|false
+                                  remainedBuyerPaidDeliveryAmt:
+                                    type: number
+                                    description: 귀책 기준 고객 부담 초도배송비 baseline(선행 진행중
+                                      반품의 델타를 귀책 규칙으로 누적)^|0
+                                  remoteDeliveryAmt:
+                                    type: number
+                                    description: 지역별 추가배송비^|0
+                                  totalDeliveryAmt:
+                                    type: number
+                                    description: 총 배송비(배송비 + 지역별 추가배송비)^|0
+                                  prepaidRemoteDeliveryAmt:
+                                    type: number
+                                    description: 선불 지역별 추가배송비^|0
                                   deliveryAmt:
                                     type: number
                                     description: 배송비^|0
@@ -2298,18 +2809,16 @@ components:
                                     type: number
                                     description: 고객이 낸 배송비 - 지역별추가포함(shipping.adjustedAmt
                                       기반)^|0
-                                  remoteDeliveryAmt:
-                                    type: number
-                                    description: 지역별 추가배송비^|0
                                   payOnDeliveryAmt:
                                     type: number
                                     description: 착불 배송비^|0
-                                  totalDeliveryAmt:
-                                    type: number
-                                    description: 총 배송비(배송비 + 지역별 추가배송비)^|0
                                   prepaidDeliveryAmt:
                                     type: number
                                     description: 선불 배송비^|0
+                                  finishedDeliveryAdjustAmt:
+                                    type: number
+                                    description: 같은 초도배송의 완료된(철회 제외) 선행 수동조정 금액 합(양수
+                                      = 고객 부담 감소 방향). 과거 클레임은 0^|0
                                   totalPrepaidDeliveryAmt:
                                     type: number
                                     description: 총 선불배송비(선불 배송비 + 선불 지역별 추가 배송비)^|0
@@ -2330,6 +2839,7 @@ components:
                                 items:
                                   required:
                                   - couponDiscountAmt
+                                  - mallProductNo
                                   - orderProductNo
                                   type: object
                                   properties:
@@ -2339,6 +2849,9 @@ components:
                                     orderProductNo:
                                       type: number
                                       description: 상품번호^|1
+                                    mallProductNo:
+                                      type: number
+                                      description: 몰상품번호^|0
                               productCouponDiscountAmt:
                                 type: number
                                 description: 상품쿠폰할인금액^|0
@@ -2395,15 +2908,28 @@ components:
                                   - cartCouponDiscountAmt + totalDeliveryAmt)^|0
                             description: 주문금액
                         description: 기본환불액
+                      sellerPaidInitialDeliveryAmt:
+                        type: number
+                        description: "판매자 부담으로 줄어든 고객 초도배송비(수동조정 제외). 판매자 미부담은 0,\
+                          \ v1.0·과거 클레임은 null (nullable)^|3000"
+                        nullable: true
                     description: 금액정보
                   exchangeProduct:
                     required:
                     - additionalDiscountAmt
+                    - appliedImmediateDiscountPrice
                     type: object
                     properties:
                       additionalDiscountAmt:
                         type: number
                         description: 추가할인금액^|0
+                      appliedImmediateDiscountPrice:
+                        type: number
+                        description: 즉시할인적용판매금액^|0
+                      cartCouponNo:
+                        type: number
+                        description: 교환출고상품 장바구니쿠폰번호 (nullable)^|0
+                        nullable: true
                   exchangeShipping:
                     required:
                     - address
@@ -2550,11 +3076,1231 @@ components:
                 type: number
                 description: (교환 클레임 시 응답) 최초 주문 옵션 번호 (nullable)^|1000
                 nullable: true
+              refundBankAccount:
+                required:
+                - bankName
+                type: object
+                properties:
+                  depositorName:
+                    type: string
+                    description: 계좌 소유주 명 (nullable)^|김계좌주인
+                    nullable: true
+                  bank:
+                    type: string
+                    description: 은행 코드 (nullable)^|KB
+                    nullable: true
+                  bankName:
+                    type: string
+                    description: 은행 명^|국민은행
+                  account:
+                    type: string
+                    description: 계좌번호 (nullable)^|42200201234567
+                    nullable: true
+                description: 환불계좌정보(저장된 환불계좌가 없으면 null) (nullable)
         totalCount:
           type: number
           description: 클레임개수^|1
-    option-cancels1365966632:
+    returns203393714:
       required:
+      - claimedProductOptions
+      - deliveryProposedAmtPartnerShareAmt
+      - deliveryProposedAmtServiceShareAmt
+      - returnDeliveryAdjustReason
+      - returnDeliveryProposedAmt
+      - returnDeliveryProposedAmtPartnerShareAmt
+      - returnDeliveryProposedAmtServiceShareAmt
+      - saveBankAccountInfo
+      type: object
+      properties:
+        claimReasonDetail:
+          type: string
+          description: 상세사유 (nullable)^|변심
+          nullable: true
+        returnDeliveryProposedAmtPartnerShareAmt:
+          type: number
+          description: 반품 배송비 조정액 파트너 분담금 (파트너·서비스 분담금을 모두 입력하지 않으면 파트너 전액 부담)^|0
+        responsibleObjectType:
+          type: string
+          description: "귀책 - responsibleObjectType이 null이면 ClaimReasonType에 매핑되는 귀\
+            책 적용(CHANGE_MIND, CANCEL_BEFORE_PAY, OTHERS_BUYER -> BUYER / DEFECTIVE_PRODUCT,\
+            \ WRONG_DELIVERY, OUT_OF_STOCK_SYSTEM, WRONG_PRODUCT_DETAIL, DELAY_DELIVERY,\
+            \ OUT_OF_STOCK, OTHERS_SELLER -> SELLER) (nullable)^|BUYER"
+          nullable: true
+          enum:
+          - "BUYER: 구매자귀책"
+          - "SELLER: 판매자귀책"
+        deliveryProposedAmtServiceShareAmt:
+          type: number
+          description: 초도 배송비 조정액 서비스 분담금 (파트너·서비스 분담금을 모두 입력하지 않으면 파트너 전액 부담)^|0
+        bankAccountInfo:
+          required:
+          - bankName
+          type: object
+          properties:
+            depositorName:
+              type: string
+              description: 계좌소유자명 (nullable)^|홍길동
+              nullable: true
+            bank:
+              type: string
+              description: 은행코드 (nullable)^|KB
+              nullable: true
+              enum:
+              - "ANONYMOUS: 미확인은행"
+              - "KDB: 산업은행"
+              - "IBK: 기업은행"
+              - "KB: 국민은행"
+              - "KEB: 외환은행"
+              - "SUHYUP: 수협"
+              - "KEXIM: 수출입은행"
+              - "NH: NH농협은행"
+              - "NHLOCAL: 지역농축협"
+              - "WOORI: 우리은행"
+              - "SC: SC제일은행"
+              - "CITY: 한국씨티은행"
+              - "SUHYUP_LOCAL_BANK: 수협중앙회"
+              - "DAEGU: 아이엠뱅크"
+              - "PUSAN: 부산은행"
+              - "GWANGJU: 광주은행"
+              - "JEJU: 제주은행"
+              - "JEONBUK: 전북은행"
+              - "GYEONGNAM: 경남은행"
+              - "KFCC: 새마을금고"
+              - "CU: 신협"
+              - "SANGHO: 상호저축은행"
+              - "HSBC: HSBC은행"
+              - "DEUTSCHE: 도이치은행"
+              - "NFCF: 산림조합중앙회"
+              - "EPOST: 우체국"
+              - "KEBHANA: KEB하나은행"
+              - "SHINHAN: 신한은행"
+              - "KBANK: 케이뱅크"
+              - "KAKAO: 카카오뱅크"
+              - "TOSS: 토스뱅크"
+              - "YUANTA: 유안타증권"
+              - "KBSEC: KB증권"
+              - "MIRAE: 미래에셋증권"
+              - "MIRAEDAEWOO: 미래에셋대우증권"
+              - "SAMSUNG: 삼성증권"
+              - "HANKOOK: 한국투자증권"
+              - "NH_INVEST: NH투자증권"
+              - "KYOBO: 교보증권"
+              - "HI_INVEST: 하이투자증권"
+              - "HMC_INVEST: HMC투자증권"
+              - "KIWOOM: 키움증권"
+              - "EBEST: 이베스트투자증권"
+              - "SK: SK증권"
+              - "DAISHIN: 대신증권"
+              - "SOLOMON_INVEST: 솔로몬증권"
+              - "HANHWA: 한화투자증권"
+              - "HANA_INVEST: 하나금융투자"
+              - "SHINHAN_INVEST: 신한금융투자"
+              - "DONGBU: DB금융투자"
+              - "EUGENE_INVEST: 유진투자증권"
+              - "MERITZ_COMPREHENSIVE: 메리츠종합금융증권"
+              - "BOOKOOK: 부국증권"
+              - "SHINYOUNG: 신영증권"
+              - "CAPE: 케이프투자증권"
+            bankName:
+              type: string
+              description: 은행명
+            account:
+              type: string
+              description: 계좌번호 (nullable)^|123-12-1234
+              nullable: true
+          description: 환불계좌정보
+        claimReasonType:
+          type: string
+          description: 클레임사유 (nullable)^|CHANGE_MIND
+          nullable: true
+          enum:
+          - "CHANGE_MIND: 단순변심(색상,사이즈 등)"
+          - "DEFECTIVE_PRODUCT: 상품불량/파손"
+          - "WRONG_DELIVERY: 배송누락/오배송"
+          - "OUT_OF_STOCK_SYSTEM: 재고부족(품절취소)"
+          - "CANCEL_BEFORE_PAY: 입금전취소"
+          - "WRONG_PRODUCT_DETAIL: 상품상세 정보와 다름"
+          - "DELAY_DELIVERY: 판매자 배송 지연"
+          - "OTHERS_SELLER: 기타(판매자 귀책)"
+          - "OTHERS_BUYER: 기타(구매자 귀책)"
+          - "OUT_OF_STOCK: 상품 품절/재고 없음"
+          - "LATER_INPUT_ORDER: 배송지 미입력 취소"
+          - "LATER_INPUT_ORDER_RECEIVER_CANCEL: 선물거절취소"
+        returnWayType:
+          type: string
+          description: 반품상품 수거방법 (nullable)^|SELLER_COLLECT
+          nullable: true
+          enum:
+          - "SELLER_COLLECT: 판매자수거요청"
+          - "BUYER_DIRECT_RETURN: 구매자직접반품"
+        deliveryCompanyType:
+          type: string
+          description: 반품 택배사타입 (nullable)^|CJ
+          nullable: true
+          enum:
+          - "CJ: CJ대한통운"
+          - "POST: 우체국택배"
+          - "HANJIN: 한진택배"
+          - "GTX: gtx로지스"
+          - "LOTTE: 롯데택배"
+          - "KGB: kgb택배"
+          - "LOGEN: 로젠택배"
+          - "GSI: gsi Express"
+          - "KGL: KG로지스"
+          - "INTRAS: INTRAS"
+          - "UPS: UPS"
+          - "CHUNIL: 천일택배"
+          - "KDEXP: 경동택배"
+          - "HDEXP: 합동택배"
+          - "ILYANG: 일양택배"
+          - "POST_EMS: 우체국 EMS"
+          - "DAESIN: 대신택배"
+          - "CVS: GSPostbox택배"
+          - "DHL: DHL"
+          - "FEDEX: FEDEX"
+          - "GSM: GSM국제택배"
+          - "WARPEX: WarpEx"
+          - "WIZWA: WIZWA"
+          - "ACI: ACI Express"
+          - "PANTOS: 범한판토스"
+          - "CJ_INTERNATIONAL: CJ대한통운(국제택배)"
+          - "TNT: TNT"
+          - "CU: CU편의점택배"
+          - "KUNYOUNG: 건영택배"
+          - "LOTTE_INTERNATIONAL: 롯데택배(국제택배)"
+          - "HONAM: 호남택배"
+          - "HANIPS: 한의사랑"
+          - "IPARCEL: i-Parcel"
+          - "SLX: SLX택배"
+          - "USPS: USPS"
+          - "WONDERS: 원더스퀵"
+          - "REGISTPOST: 우편등기"
+          - "DHLDE: DHL(독일)"
+          - "EZUSA: EZUSA"
+          - "SWGEXP: 성원글로벌"
+          - "DAEWOON: 대운글로벌"
+          - "DODOFLEX: 도도플렉스"
+          - "NH_LOGIS: 농협택배"
+          - "UFO: 유에프오"
+          - "TODAY_PICKUP: 카카오 T 당일배송"
+          - "QEXPRESS: 큐익스프레스"
+          - "PINGPONG: 핑퐁"
+          - "CR_LOGITECH: CR Logitech"
+          - "TODAY: 투데이"
+          - "SELLUV: 셀럽"
+          - "EXMATE: 이엑스메이트"
+          - "WINION_LOGIS: 위니온로지스"
+          - "SELLEX: 셀익스"
+          - "DOOBALHERO: 두발히어로"
+          - "ETC: 기타"
+        refundAdjustReason:
+          type: string
+          description: 환불 조정 사유 (배송안함 상품만 환불 조정 가능)
+          nullable: true
+        deliveryProposedAmtPartnerShareAmt:
+          type: number
+          description: 초도 배송비 조정액 파트너 분담금 (파트너·서비스 분담금을 모두 입력하지 않으면 파트너 전액 부담)^|0
+        claimImageUrls:
+          type: array
+          description: "첨부파일 url 리스트 (nullable)^|url1,url2"
+          nullable: true
+          items:
+            type: string
+        deliveryAdjustReason:
+          type: string
+          description: 초도 배송비 조정 사유
+          nullable: true
+        returnAddress:
+          required:
+          - receiverAddress
+          - receiverContact1
+          - receiverName
+          - receiverZipCd
+          type: object
+          properties:
+            receiverLastName:
+              type: string
+              description: (해외배송 시 필수) 수령인 lastName
+              nullable: true
+            receiverJibunAddress:
+              type: string
+              description: 수령자지번주소 (nullable)^|서울특별시 구로구 구로동 235-3
+              nullable: true
+            receiverName:
+              type: string
+              description: 수령자명^|홍길동
+            customsIdNumber:
+              type: string
+              description: 개인통관고유부호(해외배송상품인 경우 필수) (nullable)^|P12341234123412
+              nullable: true
+            countryCd:
+              type: string
+              description: 국가코드 (nullable)^|KR
+              nullable: true
+              enum:
+              - "AX: 올랜드 제도"
+              - "AD: 안도라"
+              - "AU: 호주"
+              - "AT: 오스트리아"
+              - "BH: 바레인"
+              - "BE: 벨기에"
+              - "BZ: 벨리즈"
+              - "BR: 브라질"
+              - "BN: 브루나이"
+              - "BG: 불가리아"
+              - "CA: 캐나다"
+              - "ES_CANARY: 스페인(에스파냐)"
+              - "CL: 칠레"
+              - "CN: 중국"
+              - "CO: 콜롬비아"
+              - "CR: 코스타리카"
+              - "CY: 키프로스"
+              - "CZ: 체코"
+              - "DK: 덴마크"
+              - "EC: 에콰도르"
+              - "EG: 이집트"
+              - "SV: 엘살바도르"
+              - "EE: 에스토니아"
+              - "FR: 프랑스"
+              - "GF: 프랑스령 기아나"
+              - "DE: 독일"
+              - "GR: 그리스"
+              - "GL: 덴마크"
+              - "GU: 괌"
+              - "GT: 과테말라"
+              - "GG: 건지"
+              - "GY: 가이아나"
+              - "HK: 홍콩"
+              - "HU: 헝가리"
+              - "IS: 아이슬란드"
+              - "ID: 인도네시아"
+              - "IE: 아일랜드"
+              - "IL: 이스라엘"
+              - "IT: 이탈리아"
+              - "JP: 일본"
+              - "JE: 저지"
+              - "JO: 요르단"
+              - "KR: 대한민국"
+              - "KW: 쿠웨이트"
+              - "LV: 라트비아"
+              - "LB: 레바논"
+              - "LI: 리히텐슈타인"
+              - "LT: 리투아니아"
+              - "LU: 룩셈부르크"
+              - "MO: 마카오"
+              - "PT_MADEIRA: 포르투갈"
+              - "MY: 말레이시아"
+              - "NL: 네덜란드"
+              - "NZ: 뉴질랜드"
+              - "GB_NORTHERN_ISLAND: 영국"
+              - "NO: 노르웨이"
+              - "PY: 파라과이"
+              - "PE: 페루"
+              - "PL: 폴란드"
+              - "PT: 포르투갈"
+              - "RO: 루마니아"
+              - "RU: 러시아"
+              - "SM: 산마리노"
+              - "SA: 사우디아라비아"
+              - "GB_SCOTLAND: 영국"
+              - "SG: 싱가폴"
+              - "SK: 슬로바키아"
+              - "SI: 슬로베니아"
+              - "ES: 스페인(에스파냐)"
+              - "CH: 스위스"
+              - "TW: 대만"
+              - "TH: 태국"
+              - "TR: 터키"
+              - "AE: 아랍에미리트"
+              - "GB: 영국"
+              - "US: 미국(대륙)"
+              - "U2: 미국(대륙)"
+              - "UY: 우루과이"
+              - "VN: 베트남"
+              - "GB_WALES: 영국"
+              - "YE: 예멘"
+              - "HR: 크로아티아"
+              - "MT: 몰타"
+              - "FI: 핀란드"
+              - "SE: 스웨덴"
+              - "AF: 아프가니스탄"
+              - "AL: 알바니아"
+              - "DZ: 알제리"
+              - "AS: 아메리칸 사모아"
+              - "AO: 앙골라"
+              - "AI: 앵귈라"
+              - "AQ: 남극대륙"
+              - "AG: 앤티가 바부다"
+              - "AR: 아르헨티나"
+              - "AM: 아르메니아"
+              - "AW: 아루바"
+              - "AZ: 아제르바이잔"
+              - "BS: 바하마"
+              - "BD: 방글라데시"
+              - "BB: 바베이도스"
+              - "BY: 벨라루스"
+              - "BJ: 베냉"
+              - "BM: 버뮤다"
+              - "BT: 부탄"
+              - "BO: 볼리비아"
+              - "BA: 보스니아 헤르체고비나"
+              - "BW: 보츠와나"
+              - "IO: 영국령 인도양 지역"
+              - "VG: 영국령 버진 아일랜드"
+              - "BF: 부르키나파소"
+              - "BI: 부룬디"
+              - "KH: 캄보디아"
+              - "CM: 카메룬"
+              - "CV: 카보베르데"
+              - "KY: 케이맨 제도"
+              - "CF: 중앙 아프리카 공화국"
+              - "TD: 차드"
+              - "CX: 크리스마스 섬"
+              - "CC: 코코스 제도"
+              - "KM: 코모로"
+              - "CK: 쿡 제도"
+              - "CU: 쿠바"
+              - "CW: 퀴라소"
+              - "CD: 콩고 민주 공화국"
+              - "DJ: 지부티"
+              - "DM: 도미니카"
+              - "DO: 도미니카 공화국"
+              - "TL: 동티모르"
+              - "GQ: 적도 기니"
+              - "ER: 에리트레아"
+              - "ET: 에티오피아"
+              - "FK: 포클랜드 제도"
+              - "FO: 페로 제도"
+              - "FJ: 피지"
+              - "PF: 프랑스령 폴리네시아"
+              - "GA: 가봉"
+              - "GM: 감비아"
+              - "GE: 그루지야"
+              - "GH: 가나"
+              - "GI: 지브롤터"
+              - "GD: 그레나다"
+              - "GN: 기니"
+              - "GW: 기니비사우"
+              - "HT: 아이티"
+              - "HN: 온두라스"
+              - "IN: 인도"
+              - "IR: 이란"
+              - "IQ: 이라크"
+              - "IM: 맨 섬"
+              - "CI: 상아 해안"
+              - "JM: 자메이카"
+              - "KZ: 카자흐스탄"
+              - "KE: 케냐"
+              - "KI: 키리바시"
+              - "XK: 코소보"
+              - "KG: 키르기스스탄"
+              - "LA: 라오스"
+              - "LS: 레소토"
+              - "LR: 라이베리아"
+              - "LY: 리비아"
+              - "MK: 마케도니아"
+              - "MG: 마다가스카르"
+              - "MW: 말라위"
+              - "MV: 몰디브"
+              - "ML: 말리"
+              - "MH: 마셜 제도"
+              - "MR: 모리타니"
+              - "MU: 모리셔스"
+              - "YT: 마요트"
+              - "MX: 멕시코"
+              - "FM: 미크로네시아"
+              - "MD: 몰도바"
+              - "MC: 모나코"
+              - "MN: 몽골리아"
+              - "ME: 몬테네그로"
+              - "MS: 몬세라트"
+              - "MA: 모로코 가죽"
+              - "MZ: 모잠비크"
+              - "MM: 미얀마"
+              - "NA: 나미비아"
+              - "NR: 나우루"
+              - "NP: 네팔"
+              - "AN: 네덜란드령 안틸레스"
+              - "NC: 뉴 칼레도니아"
+              - "NI: 니카라과"
+              - "NE: 니제르"
+              - "NG: 나이지리아"
+              - "NU: 니우에"
+              - "KP: 북한"
+              - "MP: 북마리아나 제도"
+              - "OM: 오만"
+              - "PK: 파키스탄"
+              - "PW: 팔라우"
+              - "PS: 팔레스타인"
+              - "PA: 파나마"
+              - "PG: 파푸아뉴기니"
+              - "PH: 필리핀 제도"
+              - "PN: 피트케언"
+              - "PR: 푸에르토리코"
+              - "QA: 카타르"
+              - "CG: 콩고 공화국"
+              - "RE: 레위니옹"
+              - "RW: 르완다"
+              - "BL: 생바르텔레미"
+              - "SH: 세인트 헬레나"
+              - "KN: 세인트키츠네비스"
+              - "LC: 세인트 루시아"
+              - "MF: 생 마르탱"
+              - "PM: 생피에르 미클롱"
+              - "VC: 세인트 빈센트 그레나딘"
+              - "WS: 사모아"
+              - "ST: 상투메 프린시페"
+              - "SN: 세네갈"
+              - "RS: 세르비아"
+              - "SC: 세이셸"
+              - "SL: 시에라리온"
+              - "SX: 신트마르틴"
+              - "SB: 솔로몬 제도"
+              - "SO: 소말리아"
+              - "ZA: 남아프리카 공화국"
+              - "SS: 남수단"
+              - "LK: 스리랑카"
+              - "SD: 수단"
+              - "SR: 수리남"
+              - "SJ: 스발바르 얀마옌 제도"
+              - "SZ: 스와질랜드"
+              - "SY: 시리아"
+              - "TJ: 타지키스탄"
+              - "TZ: 탄자니아"
+              - "TG: 토고"
+              - "TK: 토켈라우"
+              - "TO: 통가"
+              - "TT: 트리니다드 토바고"
+              - "TN: 튀니지"
+              - "TM: 투르크메니스탄"
+              - "TC: 터크스 케이커스 제도"
+              - "TV: 투발루"
+              - "VI: 미국령 버진 아일랜드"
+              - "UG: 우간다"
+              - "UA: 우크라이나"
+              - "UZ: 우즈베키스탄"
+              - "VU: 바누아투"
+              - "VA: 바티칸 궁전"
+              - "VE: 베네수엘라"
+              - "WF: 월리스 푸투나"
+              - "EH: 서사하라"
+              - "ZM: 잠비아"
+              - "ZW: 짐바브웨"
+            receiverZipCd:
+              type: string
+              description: 수령자우편번호^|12345
+            receiverDetailAddress:
+              type: string
+              description: 수령자상세주소 (nullable)^|대륭포스트타워 8차 R동 6~7층
+              nullable: true
+            deliveryMemo:
+              type: string
+              description: 배송메모 (nullable)^|택배실에 맡겨 주세요.
+              nullable: true
+            receiverCity:
+              type: string
+              description: (해외) 도시
+              nullable: true
+            receiverMobileCountryCd:
+              type: string
+              description: 수령자 휴대폰번호 국가 코드 (nullable)^|82
+              nullable: true
+            receiverAddress:
+              type: string
+              description: 수령자주소^|서울특별시 구로구 디지털로26길 43
+            receiverState:
+              type: string
+              description: (해외) 주
+              nullable: true
+            receiverFirstName:
+              type: string
+              description: (해외배송 시 필수) 수령인 firstName
+              nullable: true
+            receiverContact1:
+              type: string
+              description: 수령자연락처1^|01012341234
+            receiverContact2:
+              type: string
+              description: 수령자연락처2 (nullable)^|01011111111
+              nullable: true
+          description: "반품주소(배송상품인 경우 필수, 배송안함상품인 경우 null 가능)"
+        claimedProductOptions:
+          type: array
+          description: 주문상품 옵션정보
+          items:
+            required:
+            - orderProductOptionNo
+            - productCnt
+            type: object
+            properties:
+              reasonDetail:
+                type: string
+                description: 클레임사유-상세
+                nullable: true
+              productCnt:
+                type: number
+                description: 취소/반품할 제품수량^|1
+              orderProductOptionNo:
+                type: number
+                description: 주문 상품 옵선 번호^|1
+              reasonType:
+                type: string
+                description: "클레임사유 (nullable)^|CHANGE_MIND, DEFECTIVE_PRODUCT, WRONG_DELIVERY,\
+                  \ OUT_OF_STOCK_SYSTEM, CANCEL_BEFORE_PAY, WRONG_PRODUCT_DETAIL,\
+                  \ DELAY_DELIVERY, OUT_OF_STOCK, OTHERS_SELLER, OTHERS_BUYER, LATER_INPUT_ORDER,\
+                  \ LATER_INPUT_ORDER_RECEIVER_CANCEL"
+                nullable: true
+                enum:
+                - "CHANGE_MIND: 단순변심(색상,사이즈 등)"
+                - "DEFECTIVE_PRODUCT: 상품불량/파손"
+                - "WRONG_DELIVERY: 배송누락/오배송"
+                - "OUT_OF_STOCK_SYSTEM: 재고부족(품절취소)"
+                - "CANCEL_BEFORE_PAY: 입금전취소"
+                - "WRONG_PRODUCT_DETAIL: 상품상세 정보와 다름"
+                - "DELAY_DELIVERY: 판매자 배송 지연"
+                - "OTHERS_SELLER: 기타(판매자 귀책)"
+                - "OTHERS_BUYER: 기타(구매자 귀책)"
+                - "OUT_OF_STOCK: 상품 품절/재고 없음"
+                - "LATER_INPUT_ORDER: 배송지 미입력 취소"
+                - "LATER_INPUT_ORDER_RECEIVER_CANCEL: 선물거절취소"
+        saveBankAccountInfo:
+          type: boolean
+          description: 환불계좌정보 저장 여부(true일 경우 bankAccountInfo 필수)^|true
+        returnDeliveryProposedAmt:
+          type: number
+          description: 반품배송비 조정금액^|2000
+        refundAdjustRequestAmt:
+          type: number
+          description: 판매자 환불 조정 요청금액 (배송안함 상품만 환불 조정 가능) (nullable)^|1000
+          nullable: true
+        deliveryProposedAmt:
+          type: number
+          description: 초도 배송비 조정액 (미입력 시 자동계산) (nullable)^|3000
+          nullable: true
+        returnDeliveryAdjustReason:
+          type: string
+          description: 반품 배송비 조정사유
+        isRefundAdjust:
+          type: boolean
+          description: 환불 조정 여부 (배송안함 상품만 환불 조정 가능) (nullable)^|false
+          nullable: true
+        invoiceNo:
+          type: string
+          description: 반품 송장번호 (nullable)^|123455
+          nullable: true
+        returnDeliveryProposedAmtServiceShareAmt:
+          type: number
+          description: 반품 배송비 조정액 서비스 분담금 (파트너·서비스 분담금을 모두 입력하지 않으면 파트너 전액 부담)^|0
+        complexRefundRequest:
+          type: object
+          description: 결제수단 별 환불금액
+          nullable: true
+    claims-available-complex-refund-amt-2002438613:
+      required:
+      - availableAccumulationRefundAmt
+      - availableCashRefundAmt
+      - availableExternalPayRefundAmts
+      - availablePgRefundAmt
+      - refundAmt
+      type: object
+      properties:
+        availableAccumulationRefundAmt:
+          type: number
+          description: 최대 환불 가능한 적립금 반환 금액^|1000
+        availablePgRefundAmt:
+          type: number
+          description: 최대 환불 가능한 PG 반환 금액^|3000
+        availableCashRefundAmt:
+          type: number
+          description: 최대 환불 가능한 현금 반환 금액^|5000
+        availableExternalPayRefundAmts:
+          type: array
+          description: "최대 환불 가능한 외부결제^|[]"
+          items:
+            required:
+            - externalPayKey
+            - refundAmt
+            type: object
+            properties:
+              externalPayKey:
+                type: string
+                description: 외부결제 키^|OK_CASH_BAG
+              refundAmt:
+                type: number
+                description: 금액^|2000
+        refundAmt:
+          type: number
+          description: 총 환불 금액^|9000
+    claims-orderNo-exchange-infos-1914356139:
+      type: array
+      items:
+        required:
+        - claimCompleteYmdt
+        - claimNo
+        - claimYmdt
+        - claimedCnt
+        - claimedMallOptionNo
+        - claimedMallProductNo
+        - claimedOptionName
+        - claimedOptionValue
+        - claimedOrderProductOptionNo
+        - claimedProductName
+        - exchangedCnt
+        - exchangedMallOptionNo
+        - exchangedMallProductNo
+        - exchangedOptionName
+        - exchangedOptionValue
+        - exchangedOrderProductOptionNo
+        - exchangedProductName
+        type: object
+        properties:
+          exchangedMallProductNo:
+            type: number
+            description: 교환출고된 몰 상품번호^|1001
+          claimedOptionValue:
+            type: string
+            description: 클레임된 옵션값^|빨강 (100)
+          claimNo:
+            type: number
+            description: 클레임 번호^|1
+          claimedOptionName:
+            type: string
+            description: 클레임된 옵션명^|색상
+          claimedProductName:
+            type: string
+            description: 클레임된 상품명^|난닝구
+          claimCompleteYmdt:
+            type: string
+            description: 클레임 완료 시각^|2024-12-24 12:34:56
+          claimedMallProductNo:
+            type: number
+            description: 클레임된 몰 상품번호^|1001
+          claimYmdt:
+            type: string
+            description: 클레임 신청 시각^|2024-12-17 00:00:00
+          claimedCnt:
+            type: number
+            description: 클레임된 개수^|1
+          exchangedOptionName:
+            type: string
+            description: 교환출고된 옵션명^|색상
+          exchangedOrderProductOptionNo:
+            type: number
+            description: 교환출고된 주문옵션번호^|5678
+          claimedOrderProductOptionNo:
+            type: number
+            description: 클레임된 주문옵션번호^|1234
+          claimedMallOptionNo:
+            type: number
+            description: 클레임된 몰 옵션번호^|2222
+          exchangedCnt:
+            type: number
+            description: 교환출고된 개수^|2
+          exchangedProductName:
+            type: string
+            description: 교환출고된 상품명^|난닝구
+          exchangedOptionValue:
+            type: string
+            description: 교환출고된 옵션값^|회색 (105)
+          exchangedMallOptionNo:
+            type: number
+            description: 교환출고된 몰 옵션번호^|3333
+    claims-claimNo-already-delivery1091531869:
+      required:
+      - releaseYmd
+      type: object
+      properties:
+        deliveryCompanyType:
+          type: string
+          description: "택배사 타입 (nullable)^|CJ,POST,HANJIN,GTX,LOTTE,KGB,LOGEN,CJHBL,GSI,KGL,INTRAS,UPS,JAPANPOST,YAMATO,SAGAWA,CHUNIL,KDEXP,HDEXP,ILYANG,POST_EMS,DAESIN,CVS,DHL,FEDEX,GSM,WARPEX,WIZWA,ACI,PANTOS,CJ_INTERNATIONAL,TNT,CU,KUNYOUNG,LOTTE_INTERNATIONAL,HONAM,HANIPS,IPARCEL,SLX,USPS,WONDERS"
+          nullable: true
+          enum:
+          - "CJ: CJ대한통운"
+          - "POST: 우체국택배"
+          - "HANJIN: 한진택배"
+          - "GTX: gtx로지스"
+          - "LOTTE: 롯데택배"
+          - "KGB: kgb택배"
+          - "LOGEN: 로젠택배"
+          - "GSI: gsi Express"
+          - "KGL: KG로지스"
+          - "INTRAS: INTRAS"
+          - "UPS: UPS"
+          - "CHUNIL: 천일택배"
+          - "KDEXP: 경동택배"
+          - "HDEXP: 합동택배"
+          - "ILYANG: 일양택배"
+          - "POST_EMS: 우체국 EMS"
+          - "DAESIN: 대신택배"
+          - "CVS: GSPostbox택배"
+          - "DHL: DHL"
+          - "FEDEX: FEDEX"
+          - "GSM: GSM국제택배"
+          - "WARPEX: WarpEx"
+          - "WIZWA: WIZWA"
+          - "ACI: ACI Express"
+          - "PANTOS: 범한판토스"
+          - "CJ_INTERNATIONAL: CJ대한통운(국제택배)"
+          - "TNT: TNT"
+          - "CU: CU편의점택배"
+          - "KUNYOUNG: 건영택배"
+          - "LOTTE_INTERNATIONAL: 롯데택배(국제택배)"
+          - "HONAM: 호남택배"
+          - "HANIPS: 한의사랑"
+          - "IPARCEL: i-Parcel"
+          - "SLX: SLX택배"
+          - "USPS: USPS"
+          - "WONDERS: 원더스퀵"
+          - "REGISTPOST: 우편등기"
+          - "DHLDE: DHL(독일)"
+          - "EZUSA: EZUSA"
+          - "SWGEXP: 성원글로벌"
+          - "DAEWOON: 대운글로벌"
+          - "DODOFLEX: 도도플렉스"
+          - "NH_LOGIS: 농협택배"
+          - "UFO: 유에프오"
+          - "TODAY_PICKUP: 카카오 T 당일배송"
+          - "QEXPRESS: 큐익스프레스"
+          - "PINGPONG: 핑퐁"
+          - "CR_LOGITECH: CR Logitech"
+          - "TODAY: 투데이"
+          - "SELLUV: 셀럽"
+          - "EXMATE: 이엑스메이트"
+          - "WINION_LOGIS: 위니온로지스"
+          - "SELLEX: 셀익스"
+          - "DOOBALHERO: 두발히어로"
+          - "ETC: 기타"
+        releaseYmd:
+          type: string
+          description: 출고일시(yyyy-MM-dd)^|2020-05-31
+        invoiceNo:
+          type: string
+          description: 송장번호 (nullable)^|123455
+          nullable: true
+    return-exchanges-no-confirm-deposit-349468104:
+      type: object
+      properties:
+        additionalPayRemitter:
+          type: string
+          description: 입금자명(추가결제시)
+          nullable: true
+        additionalPayBankAccount:
+          required:
+          - bankName
+          type: object
+          properties:
+            depositorName:
+              type: string
+              description: 계좌소유자명 (nullable)^|홍길동
+              nullable: true
+            bank:
+              type: string
+              description: 은행코드 (nullable)^|KB
+              nullable: true
+              enum:
+              - "ANONYMOUS: 미확인은행"
+              - "KDB: 산업은행"
+              - "IBK: 기업은행"
+              - "KB: 국민은행"
+              - "KEB: 외환은행"
+              - "SUHYUP: 수협"
+              - "KEXIM: 수출입은행"
+              - "NH: NH농협은행"
+              - "NHLOCAL: 지역농축협"
+              - "WOORI: 우리은행"
+              - "SC: SC제일은행"
+              - "CITY: 한국씨티은행"
+              - "SUHYUP_LOCAL_BANK: 수협중앙회"
+              - "DAEGU: 아이엠뱅크"
+              - "PUSAN: 부산은행"
+              - "GWANGJU: 광주은행"
+              - "JEJU: 제주은행"
+              - "JEONBUK: 전북은행"
+              - "GYEONGNAM: 경남은행"
+              - "KFCC: 새마을금고"
+              - "CU: 신협"
+              - "SANGHO: 상호저축은행"
+              - "HSBC: HSBC은행"
+              - "DEUTSCHE: 도이치은행"
+              - "NFCF: 산림조합중앙회"
+              - "EPOST: 우체국"
+              - "KEBHANA: KEB하나은행"
+              - "SHINHAN: 신한은행"
+              - "KBANK: 케이뱅크"
+              - "KAKAO: 카카오뱅크"
+              - "TOSS: 토스뱅크"
+              - "YUANTA: 유안타증권"
+              - "KBSEC: KB증권"
+              - "MIRAE: 미래에셋증권"
+              - "MIRAEDAEWOO: 미래에셋대우증권"
+              - "SAMSUNG: 삼성증권"
+              - "HANKOOK: 한국투자증권"
+              - "NH_INVEST: NH투자증권"
+              - "KYOBO: 교보증권"
+              - "HI_INVEST: 하이투자증권"
+              - "HMC_INVEST: HMC투자증권"
+              - "KIWOOM: 키움증권"
+              - "EBEST: 이베스트투자증권"
+              - "SK: SK증권"
+              - "DAISHIN: 대신증권"
+              - "SOLOMON_INVEST: 솔로몬증권"
+              - "HANHWA: 한화투자증권"
+              - "HANA_INVEST: 하나금융투자"
+              - "SHINHAN_INVEST: 신한금융투자"
+              - "DONGBU: DB금융투자"
+              - "EUGENE_INVEST: 유진투자증권"
+              - "MERITZ_COMPREHENSIVE: 메리츠종합금융증권"
+              - "BOOKOOK: 부국증권"
+              - "SHINYOUNG: 신영증권"
+              - "CAPE: 케이프투자증권"
+            bankName:
+              type: string
+              description: 은행명
+            account:
+              type: string
+              description: 계좌번호 (nullable)^|123-12-1234
+              nullable: true
+          description: 추가결제입금계좌(추가결제시) (nullable)^|KB
+    cancel-exchanges-1655490586:
+      required:
+      - calculateParam
+      - deliveryProposedAmtPartnerShareAmt
+      - deliveryProposedAmtServiceShareAmt
+      - exchangeDeliveryProposedAmtPartnerShareAmt
+      - exchangeDeliveryProposedAmtServiceShareAmt
+      - productAdjustAmtPartnerShareAmt
+      - productAdjustAmtServiceShareAmt
+      - purchaserInputs
+      - reasonType
+      type: object
+      properties:
+        additionalPayRemitter:
+          type: string
+          description: 입금자명(추가결제시)
+          nullable: true
+        exchangeDeliveryProposedAmtServiceShareAmt:
+          type: number
+          description: 교환 재발송 배송비 조정액 서비스 분담금 (파트너·서비스 분담금을 모두 입력하지 않으면 파트너 전액 부담)^|0
+        deliveryProposedAmtServiceShareAmt:
+          type: number
+          description: 초도 배송비 조정액 서비스 분담금 (파트너·서비스 분담금을 모두 입력하지 않으면 파트너 전액 부담)^|0
+        purchaserInputs:
+          type: array
+          description: 구매자 작성형 옵션
+          items:
+            required:
+            - inputLabel
+            - inputValue
+            type: object
+            properties:
+              inputValue:
+                type: string
+                description: 구매자 작성형 입력 값
+              inputLabel:
+                type: string
+                description: 구매자 작성형 입력 이름
+        deliveryProposedAmtPartnerShareAmt:
+          type: number
+          description: 초도 배송비 조정액 파트너 분담금 (파트너·서비스 분담금을 모두 입력하지 않으면 파트너 전액 부담)^|0
+        exchangeDeliveryAdjustReason:
+          type: string
+          description: 교환 재발송 배송비 조정사유
+          nullable: true
+        reasonType:
+          type: string
+          description: "클레임사유^|CHANGE_MIND, DEFECTIVE_PRODUCT, WRONG_DELIVERY, OUT_OF_STOCK_SYSTEM,\
+            \ CANCEL_BEFORE_PAY, WRONG_PRODUCT_DETAIL, DELAY_DELIVERY, OUT_OF_STOCK,\
+            \ OTHERS_SELLER, OTHERS_BUYER, LATER_INPUT_ORDER, LATER_INPUT_ORDER_RECEIVER_CANCEL"
+          enum:
+          - "CHANGE_MIND: 단순변심(색상,사이즈 등)"
+          - "DEFECTIVE_PRODUCT: 상품불량/파손"
+          - "WRONG_DELIVERY: 배송누락/오배송"
+          - "OUT_OF_STOCK_SYSTEM: 재고부족(품절취소)"
+          - "CANCEL_BEFORE_PAY: 입금전취소"
+          - "WRONG_PRODUCT_DETAIL: 상품상세 정보와 다름"
+          - "DELAY_DELIVERY: 판매자 배송 지연"
+          - "OTHERS_SELLER: 기타(판매자 귀책)"
+          - "OTHERS_BUYER: 기타(구매자 귀책)"
+          - "OUT_OF_STOCK: 상품 품절/재고 없음"
+          - "LATER_INPUT_ORDER: 배송지 미입력 취소"
+          - "LATER_INPUT_ORDER_RECEIVER_CANCEL: 선물거절취소"
+        deliveryAdjustReason:
+          type: string
+          description: 초도 배송비 조정 사유
+          nullable: true
+        exchangeDeliveryProposedAmtPartnerShareAmt:
+          type: number
+          description: 교환 재발송 배송비 조정액 파트너 분담금 (파트너·서비스 분담금을 모두 입력하지 않으면 파트너 전액 부담)^|0
+        productAdjustAmtServiceShareAmt:
+          type: number
+          description: 상품 조정액 서비스 분담금 (파트너·서비스 분담금을 모두 입력하지 않으면 파트너 전액 부담)^|0
+        productAdjustReason:
+          type: string
+          description: 상품조정금액입력사유
+          nullable: true
+        reasonDetail:
+          type: string
+          description: 클레임사유-상세
+          nullable: true
+        additionalPayBankAccount:
+          required:
+          - bankName
+          type: object
+          properties:
+            depositorName:
+              type: string
+              description: 계좌소유자명 (nullable)^|홍길동
+              nullable: true
+            bank:
+              type: string
+              description: 은행코드 (nullable)^|KB
+              nullable: true
+              enum:
+              - "ANONYMOUS: 미확인은행"
+              - "KDB: 산업은행"
+              - "IBK: 기업은행"
+              - "KB: 국민은행"
+              - "KEB: 외환은행"
+              - "SUHYUP: 수협"
+              - "KEXIM: 수출입은행"
+              - "NH: NH농협은행"
+              - "NHLOCAL: 지역농축협"
+              - "WOORI: 우리은행"
+              - "SC: SC제일은행"
+              - "CITY: 한국씨티은행"
+              - "SUHYUP_LOCAL_BANK: 수협중앙회"
+              - "DAEGU: 아이엠뱅크"
+              - "PUSAN: 부산은행"
+              - "GWANGJU: 광주은행"
+              - "JEJU: 제주은행"
+              - "JEONBUK: 전북은행"
+              - "GYEONGNAM: 경남은행"
+              - "KFCC: 새마을금고"
+              - "CU: 신협"
+              - "SANGHO: 상호저축은행"
+              - "HSBC: HSBC은행"
+              - "DEUTSCHE: 도이치은행"
+              - "NFCF: 산림조합중앙회"
+              - "EPOST: 우체국"
+              - "KEBHANA: KEB하나은행"
+              - "SHINHAN: 신한은행"
+              - "KBANK: 케이뱅크"
+              - "KAKAO: 카카오뱅크"
+              - "TOSS: 토스뱅크"
+              - "YUANTA: 유안타증권"
+              - "KBSEC: KB증권"
+              - "MIRAE: 미래에셋증권"
+              - "MIRAEDAEWOO: 미래에셋대우증권"
+              - "SAMSUNG: 삼성증권"
+              - "HANKOOK: 한국투자증권"
+              - "NH_INVEST: NH투자증권"
+              - "KYOBO: 교보증권"
+              - "HI_INVEST: 하이투자증권"
+              - "HMC_INVEST: HMC투자증권"
+              - "KIWOOM: 키움증권"
+              - "EBEST: 이베스트투자증권"
+              - "SK: SK증권"
+              - "DAISHIN: 대신증권"
+              - "SOLOMON_INVEST: 솔로몬증권"
+              - "HANHWA: 한화투자증권"
+              - "HANA_INVEST: 하나금융투자"
+              - "SHINHAN_INVEST: 신한금융투자"
+              - "DONGBU: DB금융투자"
+              - "EUGENE_INVEST: 유진투자증권"
+              - "MERITZ_COMPREHENSIVE: 메리츠종합금융증권"
+              - "BOOKOOK: 부국증권"
+              - "SHINYOUNG: 신영증권"
+              - "CAPE: 케이프투자증권"
+            bankName:
+              type: string
+              description: 은행명
+            account:
+              type: string
+              description: 계좌번호 (nullable)^|123-12-1234
+              nullable: true
+          description: 추가결제입금계좌(추가결제시) (nullable)^|KB
+        additionalPayType:
+          type: string
+          description: "추가결제방법 (nullable)^|CASH,ACCUMULATION"
+          nullable: true
+          enum:
+          - "CASH: 무통장입금"
+          - "ACCUMULATION: 적립금 전액 사용"
+          - "NAVER_PAY: 네이버페이 주문형"
+        calculateParam:
+          required:
+          - cancelCnt
+          - cancelOrderOptionNo
+          - orderNo
+          - responsibleObjectType
+          - sellerPaysClaimedDelivery
+          type: object
+          properties:
+            cancelOrderOptionNo:
+              type: number
+              description: 취소할 주문옵션번호^|1
+            responsibleObjectType:
+              type: string
+              description: "귀책사유^|BUYER, SELLER"
+              enum:
+              - "BUYER: 구매자귀책"
+              - "SELLER: 판매자귀책"
+            exchangeCnt:
+              type: number
+              description: 교환할수량 (nullable)^|1
+              nullable: true
+            orderNo:
+              type: string
+              description: 주문번호^|202003171021582677
+            complexRefundAdjust:
+              type: object
+              description: 결제수단 별 환불금액 (refundType 은 ADMIN_ETC 를 입력해주세요.)
+              nullable: true
+            cancelCnt:
+              type: number
+              description: 취소수량^|1
+            sellerPaysClaimedDelivery:
+              type: boolean
+              description: 초도배송비 판매자 부담 여부(true이면 판매자가 추가되는 초도배송비를 부담)^|false
+            productAdjustAmt:
+              type: number
+              description: 상품조정금액(추가되는 상품 차액을 쇼핑몰이 부담하는 경우 입력) (nullable)^|0
+              nullable: true
+            refundType:
+              type: string
+              description: "환불방법 (nullable)^|PG,ACCOUNT,ZERO_REFUND"
+              nullable: true
+              enum:
+              - PG
+              - ACCUMULATION
+              - ACCOUNT
+              - ZERO_REFUND
+              - EXTERNAL_PAY
+              - ADMIN_ETC
+              - EXTERNAL_ORDER
+            exchangeOptionNo:
+              type: number
+              description: 교환할옵션번호 (nullable)^|1
+              nullable: true
+            deliveryProposedAmt:
+              type: number
+              description: 초도 배송비 조정액 (미입력 시 자동계산) (nullable)^|3000
+              nullable: true
+            exchangeDeliveryProposedAmt:
+              type: number
+              description: 교환 재발송 배송비 조정액 (미입력 시 자동계산) (nullable)^|2500
+              nullable: true
+            exchangeProductNo:
+              type: number
+              description: 교환할상품번호 (nullable)^|1
+              nullable: true
+          description: 계산값
+        productAdjustAmtPartnerShareAmt:
+          type: number
+          description: 상품 조정액 파트너 분담금 (파트너·서비스 분담금을 모두 입력하지 않으면 파트너 전액 부담)^|0
+        refundBankAccount:
+          required:
+          - bankName
+          type: object
+          properties:
+            depositorName:
+              type: string
+              description: 계좌소유자명 (nullable)^|홍길동
+              nullable: true
+            bank:
+              type: string
+              description: 은행코드 (nullable)^|KB
+              nullable: true
+              enum:
+              - "ANONYMOUS: 미확인은행"
+              - "KDB: 산업은행"
+              - "IBK: 기업은행"
+              - "KB: 국민은행"
+              - "KEB: 외환은행"
+              - "SUHYUP: 수협"
+              - "KEXIM: 수출입은행"
+              - "NH: NH농협은행"
+              - "NHLOCAL: 지역농축협"
+              - "WOORI: 우리은행"
+              - "SC: SC제일은행"
+              - "CITY: 한국씨티은행"
+              - "SUHYUP_LOCAL_BANK: 수협중앙회"
+              - "DAEGU: 아이엠뱅크"
+              - "PUSAN: 부산은행"
+              - "GWANGJU: 광주은행"
+              - "JEJU: 제주은행"
+              - "JEONBUK: 전북은행"
+              - "GYEONGNAM: 경남은행"
+              - "KFCC: 새마을금고"
+              - "CU: 신협"
+              - "SANGHO: 상호저축은행"
+              - "HSBC: HSBC은행"
+              - "DEUTSCHE: 도이치은행"
+              - "NFCF: 산림조합중앙회"
+              - "EPOST: 우체국"
+              - "KEBHANA: KEB하나은행"
+              - "SHINHAN: 신한은행"
+              - "KBANK: 케이뱅크"
+              - "KAKAO: 카카오뱅크"
+              - "TOSS: 토스뱅크"
+              - "YUANTA: 유안타증권"
+              - "KBSEC: KB증권"
+              - "MIRAE: 미래에셋증권"
+              - "MIRAEDAEWOO: 미래에셋대우증권"
+              - "SAMSUNG: 삼성증권"
+              - "HANKOOK: 한국투자증권"
+              - "NH_INVEST: NH투자증권"
+              - "KYOBO: 교보증권"
+              - "HI_INVEST: 하이투자증권"
+              - "HMC_INVEST: HMC투자증권"
+              - "KIWOOM: 키움증권"
+              - "EBEST: 이베스트투자증권"
+              - "SK: SK증권"
+              - "DAISHIN: 대신증권"
+              - "SOLOMON_INVEST: 솔로몬증권"
+              - "HANHWA: 한화투자증권"
+              - "HANA_INVEST: 하나금융투자"
+              - "SHINHAN_INVEST: 신한금융투자"
+              - "DONGBU: DB금융투자"
+              - "EUGENE_INVEST: 유진투자증권"
+              - "MERITZ_COMPREHENSIVE: 메리츠종합금융증권"
+              - "BOOKOOK: 부국증권"
+              - "SHINYOUNG: 신영증권"
+              - "CAPE: 케이프투자증권"
+            bankName:
+              type: string
+              description: 은행명
+            account:
+              type: string
+              description: 계좌번호 (nullable)^|123-12-1234
+              nullable: true
+          description: 환불계좌(환불시) (nullable)^|KB
+    returns-no-collect-880281392:
+      required:
+      - refundHoldProposedAmt
+      - refundOnHold
+      - restoreStockOrderOptionNos
+      type: object
+      properties:
+        refundOnHoldReason:
+          type: string
+          description: 환불보류사유 (nullable)^|제품 확인 필요
+          nullable: true
+        restoreStockOrderOptionNos:
+          type: array
+          description: "재고복원하는 옵션번호^|[1,2,3]"
+          items:
+            type: number
+        refundOnHold:
+          type: boolean
+          description: 환불보류 여부^|false
+        refundHoldProposedAmt:
+          type: number
+          description: 환불보류 조정 요청금액^|2000
+    option-cancels830721019:
+      required:
+      - deliveryProposedAmtPartnerShareAmt
+      - deliveryProposedAmtServiceShareAmt
       - orderNo
       - orderOptionParams
       - responsibleObjectType
@@ -2567,6 +4313,9 @@ components:
           enum:
           - "BUYER: 구매자귀책"
           - "SELLER: 판매자귀책"
+        deliveryProposedAmtServiceShareAmt:
+          type: number
+          description: 초도 배송비 조정액 서비스 분담금 (파트너·서비스 분담금을 모두 입력하지 않으면 파트너 전액 부담)^|0
         reasonDetail:
           type: string
           description: 클레임사유-상세
@@ -2574,6 +4323,10 @@ components:
         orderNo:
           type: string
           description: 주문번호^|202003171021582677
+        deliveryProposedAmt:
+          type: number
+          description: 초도 배송비 조정액 (미입력 시 자동계산) (nullable)^|3000
+          nullable: true
         complexRefundAdjust:
           type: object
           description: 결제수단 별 환불금액
@@ -2620,6 +4373,9 @@ components:
               orderOptionNo:
                 type: number
                 description: 옵션번호
+        deliveryProposedAmtPartnerShareAmt:
+          type: number
+          description: 초도 배송비 조정액 파트너 분담금 (파트너·서비스 분담금을 모두 입력하지 않으면 파트너 전액 부담)^|0
         reasonType:
           type: string
           description: "클레임사유 (nullable)^|CHANGE_MIND, DEFECTIVE_PRODUCT, WRONG_DELIVERY,\
@@ -2639,6 +4395,10 @@ components:
           - "OUT_OF_STOCK: 상품 품절/재고 없음"
           - "LATER_INPUT_ORDER: 배송지 미입력 취소"
           - "LATER_INPUT_ORDER_RECEIVER_CANCEL: 선물거절취소"
+        deliveryAdjustReason:
+          type: string
+          description: 초도 배송비 조정 사유
+          nullable: true
         refundBankAccount:
           required:
           - bankName
@@ -2653,61 +4413,61 @@ components:
               description: 은행코드 (nullable)^|KB
               nullable: true
               enum:
-              - "ANONYMOUS: Unverified Bank"
-              - "KDB: Korea Development Bank"
-              - "IBK: Industrial Bank of Korea"
-              - "KB: KOOKMIN BANK"
-              - "KEB: Korea Exchange Bank"
-              - "SUHYUP: National Federation of Fisheries Cooperatives"
-              - "KEXIM: The Export-Import Bank of Korea"
-              - "NH: NONGHYUP BANK"
-              - "NHLOCAL: National Agricultural Cooperative Federation"
-              - "WOORI: Woori Bank"
-              - "SC: Standard Chartered Bank Korea Limited"
-              - "CITY: Citibank Korea"
-              - "SUHYUP_LOCAL_BANK: Suhyup Local Bank"
-              - "DAEGU: Daegu Gyeongbuk Bank"
-              - "PUSAN: BUSAN BANK"
-              - "GWANGJU: The Kwangju Bank"
-              - "JEJU: Jeju Bank"
-              - "JEONBUK: Jeonbuk Bank"
-              - "GYEONGNAM: BNK KYONGNAM BANK"
-              - "KFCC: The Saemaeul finance firm."
-              - "CU: National Credit Union Federation"
-              - "SANGHO: Mutual Savings Bank / Thrift Institution"
-              - "HSBC: Hongkong and Shanghai Banking Corporation"
-              - "DEUTSCHE: Deutsche Bank AG"
-              - "NFCF: National Forestry Cooperative Federation"
-              - "EPOST: Post Office"
-              - "KEBHANA: KEB Hana Bank"
-              - "SHINHAN: SHINHAN BANK"
-              - "KBANK: Kbank"
-              - "KAKAO: Kakao Bank"
-              - "TOSS: Toss Bank"
-              - "YUANTA: Yuanta Securities"
-              - "KBSEC: KB Securities"
-              - "MIRAE: Mirae Asset Securities"
-              - "MIRAEDAEWOO: Miraeassetdaewoo Securities"
-              - "SAMSUNG: Samsung Securities"
-              - "HANKOOK: Korea Investment ＆ Securities"
-              - "NH_INVEST: NH Investment & Securities"
-              - "KYOBO: Kyobo Securities"
-              - "HI_INVEST: Hi Investment & Securities"
-              - "HMC_INVEST: HYUNDAI MOTOR SECURITIES"
-              - "KIWOOM: Kiwoom Securities"
-              - "EBEST: EBEST INVESTMENT & SECURITIES"
-              - "SK: SK Securities"
-              - "DAISHIN: Daishin Securities"
-              - "SOLOMON_INVEST: SOLOMON INVESTMENT & SECURITIES"
-              - "HANHWA: Hanwha Investment ＆ Securities"
-              - "HANA_INVEST: Hana Financial Investment"
-              - "SHINHAN_INVEST: Shinhan Investment"
-              - "DONGBU: DB Financial Investment"
-              - "EUGENE_INVEST: Eugene Investment ＆ Securities"
-              - "MERITZ_COMPREHENSIVE: Meritz Securities"
-              - "BOOKOOK: Bookook Securities"
-              - "SHINYOUNG: Shinyoung Securities"
-              - "CAPE: CAPE Investment & Securities"
+              - "ANONYMOUS: 미확인은행"
+              - "KDB: 산업은행"
+              - "IBK: 기업은행"
+              - "KB: 국민은행"
+              - "KEB: 외환은행"
+              - "SUHYUP: 수협"
+              - "KEXIM: 수출입은행"
+              - "NH: NH농협은행"
+              - "NHLOCAL: 지역농축협"
+              - "WOORI: 우리은행"
+              - "SC: SC제일은행"
+              - "CITY: 한국씨티은행"
+              - "SUHYUP_LOCAL_BANK: 수협중앙회"
+              - "DAEGU: 아이엠뱅크"
+              - "PUSAN: 부산은행"
+              - "GWANGJU: 광주은행"
+              - "JEJU: 제주은행"
+              - "JEONBUK: 전북은행"
+              - "GYEONGNAM: 경남은행"
+              - "KFCC: 새마을금고"
+              - "CU: 신협"
+              - "SANGHO: 상호저축은행"
+              - "HSBC: HSBC은행"
+              - "DEUTSCHE: 도이치은행"
+              - "NFCF: 산림조합중앙회"
+              - "EPOST: 우체국"
+              - "KEBHANA: KEB하나은행"
+              - "SHINHAN: 신한은행"
+              - "KBANK: 케이뱅크"
+              - "KAKAO: 카카오뱅크"
+              - "TOSS: 토스뱅크"
+              - "YUANTA: 유안타증권"
+              - "KBSEC: KB증권"
+              - "MIRAE: 미래에셋증권"
+              - "MIRAEDAEWOO: 미래에셋대우증권"
+              - "SAMSUNG: 삼성증권"
+              - "HANKOOK: 한국투자증권"
+              - "NH_INVEST: NH투자증권"
+              - "KYOBO: 교보증권"
+              - "HI_INVEST: 하이투자증권"
+              - "HMC_INVEST: HMC투자증권"
+              - "KIWOOM: 키움증권"
+              - "EBEST: 이베스트투자증권"
+              - "SK: SK증권"
+              - "DAISHIN: 대신증권"
+              - "SOLOMON_INVEST: 솔로몬증권"
+              - "HANHWA: 한화투자증권"
+              - "HANA_INVEST: 하나금융투자"
+              - "SHINHAN_INVEST: 신한금융투자"
+              - "DONGBU: DB금융투자"
+              - "EUGENE_INVEST: 유진투자증권"
+              - "MERITZ_COMPREHENSIVE: 메리츠종합금융증권"
+              - "BOOKOOK: 부국증권"
+              - "SHINYOUNG: 신영증권"
+              - "CAPE: 케이프투자증권"
             bankName:
               type: string
               description: 은행명
@@ -2716,290 +4476,27 @@ components:
               description: 계좌번호 (nullable)^|123-12-1234
               nullable: true
           description: 환불계좌(환불시) (nullable)^|KB
-    cancel-exchanges-753066568:
+    return-exchanges1472824080:
       required:
       - calculateParam
+      - deliveryProposedAmtPartnerShareAmt
+      - deliveryProposedAmtServiceShareAmt
+      - exchangeDeliveryProposedAmtPartnerShareAmt
+      - exchangeDeliveryProposedAmtServiceShareAmt
+      - productAdjustAmtPartnerShareAmt
+      - productAdjustAmtServiceShareAmt
       - purchaserInputs
       - reasonType
+      - returnDeliveryProposedAmtPartnerShareAmt
+      - returnDeliveryProposedAmtServiceShareAmt
       type: object
       properties:
-        productAdjustReason:
-          type: string
-          description: 상품조정금액입력사유
-          nullable: true
-        additionalPayRemitter:
-          type: string
-          description: 입금자명(추가결제시)
-          nullable: true
-        reasonDetail:
-          type: string
-          description: 클레임사유-상세
-          nullable: true
-        additionalPayBankAccount:
-          required:
-          - bankName
-          type: object
-          properties:
-            depositorName:
-              type: string
-              description: 계좌소유자명 (nullable)^|홍길동
-              nullable: true
-            bank:
-              type: string
-              description: 은행코드 (nullable)^|KB
-              nullable: true
-              enum:
-              - "ANONYMOUS: Unverified Bank"
-              - "KDB: Korea Development Bank"
-              - "IBK: Industrial Bank of Korea"
-              - "KB: KOOKMIN BANK"
-              - "KEB: Korea Exchange Bank"
-              - "SUHYUP: National Federation of Fisheries Cooperatives"
-              - "KEXIM: The Export-Import Bank of Korea"
-              - "NH: NONGHYUP BANK"
-              - "NHLOCAL: National Agricultural Cooperative Federation"
-              - "WOORI: Woori Bank"
-              - "SC: Standard Chartered Bank Korea Limited"
-              - "CITY: Citibank Korea"
-              - "SUHYUP_LOCAL_BANK: Suhyup Local Bank"
-              - "DAEGU: Daegu Gyeongbuk Bank"
-              - "PUSAN: BUSAN BANK"
-              - "GWANGJU: The Kwangju Bank"
-              - "JEJU: Jeju Bank"
-              - "JEONBUK: Jeonbuk Bank"
-              - "GYEONGNAM: BNK KYONGNAM BANK"
-              - "KFCC: The Saemaeul finance firm."
-              - "CU: National Credit Union Federation"
-              - "SANGHO: Mutual Savings Bank / Thrift Institution"
-              - "HSBC: Hongkong and Shanghai Banking Corporation"
-              - "DEUTSCHE: Deutsche Bank AG"
-              - "NFCF: National Forestry Cooperative Federation"
-              - "EPOST: Post Office"
-              - "KEBHANA: KEB Hana Bank"
-              - "SHINHAN: SHINHAN BANK"
-              - "KBANK: Kbank"
-              - "KAKAO: Kakao Bank"
-              - "TOSS: Toss Bank"
-              - "YUANTA: Yuanta Securities"
-              - "KBSEC: KB Securities"
-              - "MIRAE: Mirae Asset Securities"
-              - "MIRAEDAEWOO: Miraeassetdaewoo Securities"
-              - "SAMSUNG: Samsung Securities"
-              - "HANKOOK: Korea Investment ＆ Securities"
-              - "NH_INVEST: NH Investment & Securities"
-              - "KYOBO: Kyobo Securities"
-              - "HI_INVEST: Hi Investment & Securities"
-              - "HMC_INVEST: HYUNDAI MOTOR SECURITIES"
-              - "KIWOOM: Kiwoom Securities"
-              - "EBEST: EBEST INVESTMENT & SECURITIES"
-              - "SK: SK Securities"
-              - "DAISHIN: Daishin Securities"
-              - "SOLOMON_INVEST: SOLOMON INVESTMENT & SECURITIES"
-              - "HANHWA: Hanwha Investment ＆ Securities"
-              - "HANA_INVEST: Hana Financial Investment"
-              - "SHINHAN_INVEST: Shinhan Investment"
-              - "DONGBU: DB Financial Investment"
-              - "EUGENE_INVEST: Eugene Investment ＆ Securities"
-              - "MERITZ_COMPREHENSIVE: Meritz Securities"
-              - "BOOKOOK: Bookook Securities"
-              - "SHINYOUNG: Shinyoung Securities"
-              - "CAPE: CAPE Investment & Securities"
-            bankName:
-              type: string
-              description: 은행명
-            account:
-              type: string
-              description: 계좌번호 (nullable)^|123-12-1234
-              nullable: true
-          description: 추가결제입금계좌(추가결제시) (nullable)^|KB
-        additionalPayType:
-          type: string
-          description: "추가결제방법 (nullable)^|CASH,ACCUMULATION"
-          nullable: true
-          enum:
-          - "CASH: 무통장입금"
-          - "ACCUMULATION: 적립금 전액 사용"
-          - "NAVER_PAY: 네이버페이 주문형"
-        calculateParam:
-          required:
-          - cancelCnt
-          - cancelOrderOptionNo
-          - orderNo
-          - responsibleObjectType
-          - sellerPaysClaimedDelivery
-          type: object
-          properties:
-            cancelOrderOptionNo:
-              type: number
-              description: 취소할 주문옵션번호^|1
-            responsibleObjectType:
-              type: string
-              description: "귀책사유^|BUYER, SELLER"
-              enum:
-              - "BUYER: 구매자귀책"
-              - "SELLER: 판매자귀책"
-            refundType:
-              type: string
-              description: "환불방법 (nullable)^|PG,ACCOUNT,ZERO_REFUND"
-              nullable: true
-              enum:
-              - PG
-              - ACCUMULATION
-              - ACCOUNT
-              - ZERO_REFUND
-              - EXTERNAL_PAY
-              - ADMIN_ETC
-            exchangeOptionNo:
-              type: number
-              description: 교환할옵션번호 (nullable)^|1
-              nullable: true
-            exchangeCnt:
-              type: number
-              description: 교환할수량 (nullable)^|1
-              nullable: true
-            orderNo:
-              type: string
-              description: 주문번호^|202003171021582677
-            complexRefundAdjust:
-              type: object
-              description: 결제수단 별 환불금액 (refundType 은 ADMIN_ETC 를 입력해주세요.)
-              nullable: true
-            cancelCnt:
-              type: number
-              description: 취소수량^|1
-            sellerPaysClaimedDelivery:
-              type: boolean
-              description: 초도배송비 판매자 부담 여부(true이면 판매자가 추가되는 초도배송비를 부담)^|false
-            productAdjustAmt:
-              type: number
-              description: 상품조정금액(추가되는 상품 차액을 쇼핑몰이 부담하는 경우 입력) (nullable)^|0
-              nullable: true
-            exchangeProductNo:
-              type: number
-              description: 교환할상품번호 (nullable)^|1
-              nullable: true
-          description: 계산값
-        purchaserInputs:
-          type: array
-          description: 구매자 작성형 옵션
-          items:
-            required:
-            - inputLabel
-            - inputValue
-            type: object
-            properties:
-              inputValue:
-                type: string
-                description: 구매자 작성형 입력 값
-              inputLabel:
-                type: string
-                description: 구매자 작성형 입력 이름
-        reasonType:
-          type: string
-          description: "클레임사유^|CHANGE_MIND, DEFECTIVE_PRODUCT, WRONG_DELIVERY, OUT_OF_STOCK_SYSTEM,\
-            \ CANCEL_BEFORE_PAY, WRONG_PRODUCT_DETAIL, DELAY_DELIVERY, OUT_OF_STOCK,\
-            \ OTHERS_SELLER, OTHERS_BUYER, LATER_INPUT_ORDER, LATER_INPUT_ORDER_RECEIVER_CANCEL"
-          enum:
-          - "CHANGE_MIND: 단순변심(색상,사이즈 등)"
-          - "DEFECTIVE_PRODUCT: 상품불량/파손"
-          - "WRONG_DELIVERY: 배송누락/오배송"
-          - "OUT_OF_STOCK_SYSTEM: 재고부족(품절취소)"
-          - "CANCEL_BEFORE_PAY: 입금전취소"
-          - "WRONG_PRODUCT_DETAIL: 상품상세 정보와 다름"
-          - "DELAY_DELIVERY: 판매자 배송 지연"
-          - "OTHERS_SELLER: 기타(판매자 귀책)"
-          - "OTHERS_BUYER: 기타(구매자 귀책)"
-          - "OUT_OF_STOCK: 상품 품절/재고 없음"
-          - "LATER_INPUT_ORDER: 배송지 미입력 취소"
-          - "LATER_INPUT_ORDER_RECEIVER_CANCEL: 선물거절취소"
-        refundBankAccount:
-          required:
-          - bankName
-          type: object
-          properties:
-            depositorName:
-              type: string
-              description: 계좌소유자명 (nullable)^|홍길동
-              nullable: true
-            bank:
-              type: string
-              description: 은행코드 (nullable)^|KB
-              nullable: true
-              enum:
-              - "ANONYMOUS: Unverified Bank"
-              - "KDB: Korea Development Bank"
-              - "IBK: Industrial Bank of Korea"
-              - "KB: KOOKMIN BANK"
-              - "KEB: Korea Exchange Bank"
-              - "SUHYUP: National Federation of Fisheries Cooperatives"
-              - "KEXIM: The Export-Import Bank of Korea"
-              - "NH: NONGHYUP BANK"
-              - "NHLOCAL: National Agricultural Cooperative Federation"
-              - "WOORI: Woori Bank"
-              - "SC: Standard Chartered Bank Korea Limited"
-              - "CITY: Citibank Korea"
-              - "SUHYUP_LOCAL_BANK: Suhyup Local Bank"
-              - "DAEGU: Daegu Gyeongbuk Bank"
-              - "PUSAN: BUSAN BANK"
-              - "GWANGJU: The Kwangju Bank"
-              - "JEJU: Jeju Bank"
-              - "JEONBUK: Jeonbuk Bank"
-              - "GYEONGNAM: BNK KYONGNAM BANK"
-              - "KFCC: The Saemaeul finance firm."
-              - "CU: National Credit Union Federation"
-              - "SANGHO: Mutual Savings Bank / Thrift Institution"
-              - "HSBC: Hongkong and Shanghai Banking Corporation"
-              - "DEUTSCHE: Deutsche Bank AG"
-              - "NFCF: National Forestry Cooperative Federation"
-              - "EPOST: Post Office"
-              - "KEBHANA: KEB Hana Bank"
-              - "SHINHAN: SHINHAN BANK"
-              - "KBANK: Kbank"
-              - "KAKAO: Kakao Bank"
-              - "TOSS: Toss Bank"
-              - "YUANTA: Yuanta Securities"
-              - "KBSEC: KB Securities"
-              - "MIRAE: Mirae Asset Securities"
-              - "MIRAEDAEWOO: Miraeassetdaewoo Securities"
-              - "SAMSUNG: Samsung Securities"
-              - "HANKOOK: Korea Investment ＆ Securities"
-              - "NH_INVEST: NH Investment & Securities"
-              - "KYOBO: Kyobo Securities"
-              - "HI_INVEST: Hi Investment & Securities"
-              - "HMC_INVEST: HYUNDAI MOTOR SECURITIES"
-              - "KIWOOM: Kiwoom Securities"
-              - "EBEST: EBEST INVESTMENT & SECURITIES"
-              - "SK: SK Securities"
-              - "DAISHIN: Daishin Securities"
-              - "SOLOMON_INVEST: SOLOMON INVESTMENT & SECURITIES"
-              - "HANHWA: Hanwha Investment ＆ Securities"
-              - "HANA_INVEST: Hana Financial Investment"
-              - "SHINHAN_INVEST: Shinhan Investment"
-              - "DONGBU: DB Financial Investment"
-              - "EUGENE_INVEST: Eugene Investment ＆ Securities"
-              - "MERITZ_COMPREHENSIVE: Meritz Securities"
-              - "BOOKOOK: Bookook Securities"
-              - "SHINYOUNG: Shinyoung Securities"
-              - "CAPE: CAPE Investment & Securities"
-            bankName:
-              type: string
-              description: 은행명
-            account:
-              type: string
-              description: 계좌번호 (nullable)^|123-12-1234
-              nullable: true
-          description: 환불계좌(환불시) (nullable)^|KB
-    return-exchanges525691568:
-      required:
-      - calculateParam
-      - purchaserInputs
-      - reasonType
-      type: object
-      properties:
-        additionalPayRemitter:
-          type: string
-          description: 입금자명(추가결제시)
-          nullable: true
+        returnDeliveryProposedAmtPartnerShareAmt:
+          type: number
+          description: 반품 배송비 조정액 파트너 분담금 (파트너·서비스 분담금을 모두 입력하지 않으면 파트너 전액 부담)^|0
+        exchangeDeliveryProposedAmtServiceShareAmt:
+          type: number
+          description: 교환 재발송 배송비 조정액 서비스 분담금 (파트너·서비스 분담금을 모두 입력하지 않으면 파트너 전액 부담)^|0
         exchangeDeliveryNote:
           type: string
           description: 교환 배송메모
@@ -3019,69 +4516,6 @@ components:
               inputLabel:
                 type: string
                 description: 구매자 작성형 입력 이름
-        deliveryCompanyType:
-          type: string
-          description: 택배사
-          nullable: true
-          enum:
-          - "CJ: CJ Logistics"
-          - "POST: Post Office"
-          - "HANJIN: Hanjin Transportation"
-          - "GTX: GTX LOGIS"
-          - "LOTTE: otte Global Logistics Corporation"
-          - "KGB: KGB LOGIS"
-          - "LOGEN: Logen"
-          - "GSI: gsi Express"
-          - "KGL: KG LOGIS"
-          - "INTRAS: INTRAS"
-          - "UPS: UPS"
-          - "CHUNIL: Chunil Express"
-          - "KDEXP: Kyungdong Express"
-          - "HDEXP: Hapdong Express"
-          - "ILYANG: Ilyang Logis"
-          - "POST_EMS: Post Office EMS"
-          - "DAESIN: daesin"
-          - "CVS: CVS Convenience Shop Delivery Service"
-          - "DHL: DHL"
-          - "FEDEX: FEDEX"
-          - "GSM: GSM International Courier"
-          - "WARPEX: WarpEx"
-          - "WIZWA: WIZWA"
-          - "ACI: ACI Express"
-          - "PANTOS: LX Pantos"
-          - "CJ_INTERNATIONAL: CJ Logistics(international courier)"
-          - "TNT: TNT"
-          - "CU: CU Convenience Shop Delivery Service"
-          - "KUNYOUNG: Geonyoung Express"
-          - "LOTTE_INTERNATIONAL: Lotte Global Logistics Corporation(international\
-            \ courier)"
-          - "HONAM: Honam Express"
-          - "HANIPS: Hanui Sarang Express"
-          - "IPARCEL: i-Parcel"
-          - "SLX: SLX Express"
-          - "USPS: USPS"
-          - "WONDERS: wonders quick"
-          - "REGISTPOST: Regist Post"
-          - "DHLDE: DHL(germany)"
-          - "EZUSA: EZUSA"
-          - "SWGEXP: Sungwon Global"
-          - "DAEWOON: Daewoon Global"
-          - "DODOFLEX: dodoFlex"
-          - "NH_LOGIS: NongHyup Logis"
-          - "UFO: UFO"
-          - "TODAY_PICKUP: Today Pickup"
-          - "QEXPRESS: Q Express"
-          - "PINGPONG: PingPong"
-          - "CR_LOGITECH: CR Logitech"
-          - "TODAY: Today"
-          - "SELLUV: SELLUV"
-          - "EXMATE: EXMATE"
-          - "WINION_LOGIS: Winion Logis"
-          - "ETC: ETC"
-        exchangeDeliveryAdjustReason:
-          type: string
-          description: 교환배송비조정사유
-          nullable: true
         returnDeliveryNote:
           type: string
           description: 반품 배송메모
@@ -3104,19 +4538,15 @@ components:
           - "OUT_OF_STOCK: 상품 품절/재고 없음"
           - "LATER_INPUT_ORDER: 배송지 미입력 취소"
           - "LATER_INPUT_ORDER_RECEIVER_CANCEL: 선물거절취소"
-        returnExchangeImages:
-          type: array
-          description: 반품교환 이미지
-          nullable: true
-          items:
-            type: string
+        exchangeDeliveryProposedAmtPartnerShareAmt:
+          type: number
+          description: 교환 재발송 배송비 조정액 파트너 분담금 (파트너·서비스 분담금을 모두 입력하지 않으면 파트너 전액 부담)^|0
+        productAdjustAmtServiceShareAmt:
+          type: number
+          description: 상품 조정액 서비스 분담금 (파트너·서비스 분담금을 모두 입력하지 않으면 파트너 전액 부담)^|0
         productAdjustReason:
           type: string
           description: 상품조정금액입력사유
-          nullable: true
-        reasonDetail:
-          type: string
-          description: 클레임사유-상세
           nullable: true
         additionalPayBankAccount:
           required:
@@ -3132,61 +4562,61 @@ components:
               description: 은행코드 (nullable)^|KB
               nullable: true
               enum:
-              - "ANONYMOUS: Unverified Bank"
-              - "KDB: Korea Development Bank"
-              - "IBK: Industrial Bank of Korea"
-              - "KB: KOOKMIN BANK"
-              - "KEB: Korea Exchange Bank"
-              - "SUHYUP: National Federation of Fisheries Cooperatives"
-              - "KEXIM: The Export-Import Bank of Korea"
-              - "NH: NONGHYUP BANK"
-              - "NHLOCAL: National Agricultural Cooperative Federation"
-              - "WOORI: Woori Bank"
-              - "SC: Standard Chartered Bank Korea Limited"
-              - "CITY: Citibank Korea"
-              - "SUHYUP_LOCAL_BANK: Suhyup Local Bank"
-              - "DAEGU: Daegu Gyeongbuk Bank"
-              - "PUSAN: BUSAN BANK"
-              - "GWANGJU: The Kwangju Bank"
-              - "JEJU: Jeju Bank"
-              - "JEONBUK: Jeonbuk Bank"
-              - "GYEONGNAM: BNK KYONGNAM BANK"
-              - "KFCC: The Saemaeul finance firm."
-              - "CU: National Credit Union Federation"
-              - "SANGHO: Mutual Savings Bank / Thrift Institution"
-              - "HSBC: Hongkong and Shanghai Banking Corporation"
-              - "DEUTSCHE: Deutsche Bank AG"
-              - "NFCF: National Forestry Cooperative Federation"
-              - "EPOST: Post Office"
-              - "KEBHANA: KEB Hana Bank"
-              - "SHINHAN: SHINHAN BANK"
-              - "KBANK: Kbank"
-              - "KAKAO: Kakao Bank"
-              - "TOSS: Toss Bank"
-              - "YUANTA: Yuanta Securities"
-              - "KBSEC: KB Securities"
-              - "MIRAE: Mirae Asset Securities"
-              - "MIRAEDAEWOO: Miraeassetdaewoo Securities"
-              - "SAMSUNG: Samsung Securities"
-              - "HANKOOK: Korea Investment ＆ Securities"
-              - "NH_INVEST: NH Investment & Securities"
-              - "KYOBO: Kyobo Securities"
-              - "HI_INVEST: Hi Investment & Securities"
-              - "HMC_INVEST: HYUNDAI MOTOR SECURITIES"
-              - "KIWOOM: Kiwoom Securities"
-              - "EBEST: EBEST INVESTMENT & SECURITIES"
-              - "SK: SK Securities"
-              - "DAISHIN: Daishin Securities"
-              - "SOLOMON_INVEST: SOLOMON INVESTMENT & SECURITIES"
-              - "HANHWA: Hanwha Investment ＆ Securities"
-              - "HANA_INVEST: Hana Financial Investment"
-              - "SHINHAN_INVEST: Shinhan Investment"
-              - "DONGBU: DB Financial Investment"
-              - "EUGENE_INVEST: Eugene Investment ＆ Securities"
-              - "MERITZ_COMPREHENSIVE: Meritz Securities"
-              - "BOOKOOK: Bookook Securities"
-              - "SHINYOUNG: Shinyoung Securities"
-              - "CAPE: CAPE Investment & Securities"
+              - "ANONYMOUS: 미확인은행"
+              - "KDB: 산업은행"
+              - "IBK: 기업은행"
+              - "KB: 국민은행"
+              - "KEB: 외환은행"
+              - "SUHYUP: 수협"
+              - "KEXIM: 수출입은행"
+              - "NH: NH농협은행"
+              - "NHLOCAL: 지역농축협"
+              - "WOORI: 우리은행"
+              - "SC: SC제일은행"
+              - "CITY: 한국씨티은행"
+              - "SUHYUP_LOCAL_BANK: 수협중앙회"
+              - "DAEGU: 아이엠뱅크"
+              - "PUSAN: 부산은행"
+              - "GWANGJU: 광주은행"
+              - "JEJU: 제주은행"
+              - "JEONBUK: 전북은행"
+              - "GYEONGNAM: 경남은행"
+              - "KFCC: 새마을금고"
+              - "CU: 신협"
+              - "SANGHO: 상호저축은행"
+              - "HSBC: HSBC은행"
+              - "DEUTSCHE: 도이치은행"
+              - "NFCF: 산림조합중앙회"
+              - "EPOST: 우체국"
+              - "KEBHANA: KEB하나은행"
+              - "SHINHAN: 신한은행"
+              - "KBANK: 케이뱅크"
+              - "KAKAO: 카카오뱅크"
+              - "TOSS: 토스뱅크"
+              - "YUANTA: 유안타증권"
+              - "KBSEC: KB증권"
+              - "MIRAE: 미래에셋증권"
+              - "MIRAEDAEWOO: 미래에셋대우증권"
+              - "SAMSUNG: 삼성증권"
+              - "HANKOOK: 한국투자증권"
+              - "NH_INVEST: NH투자증권"
+              - "KYOBO: 교보증권"
+              - "HI_INVEST: 하이투자증권"
+              - "HMC_INVEST: HMC투자증권"
+              - "KIWOOM: 키움증권"
+              - "EBEST: 이베스트투자증권"
+              - "SK: SK증권"
+              - "DAISHIN: 대신증권"
+              - "SOLOMON_INVEST: 솔로몬증권"
+              - "HANHWA: 한화투자증권"
+              - "HANA_INVEST: 하나금융투자"
+              - "SHINHAN_INVEST: 신한금융투자"
+              - "DONGBU: DB금융투자"
+              - "EUGENE_INVEST: 유진투자증권"
+              - "MERITZ_COMPREHENSIVE: 메리츠종합금융증권"
+              - "BOOKOOK: 부국증권"
+              - "SHINYOUNG: 신영증권"
+              - "CAPE: 케이프투자증권"
             bankName:
               type: string
               description: 은행명
@@ -3195,19 +4625,13 @@ components:
               description: 계좌번호 (nullable)^|123-12-1234
               nullable: true
           description: 추가결제입금계좌(추가결제시) (nullable)^|KB
-        additionalPayType:
-          type: string
-          description: "추가결제방법 (nullable)^|CASH,ACCUMULATION"
-          nullable: true
-          enum:
-          - "CASH: 무통장입금"
-          - "ACCUMULATION: 적립금 전액 사용"
-          - "NAVER_PAY: 네이버페이 주문형"
         calculateParam:
           required:
           - cancelCnt
           - cancelOrderOptionNo
           - exchangeDeliveryProposedAmt
+          - exchangeOptionNo
+          - exchangeProductNo
           - orderNo
           - responsibleObjectType
           - returnDeliveryProposedAmt
@@ -3572,10 +4996,10 @@ components:
               - ZERO_REFUND
               - EXTERNAL_PAY
               - ADMIN_ETC
+              - EXTERNAL_ORDER
             exchangeOptionNo:
               type: number
-              description: 교환할옵션번호 (nullable)^|1
-              nullable: true
+              description: 교환할옵션번호^|1
             returnDeliveryProposedAmt:
               type: number
               description: 반품배송비조정액(추가되는 반품배송비를 쇼핑몰이 부담하는 경우 입력)^|0
@@ -3889,22 +5313,127 @@ components:
                   description: 연락처2 (nullable)^|01012341234
                   nullable: true
               description: 교환출고지 주소
+            deliveryProposedAmt:
+              type: number
+              description: 초도 배송비 조정액 (미입력 시 자동계산) (nullable)^|3000
+              nullable: true
             exchangeDeliveryProposedAmt:
               type: number
               description: 교환배송비조정액(추가되는 교환재배송배송비를 쇼핑몰이 부담하는 경우 입력)^|0
             exchangeProductNo:
               type: number
-              description: 교환할상품번호 (nullable)^|1
-              nullable: true
+              description: 교환할상품번호^|1
           description: 계산값
-        returnDeliveryAdjustReason:
-          type: string
-          description: 반품배송비조정사유
-          nullable: true
         invoiceNo:
           type: string
           description: 반품송장 번호
           nullable: true
+        additionalPayRemitter:
+          type: string
+          description: 입금자명(추가결제시)
+          nullable: true
+        deliveryProposedAmtServiceShareAmt:
+          type: number
+          description: 초도 배송비 조정액 서비스 분담금 (파트너·서비스 분담금을 모두 입력하지 않으면 파트너 전액 부담)^|0
+        deliveryCompanyType:
+          type: string
+          description: 택배사
+          nullable: true
+          enum:
+          - "CJ: CJ대한통운"
+          - "POST: 우체국택배"
+          - "HANJIN: 한진택배"
+          - "GTX: gtx로지스"
+          - "LOTTE: 롯데택배"
+          - "KGB: kgb택배"
+          - "LOGEN: 로젠택배"
+          - "GSI: gsi Express"
+          - "KGL: KG로지스"
+          - "INTRAS: INTRAS"
+          - "UPS: UPS"
+          - "CHUNIL: 천일택배"
+          - "KDEXP: 경동택배"
+          - "HDEXP: 합동택배"
+          - "ILYANG: 일양택배"
+          - "POST_EMS: 우체국 EMS"
+          - "DAESIN: 대신택배"
+          - "CVS: GSPostbox택배"
+          - "DHL: DHL"
+          - "FEDEX: FEDEX"
+          - "GSM: GSM국제택배"
+          - "WARPEX: WarpEx"
+          - "WIZWA: WIZWA"
+          - "ACI: ACI Express"
+          - "PANTOS: 범한판토스"
+          - "CJ_INTERNATIONAL: CJ대한통운(국제택배)"
+          - "TNT: TNT"
+          - "CU: CU편의점택배"
+          - "KUNYOUNG: 건영택배"
+          - "LOTTE_INTERNATIONAL: 롯데택배(국제택배)"
+          - "HONAM: 호남택배"
+          - "HANIPS: 한의사랑"
+          - "IPARCEL: i-Parcel"
+          - "SLX: SLX택배"
+          - "USPS: USPS"
+          - "WONDERS: 원더스퀵"
+          - "REGISTPOST: 우편등기"
+          - "DHLDE: DHL(독일)"
+          - "EZUSA: EZUSA"
+          - "SWGEXP: 성원글로벌"
+          - "DAEWOON: 대운글로벌"
+          - "DODOFLEX: 도도플렉스"
+          - "NH_LOGIS: 농협택배"
+          - "UFO: 유에프오"
+          - "TODAY_PICKUP: 카카오 T 당일배송"
+          - "QEXPRESS: 큐익스프레스"
+          - "PINGPONG: 핑퐁"
+          - "CR_LOGITECH: CR Logitech"
+          - "TODAY: 투데이"
+          - "SELLUV: 셀럽"
+          - "EXMATE: 이엑스메이트"
+          - "WINION_LOGIS: 위니온로지스"
+          - "SELLEX: 셀익스"
+          - "DOOBALHERO: 두발히어로"
+          - "ETC: 기타"
+        deliveryProposedAmtPartnerShareAmt:
+          type: number
+          description: 초도 배송비 조정액 파트너 분담금 (파트너·서비스 분담금을 모두 입력하지 않으면 파트너 전액 부담)^|0
+        exchangeDeliveryAdjustReason:
+          type: string
+          description: 교환배송비조정사유
+          nullable: true
+        deliveryAdjustReason:
+          type: string
+          description: 초도 배송비 조정 사유
+          nullable: true
+        returnExchangeImages:
+          type: array
+          description: 반품교환 이미지
+          nullable: true
+          items:
+            type: string
+        reasonDetail:
+          type: string
+          description: 클레임사유-상세
+          nullable: true
+        additionalPayType:
+          type: string
+          description: "추가결제방법 (nullable)^|CASH,ACCUMULATION"
+          nullable: true
+          enum:
+          - "CASH: 무통장입금"
+          - "ACCUMULATION: 적립금 전액 사용"
+          - "NAVER_PAY: 네이버페이 주문형"
+        returnDeliveryAdjustReason:
+          type: string
+          description: 반품배송비조정사유
+          nullable: true
+        returnDeliveryProposedAmtServiceShareAmt:
+          type: number
+          description: 반품 배송비 조정액 서비스 분담금 (파트너·서비스 분담금을 모두 입력하지 않으면 파트너 전액 부담)^|0
+        productAdjustAmtPartnerShareAmt:
+          type: number
+          description: 상품 조정액 파트너 분담금 (파트너·서비스 분담금을 모두 입력하지 않으면 파트너 전액 부담)^|0
         refundBankAccount:
           required:
           - bankName
@@ -3919,61 +5448,61 @@ components:
               description: 은행코드 (nullable)^|KB
               nullable: true
               enum:
-              - "ANONYMOUS: Unverified Bank"
-              - "KDB: Korea Development Bank"
-              - "IBK: Industrial Bank of Korea"
-              - "KB: KOOKMIN BANK"
-              - "KEB: Korea Exchange Bank"
-              - "SUHYUP: National Federation of Fisheries Cooperatives"
-              - "KEXIM: The Export-Import Bank of Korea"
-              - "NH: NONGHYUP BANK"
-              - "NHLOCAL: National Agricultural Cooperative Federation"
-              - "WOORI: Woori Bank"
-              - "SC: Standard Chartered Bank Korea Limited"
-              - "CITY: Citibank Korea"
-              - "SUHYUP_LOCAL_BANK: Suhyup Local Bank"
-              - "DAEGU: Daegu Gyeongbuk Bank"
-              - "PUSAN: BUSAN BANK"
-              - "GWANGJU: The Kwangju Bank"
-              - "JEJU: Jeju Bank"
-              - "JEONBUK: Jeonbuk Bank"
-              - "GYEONGNAM: BNK KYONGNAM BANK"
-              - "KFCC: The Saemaeul finance firm."
-              - "CU: National Credit Union Federation"
-              - "SANGHO: Mutual Savings Bank / Thrift Institution"
-              - "HSBC: Hongkong and Shanghai Banking Corporation"
-              - "DEUTSCHE: Deutsche Bank AG"
-              - "NFCF: National Forestry Cooperative Federation"
-              - "EPOST: Post Office"
-              - "KEBHANA: KEB Hana Bank"
-              - "SHINHAN: SHINHAN BANK"
-              - "KBANK: Kbank"
-              - "KAKAO: Kakao Bank"
-              - "TOSS: Toss Bank"
-              - "YUANTA: Yuanta Securities"
-              - "KBSEC: KB Securities"
-              - "MIRAE: Mirae Asset Securities"
-              - "MIRAEDAEWOO: Miraeassetdaewoo Securities"
-              - "SAMSUNG: Samsung Securities"
-              - "HANKOOK: Korea Investment ＆ Securities"
-              - "NH_INVEST: NH Investment & Securities"
-              - "KYOBO: Kyobo Securities"
-              - "HI_INVEST: Hi Investment & Securities"
-              - "HMC_INVEST: HYUNDAI MOTOR SECURITIES"
-              - "KIWOOM: Kiwoom Securities"
-              - "EBEST: EBEST INVESTMENT & SECURITIES"
-              - "SK: SK Securities"
-              - "DAISHIN: Daishin Securities"
-              - "SOLOMON_INVEST: SOLOMON INVESTMENT & SECURITIES"
-              - "HANHWA: Hanwha Investment ＆ Securities"
-              - "HANA_INVEST: Hana Financial Investment"
-              - "SHINHAN_INVEST: Shinhan Investment"
-              - "DONGBU: DB Financial Investment"
-              - "EUGENE_INVEST: Eugene Investment ＆ Securities"
-              - "MERITZ_COMPREHENSIVE: Meritz Securities"
-              - "BOOKOOK: Bookook Securities"
-              - "SHINYOUNG: Shinyoung Securities"
-              - "CAPE: CAPE Investment & Securities"
+              - "ANONYMOUS: 미확인은행"
+              - "KDB: 산업은행"
+              - "IBK: 기업은행"
+              - "KB: 국민은행"
+              - "KEB: 외환은행"
+              - "SUHYUP: 수협"
+              - "KEXIM: 수출입은행"
+              - "NH: NH농협은행"
+              - "NHLOCAL: 지역농축협"
+              - "WOORI: 우리은행"
+              - "SC: SC제일은행"
+              - "CITY: 한국씨티은행"
+              - "SUHYUP_LOCAL_BANK: 수협중앙회"
+              - "DAEGU: 아이엠뱅크"
+              - "PUSAN: 부산은행"
+              - "GWANGJU: 광주은행"
+              - "JEJU: 제주은행"
+              - "JEONBUK: 전북은행"
+              - "GYEONGNAM: 경남은행"
+              - "KFCC: 새마을금고"
+              - "CU: 신협"
+              - "SANGHO: 상호저축은행"
+              - "HSBC: HSBC은행"
+              - "DEUTSCHE: 도이치은행"
+              - "NFCF: 산림조합중앙회"
+              - "EPOST: 우체국"
+              - "KEBHANA: KEB하나은행"
+              - "SHINHAN: 신한은행"
+              - "KBANK: 케이뱅크"
+              - "KAKAO: 카카오뱅크"
+              - "TOSS: 토스뱅크"
+              - "YUANTA: 유안타증권"
+              - "KBSEC: KB증권"
+              - "MIRAE: 미래에셋증권"
+              - "MIRAEDAEWOO: 미래에셋대우증권"
+              - "SAMSUNG: 삼성증권"
+              - "HANKOOK: 한국투자증권"
+              - "NH_INVEST: NH투자증권"
+              - "KYOBO: 교보증권"
+              - "HI_INVEST: 하이투자증권"
+              - "HMC_INVEST: HMC투자증권"
+              - "KIWOOM: 키움증권"
+              - "EBEST: 이베스트투자증권"
+              - "SK: SK증권"
+              - "DAISHIN: 대신증권"
+              - "SOLOMON_INVEST: 솔로몬증권"
+              - "HANHWA: 한화투자증권"
+              - "HANA_INVEST: 하나금융투자"
+              - "SHINHAN_INVEST: 신한금융투자"
+              - "DONGBU: DB금융투자"
+              - "EUGENE_INVEST: 유진투자증권"
+              - "MERITZ_COMPREHENSIVE: 메리츠종합금융증권"
+              - "BOOKOOK: 부국증권"
+              - "SHINYOUNG: 신영증권"
+              - "CAPE: 케이프투자증권"
             bankName:
               type: string
               description: 은행명
@@ -3982,958 +5511,134 @@ components:
               description: 계좌번호 (nullable)^|123-12-1234
               nullable: true
           description: 환불계좌(환불시) (nullable)^|KB
-    option-cancels-sold-out2041411915:
+    refunds-refundNo-1143194112:
       required:
-      - orderOptionNos
-      type: object
-      properties:
-        orderOptionNos:
-          type: array
-          description: "품절 주문 옵션번호^|[1,2,3]"
-          items:
-            type: number
-    option-cancels-sold-out-set-option1925829967:
-      required:
-      - orderOptions
-      type: object
-      properties:
-        orderOptions:
-          type: array
-          description: 품절 주문 옵션
-          items:
-            required:
-            - orderOptionNo
-            - soldOutMallOptionNos
-            type: object
-            properties:
-              soldOutMallOptionNos:
-                type: array
-                description: "품절이 된 세트 상품 옵션번호^|[1,2,3]"
-                items:
-                  type: number
-              orderOptionNo:
-                type: number
-                description: 품절 주문 옵션번호^|1
-    claims-available-complex-refund-amt840466610:
-      required:
-      - claimType
-      - claimedOptions
+      - customsDutyAmt
+      - externalPayAmt
+      - mainRefundAmt
       - orderNo
-      - responsibleObjectType
-      - sellerPaysClaimedDelivery
+      - refundAmt
+      - refundNo
+      - refundStatusType
+      - refundTax
+      - refundType
+      - remainCancelPossibleAmt
+      - salesTaxAmt
+      - subRefundAmt
       type: object
       properties:
-        responsibleObjectType:
-          type: string
-          description: "귀책사유^|BUYER, SELLER"
-          enum:
-          - "BUYER: 구매자귀책"
-          - "SELLER: 판매자귀책"
-        claimedOptions:
-          type: array
-          description: 클레임 옵션 정보
-          items:
-            required:
-            - claimCnt
-            - orderOptionNo
-            type: object
-            properties:
-              claimCnt:
-                type: number
-                description: 클레임 수량^|1
-              orderOptionNo:
-                type: number
-                description: 주문옵션번호^|100000001
-        claimType:
-          type: string
-          description: "클레임유형^|CANCEL, RETURN, EXCHANGE"
-          enum:
-          - "CANCEL: 취소"
-          - "RETURN: 반품"
-          - "EXCHANGE: 교환"
+        subRefundAmt:
+          type: number
+          description: 보조결제수단(적립금) 환불금액^|0
+        mainRefundAmt:
+          type: number
+          description: 주결제수단 환불금액^|10000
         orderNo:
           type: string
-          description: 주문번호^|202003171021582677
-        exchangeOption:
+          description: 주문번호^|202611010000000001
+        externalPayAmt:
+          type: number
+          description: 외부결제수단 환불금액^|0
+        refundStatusType:
+          type: string
+          description: 환불상태^|DONE
+          enum:
+          - REQUESTED
+          - DONE
+          - FAIL
+        refundType:
+          type: string
+          description: 환불수단^|PG
+          enum:
+          - PG
+          - ACCUMULATION
+          - ACCOUNT
+          - ZERO_REFUND
+          - EXTERNAL_PAY
+          - ADMIN_ETC
+          - EXTERNAL_ORDER
+        customsDutyAmt:
+          type: number
+          description: 관세 금액^|0
+        payType:
+          type: string
+          description: 결제수단 (nullable)^|CREDIT_CARD
+          nullable: true
+          enum:
+          - "CREDIT_CARD: 신용카드"
+          - "ACCOUNT: 무통장입금"
+          - "MOBILE: 휴대폰결제"
+          - "REALTIME_ACCOUNT_TRANSFER: 실시간계좌이체"
+          - "VIRTUAL_ACCOUNT: 가상계좌"
+          - "GIFT: 상품권"
+          - "ATM: ATM"
+          - "PAYCO: PAYCO"
+          - "ZERO_PAY: 0원결제"
+          - "ACCUMULATION: 적립금 전액 사용"
+          - "PHONE_BILL: 전화결제"
+          - "POINT: 포인트결제"
+          - "YPAY: 옐로페이"
+          - "KPAY: 케이페이"
+          - "PAYPIN: 페이핀"
+          - "INIPAY: INIPay 간편결제"
+          - "PAYPAL: PAYPAL"
+          - "STRIPE: STRIPE"
+          - "NAVER_PAY: 네이버페이 주문형"
+          - "KAKAO_PAY: 카카오페이"
+          - "NAVER_EASY_PAY: 네이버페이 결제형"
+          - "SAMSUNG_PAY: 삼성페이"
+          - "CHAI: 차이"
+          - "TOSS_PAY: 토스페이"
+          - "SK_PAY: SK페이"
+          - "APPLE_PAY: 애플페이"
+          - "LPAY: 엘페이"
+          - "ROCKET_PAY: 로켓페이"
+          - "ESCROW_REALTIME_ACCOUNT_TRANSFER: 실시간계좌이체-에스크로"
+          - "ESCROW_VIRTUAL_ACCOUNT: 가상계좌-에스크로"
+          - "VERITRANS_CARD: Veritrans CreditCard"
+          - "TOASTCAM: 토스트캠"
+          - "RENTAL: 렌탈결제"
+          - "UNION_PAY: Union Pay"
+          - "ALIPAY: Alipay Plus"
+          - "WECHAT_PAY: WeChat Pay"
+          - "PINPAY: 핀페이"
+          - "EXTERNAL_PAY: 외부 결제 전액 사용"
+          - "HMG_PAY: HMG pay"
+          - "APP_CARD: 앱카드"
+          - "PAY_PAY: 페이페이"
+          - "E_CONTEXT: 일본 편의점결제"
+          - "HAPPY_VOUCHER: 국민행복바우처"
+          - "EXTERNAL_ORDER: 외부연동주문 결제"
+          - "ETC: 기타결제수단"
+        refundNo:
+          type: number
+          description: 환불번호^|1
+        remainCancelPossibleAmt:
+          type: number
+          description: PG 취소 가능 잔액^|0
+        refundTax:
           required:
-          - exchangeCnt
-          - mallOptionNo
-          - mallProductNo
+          - taxFreeAmt
+          - taxableAmt
+          - vatAmt
           type: object
           properties:
-            mallOptionNo:
+            vatAmt:
               type: number
-              description: 교환옵션번호^|300000001
-            exchangeCnt:
+              description: 부가세^|900
+            taxableAmt:
               type: number
-              description: 교환수량^|1
-            mallProductNo:
+              description: 과세금액 (부가세 제외)^|9000
+            taxFreeAmt:
               type: number
-              description: 교환상품번호^|200000001
-          description: 교환 옵션 정보
-        sellerPaysClaimedDelivery:
-          type: boolean
-          description: "판매자 초도배송비 부담 여부(판매자 귀책에서만 사용, true이면 판매자가 반품배송비를 부담)^|false"
-        returnWayType:
-          type: string
-          description: "반품 배송 유형 (nullable)^|SELLER_COLLECT, BUYER_DIRECT_RETURN"
-          nullable: true
-          enum:
-          - "SELLER_COLLECT: 판매자수거요청"
-          - "BUYER_DIRECT_RETURN: 구매자직접반품"
-    returns-495843492:
-      required:
-      - claimedProductOptions
-      - returnDeliveryAdjustReason
-      - returnDeliveryProposedAmt
-      - saveBankAccountInfo
-      type: object
-      properties:
-        claimReasonDetail:
-          type: string
-          description: 상세사유 (nullable)^|변심
-          nullable: true
-        responsibleObjectType:
-          type: string
-          description: "귀책 - responsibleObjectType이 null이면 ClaimReasonType에 매핑되는 귀\
-            책 적용(CHANGE_MIND, CANCEL_BEFORE_PAY, OTHERS_BUYER -> BUYER / DEFECTIVE_PRODUCT,\
-            \ WRONG_DELIVERY, OUT_OF_STOCK_SYSTEM, WRONG_PRODUCT_DETAIL, DELAY_DELIVERY,\
-            \ OUT_OF_STOCK, OTHERS_SELLER -> SELLER) (nullable)^|BUYER"
-          nullable: true
-          enum:
-          - "BUYER: 구매자귀책"
-          - "SELLER: 판매자귀책"
-        bankAccountInfo:
-          required:
-          - bankName
-          type: object
-          properties:
-            depositorName:
-              type: string
-              description: 계좌소유자명 (nullable)^|홍길동
-              nullable: true
-            bank:
-              type: string
-              description: 은행코드 (nullable)^|KB
-              nullable: true
-              enum:
-              - "ANONYMOUS: Unverified Bank"
-              - "KDB: Korea Development Bank"
-              - "IBK: Industrial Bank of Korea"
-              - "KB: KOOKMIN BANK"
-              - "KEB: Korea Exchange Bank"
-              - "SUHYUP: National Federation of Fisheries Cooperatives"
-              - "KEXIM: The Export-Import Bank of Korea"
-              - "NH: NONGHYUP BANK"
-              - "NHLOCAL: National Agricultural Cooperative Federation"
-              - "WOORI: Woori Bank"
-              - "SC: Standard Chartered Bank Korea Limited"
-              - "CITY: Citibank Korea"
-              - "SUHYUP_LOCAL_BANK: Suhyup Local Bank"
-              - "DAEGU: Daegu Gyeongbuk Bank"
-              - "PUSAN: BUSAN BANK"
-              - "GWANGJU: The Kwangju Bank"
-              - "JEJU: Jeju Bank"
-              - "JEONBUK: Jeonbuk Bank"
-              - "GYEONGNAM: BNK KYONGNAM BANK"
-              - "KFCC: The Saemaeul finance firm."
-              - "CU: National Credit Union Federation"
-              - "SANGHO: Mutual Savings Bank / Thrift Institution"
-              - "HSBC: Hongkong and Shanghai Banking Corporation"
-              - "DEUTSCHE: Deutsche Bank AG"
-              - "NFCF: National Forestry Cooperative Federation"
-              - "EPOST: Post Office"
-              - "KEBHANA: KEB Hana Bank"
-              - "SHINHAN: SHINHAN BANK"
-              - "KBANK: Kbank"
-              - "KAKAO: Kakao Bank"
-              - "TOSS: Toss Bank"
-              - "YUANTA: Yuanta Securities"
-              - "KBSEC: KB Securities"
-              - "MIRAE: Mirae Asset Securities"
-              - "MIRAEDAEWOO: Miraeassetdaewoo Securities"
-              - "SAMSUNG: Samsung Securities"
-              - "HANKOOK: Korea Investment ＆ Securities"
-              - "NH_INVEST: NH Investment & Securities"
-              - "KYOBO: Kyobo Securities"
-              - "HI_INVEST: Hi Investment & Securities"
-              - "HMC_INVEST: HYUNDAI MOTOR SECURITIES"
-              - "KIWOOM: Kiwoom Securities"
-              - "EBEST: EBEST INVESTMENT & SECURITIES"
-              - "SK: SK Securities"
-              - "DAISHIN: Daishin Securities"
-              - "SOLOMON_INVEST: SOLOMON INVESTMENT & SECURITIES"
-              - "HANHWA: Hanwha Investment ＆ Securities"
-              - "HANA_INVEST: Hana Financial Investment"
-              - "SHINHAN_INVEST: Shinhan Investment"
-              - "DONGBU: DB Financial Investment"
-              - "EUGENE_INVEST: Eugene Investment ＆ Securities"
-              - "MERITZ_COMPREHENSIVE: Meritz Securities"
-              - "BOOKOOK: Bookook Securities"
-              - "SHINYOUNG: Shinyoung Securities"
-              - "CAPE: CAPE Investment & Securities"
-            bankName:
-              type: string
-              description: 은행명
-            account:
-              type: string
-              description: 계좌번호 (nullable)^|123-12-1234
-              nullable: true
-          description: 환불계좌정보
-        claimReasonType:
-          type: string
-          description: 클레임사유 (nullable)^|CHANGE_MIND
-          nullable: true
-          enum:
-          - "CHANGE_MIND: 단순변심(색상,사이즈 등)"
-          - "DEFECTIVE_PRODUCT: 상품불량/파손"
-          - "WRONG_DELIVERY: 배송누락/오배송"
-          - "OUT_OF_STOCK_SYSTEM: 재고부족(품절취소)"
-          - "CANCEL_BEFORE_PAY: 입금전취소"
-          - "WRONG_PRODUCT_DETAIL: 상품상세 정보와 다름"
-          - "DELAY_DELIVERY: 판매자 배송 지연"
-          - "OTHERS_SELLER: 기타(판매자 귀책)"
-          - "OTHERS_BUYER: 기타(구매자 귀책)"
-          - "OUT_OF_STOCK: 상품 품절/재고 없음"
-          - "LATER_INPUT_ORDER: 배송지 미입력 취소"
-          - "LATER_INPUT_ORDER_RECEIVER_CANCEL: 선물거절취소"
-        returnWayType:
-          type: string
-          description: 반품상품 수거방법 (nullable)^|SELLER_COLLECT
-          nullable: true
-          enum:
-          - "SELLER_COLLECT: 판매자수거요청"
-          - "BUYER_DIRECT_RETURN: 구매자직접반품"
-        deliveryCompanyType:
-          type: string
-          description: 반품 택배사타입 (nullable)^|CJ
-          nullable: true
-          enum:
-          - "CJ: CJ Logistics"
-          - "POST: Post Office"
-          - "HANJIN: Hanjin Transportation"
-          - "GTX: GTX LOGIS"
-          - "LOTTE: otte Global Logistics Corporation"
-          - "KGB: KGB LOGIS"
-          - "LOGEN: Logen"
-          - "GSI: gsi Express"
-          - "KGL: KG LOGIS"
-          - "INTRAS: INTRAS"
-          - "UPS: UPS"
-          - "CHUNIL: Chunil Express"
-          - "KDEXP: Kyungdong Express"
-          - "HDEXP: Hapdong Express"
-          - "ILYANG: Ilyang Logis"
-          - "POST_EMS: Post Office EMS"
-          - "DAESIN: daesin"
-          - "CVS: CVS Convenience Shop Delivery Service"
-          - "DHL: DHL"
-          - "FEDEX: FEDEX"
-          - "GSM: GSM International Courier"
-          - "WARPEX: WarpEx"
-          - "WIZWA: WIZWA"
-          - "ACI: ACI Express"
-          - "PANTOS: LX Pantos"
-          - "CJ_INTERNATIONAL: CJ Logistics(international courier)"
-          - "TNT: TNT"
-          - "CU: CU Convenience Shop Delivery Service"
-          - "KUNYOUNG: Geonyoung Express"
-          - "LOTTE_INTERNATIONAL: Lotte Global Logistics Corporation(international\
-            \ courier)"
-          - "HONAM: Honam Express"
-          - "HANIPS: Hanui Sarang Express"
-          - "IPARCEL: i-Parcel"
-          - "SLX: SLX Express"
-          - "USPS: USPS"
-          - "WONDERS: wonders quick"
-          - "REGISTPOST: Regist Post"
-          - "DHLDE: DHL(germany)"
-          - "EZUSA: EZUSA"
-          - "SWGEXP: Sungwon Global"
-          - "DAEWOON: Daewoon Global"
-          - "DODOFLEX: dodoFlex"
-          - "NH_LOGIS: NongHyup Logis"
-          - "UFO: UFO"
-          - "TODAY_PICKUP: Today Pickup"
-          - "QEXPRESS: Q Express"
-          - "PINGPONG: PingPong"
-          - "CR_LOGITECH: CR Logitech"
-          - "TODAY: Today"
-          - "SELLUV: SELLUV"
-          - "EXMATE: EXMATE"
-          - "WINION_LOGIS: Winion Logis"
-          - "ETC: ETC"
-        refundAdjustReason:
-          type: string
-          description: 환불 조정 사유 (배송안함 상품만 환불 조정 가능)
-          nullable: true
-        claimImageUrls:
-          type: array
-          description: "첨부파일 url 리스트 (nullable)^|url1,url2"
-          nullable: true
-          items:
-            type: string
-        returnAddress:
-          required:
-          - receiverAddress
-          - receiverContact1
-          - receiverName
-          - receiverZipCd
-          type: object
-          properties:
-            receiverLastName:
-              type: string
-              description: (해외배송 시 필수) 수령인 lastName
-              nullable: true
-            receiverJibunAddress:
-              type: string
-              description: 수령자지번주소 (nullable)^|서울특별시 구로구 구로동 235-3
-              nullable: true
-            receiverName:
-              type: string
-              description: 수령자명^|홍길동
-            customsIdNumber:
-              type: string
-              description: 개인통관고유부호(해외배송상품인 경우 필수) (nullable)^|P12341234123412
-              nullable: true
-            countryCd:
-              type: string
-              description: 국가코드 (nullable)^|KR
-              nullable: true
-              enum:
-              - "AX: 올랜드 제도"
-              - "AD: 안도라"
-              - "AU: 호주"
-              - "AT: 오스트리아"
-              - "BH: 바레인"
-              - "BE: 벨기에"
-              - "BZ: 벨리즈"
-              - "BR: 브라질"
-              - "BN: 브루나이"
-              - "BG: 불가리아"
-              - "CA: 캐나다"
-              - "ES_CANARY: 스페인(에스파냐)"
-              - "CL: 칠레"
-              - "CN: 중국"
-              - "CO: 콜롬비아"
-              - "CR: 코스타리카"
-              - "CY: 키프로스"
-              - "CZ: 체코"
-              - "DK: 덴마크"
-              - "EC: 에콰도르"
-              - "EG: 이집트"
-              - "SV: 엘살바도르"
-              - "EE: 에스토니아"
-              - "FR: 프랑스"
-              - "GF: 프랑스령 기아나"
-              - "DE: 독일"
-              - "GR: 그리스"
-              - "GL: 덴마크"
-              - "GU: 괌"
-              - "GT: 과테말라"
-              - "GG: 건지"
-              - "GY: 가이아나"
-              - "HK: 홍콩"
-              - "HU: 헝가리"
-              - "IS: 아이슬란드"
-              - "ID: 인도네시아"
-              - "IE: 아일랜드"
-              - "IL: 이스라엘"
-              - "IT: 이탈리아"
-              - "JP: 일본"
-              - "JE: 저지"
-              - "JO: 요르단"
-              - "KR: 대한민국"
-              - "KW: 쿠웨이트"
-              - "LV: 라트비아"
-              - "LB: 레바논"
-              - "LI: 리히텐슈타인"
-              - "LT: 리투아니아"
-              - "LU: 룩셈부르크"
-              - "MO: 마카오"
-              - "PT_MADEIRA: 포르투갈"
-              - "MY: 말레이시아"
-              - "NL: 네덜란드"
-              - "NZ: 뉴질랜드"
-              - "GB_NORTHERN_ISLAND: 영국"
-              - "NO: 노르웨이"
-              - "PY: 파라과이"
-              - "PE: 페루"
-              - "PL: 폴란드"
-              - "PT: 포르투갈"
-              - "RO: 루마니아"
-              - "RU: 러시아"
-              - "SM: 산마리노"
-              - "SA: 사우디아라비아"
-              - "GB_SCOTLAND: 영국"
-              - "SG: 싱가폴"
-              - "SK: 슬로바키아"
-              - "SI: 슬로베니아"
-              - "ES: 스페인(에스파냐)"
-              - "CH: 스위스"
-              - "TW: 대만"
-              - "TH: 태국"
-              - "TR: 터키"
-              - "AE: 아랍에미리트"
-              - "GB: 영국"
-              - "US: 미국(대륙)"
-              - "U2: 미국(대륙)"
-              - "UY: 우루과이"
-              - "VN: 베트남"
-              - "GB_WALES: 영국"
-              - "YE: 예멘"
-              - "HR: 크로아티아"
-              - "MT: 몰타"
-              - "FI: 핀란드"
-              - "SE: 스웨덴"
-              - "AF: 아프가니스탄"
-              - "AL: 알바니아"
-              - "DZ: 알제리"
-              - "AS: 아메리칸 사모아"
-              - "AO: 앙골라"
-              - "AI: 앵귈라"
-              - "AQ: 남극대륙"
-              - "AG: 앤티가 바부다"
-              - "AR: 아르헨티나"
-              - "AM: 아르메니아"
-              - "AW: 아루바"
-              - "AZ: 아제르바이잔"
-              - "BS: 바하마"
-              - "BD: 방글라데시"
-              - "BB: 바베이도스"
-              - "BY: 벨라루스"
-              - "BJ: 베냉"
-              - "BM: 버뮤다"
-              - "BT: 부탄"
-              - "BO: 볼리비아"
-              - "BA: 보스니아 헤르체고비나"
-              - "BW: 보츠와나"
-              - "IO: 영국령 인도양 지역"
-              - "VG: 영국령 버진 아일랜드"
-              - "BF: 부르키나파소"
-              - "BI: 부룬디"
-              - "KH: 캄보디아"
-              - "CM: 카메룬"
-              - "CV: 카보베르데"
-              - "KY: 케이맨 제도"
-              - "CF: 중앙 아프리카 공화국"
-              - "TD: 차드"
-              - "CX: 크리스마스 섬"
-              - "CC: 코코스 제도"
-              - "KM: 코모로"
-              - "CK: 쿡 제도"
-              - "CU: 쿠바"
-              - "CW: 퀴라소"
-              - "CD: 콩고 민주 공화국"
-              - "DJ: 지부티"
-              - "DM: 도미니카"
-              - "DO: 도미니카 공화국"
-              - "TL: 동티모르"
-              - "GQ: 적도 기니"
-              - "ER: 에리트레아"
-              - "ET: 에티오피아"
-              - "FK: 포클랜드 제도"
-              - "FO: 페로 제도"
-              - "FJ: 피지"
-              - "PF: 프랑스령 폴리네시아"
-              - "GA: 가봉"
-              - "GM: 감비아"
-              - "GE: 그루지야"
-              - "GH: 가나"
-              - "GI: 지브롤터"
-              - "GD: 그레나다"
-              - "GN: 기니"
-              - "GW: 기니비사우"
-              - "HT: 아이티"
-              - "HN: 온두라스"
-              - "IN: 인도"
-              - "IR: 이란"
-              - "IQ: 이라크"
-              - "IM: 맨 섬"
-              - "CI: 상아 해안"
-              - "JM: 자메이카"
-              - "KZ: 카자흐스탄"
-              - "KE: 케냐"
-              - "KI: 키리바시"
-              - "XK: 코소보"
-              - "KG: 키르기스스탄"
-              - "LA: 라오스"
-              - "LS: 레소토"
-              - "LR: 라이베리아"
-              - "LY: 리비아"
-              - "MK: 마케도니아"
-              - "MG: 마다가스카르"
-              - "MW: 말라위"
-              - "MV: 몰디브"
-              - "ML: 말리"
-              - "MH: 마셜 제도"
-              - "MR: 모리타니"
-              - "MU: 모리셔스"
-              - "YT: 마요트"
-              - "MX: 멕시코"
-              - "FM: 미크로네시아"
-              - "MD: 몰도바"
-              - "MC: 모나코"
-              - "MN: 몽골리아"
-              - "ME: 몬테네그로"
-              - "MS: 몬세라트"
-              - "MA: 모로코 가죽"
-              - "MZ: 모잠비크"
-              - "MM: 미얀마"
-              - "NA: 나미비아"
-              - "NR: 나우루"
-              - "NP: 네팔"
-              - "AN: 네덜란드령 안틸레스"
-              - "NC: 뉴 칼레도니아"
-              - "NI: 니카라과"
-              - "NE: 니제르"
-              - "NG: 나이지리아"
-              - "NU: 니우에"
-              - "KP: 북한"
-              - "MP: 북마리아나 제도"
-              - "OM: 오만"
-              - "PK: 파키스탄"
-              - "PW: 팔라우"
-              - "PS: 팔레스타인"
-              - "PA: 파나마"
-              - "PG: 파푸아뉴기니"
-              - "PH: 필리핀 제도"
-              - "PN: 피트케언"
-              - "PR: 푸에르토리코"
-              - "QA: 카타르"
-              - "CG: 콩고 공화국"
-              - "RE: 레위니옹"
-              - "RW: 르완다"
-              - "BL: 생바르텔레미"
-              - "SH: 세인트 헬레나"
-              - "KN: 세인트키츠네비스"
-              - "LC: 세인트 루시아"
-              - "MF: 생 마르탱"
-              - "PM: 생피에르 미클롱"
-              - "VC: 세인트 빈센트 그레나딘"
-              - "WS: 사모아"
-              - "ST: 상투메 프린시페"
-              - "SN: 세네갈"
-              - "RS: 세르비아"
-              - "SC: 세이셸"
-              - "SL: 시에라리온"
-              - "SX: 신트마르틴"
-              - "SB: 솔로몬 제도"
-              - "SO: 소말리아"
-              - "ZA: 남아프리카 공화국"
-              - "SS: 남수단"
-              - "LK: 스리랑카"
-              - "SD: 수단"
-              - "SR: 수리남"
-              - "SJ: 스발바르 얀마옌 제도"
-              - "SZ: 스와질랜드"
-              - "SY: 시리아"
-              - "TJ: 타지키스탄"
-              - "TZ: 탄자니아"
-              - "TG: 토고"
-              - "TK: 토켈라우"
-              - "TO: 통가"
-              - "TT: 트리니다드 토바고"
-              - "TN: 튀니지"
-              - "TM: 투르크메니스탄"
-              - "TC: 터크스 케이커스 제도"
-              - "TV: 투발루"
-              - "VI: 미국령 버진 아일랜드"
-              - "UG: 우간다"
-              - "UA: 우크라이나"
-              - "UZ: 우즈베키스탄"
-              - "VU: 바누아투"
-              - "VA: 바티칸 궁전"
-              - "VE: 베네수엘라"
-              - "WF: 월리스 푸투나"
-              - "EH: 서사하라"
-              - "ZM: 잠비아"
-              - "ZW: 짐바브웨"
-            receiverZipCd:
-              type: string
-              description: 수령자우편번호^|12345
-            receiverDetailAddress:
-              type: string
-              description: 수령자상세주소 (nullable)^|대륭포스트타워 8차 R동 6~7층
-              nullable: true
-            deliveryMemo:
-              type: string
-              description: 배송메모 (nullable)^|택배실에 맡겨 주세요.
-              nullable: true
-            receiverCity:
-              type: string
-              description: (해외) 도시
-              nullable: true
-            receiverMobileCountryCd:
-              type: string
-              description: 수령자 휴대폰번호 국가 코드 (nullable)^|82
-              nullable: true
-            receiverAddress:
-              type: string
-              description: 수령자주소^|서울특별시 구로구 디지털로26길 43
-            receiverState:
-              type: string
-              description: (해외) 주
-              nullable: true
-            receiverFirstName:
-              type: string
-              description: (해외배송 시 필수) 수령인 firstName
-              nullable: true
-            receiverContact1:
-              type: string
-              description: 수령자연락처1^|01012341234
-            receiverContact2:
-              type: string
-              description: 수령자연락처2 (nullable)^|01011111111
-              nullable: true
-          description: "반품주소(배송상품인 경우 필수, 배송안함상품인 경우 null 가능)"
-        claimedProductOptions:
-          type: array
-          description: 주문상품 옵션정보
-          items:
-            required:
-            - orderProductOptionNo
-            - productCnt
-            type: object
-            properties:
-              reasonDetail:
-                type: string
-                description: 클레임사유-상세
-                nullable: true
-              productCnt:
-                type: number
-                description: 취소/반품할 제품수량^|1
-              orderProductOptionNo:
-                type: number
-                description: 주문 상품 옵선 번호^|1
-              reasonType:
-                type: string
-                description: "클레임사유 (nullable)^|CHANGE_MIND, DEFECTIVE_PRODUCT, WRONG_DELIVERY,\
-                  \ OUT_OF_STOCK_SYSTEM, CANCEL_BEFORE_PAY, WRONG_PRODUCT_DETAIL,\
-                  \ DELAY_DELIVERY, OUT_OF_STOCK, OTHERS_SELLER, OTHERS_BUYER, LATER_INPUT_ORDER,\
-                  \ LATER_INPUT_ORDER_RECEIVER_CANCEL"
-                nullable: true
-                enum:
-                - "CHANGE_MIND: 단순변심(색상,사이즈 등)"
-                - "DEFECTIVE_PRODUCT: 상품불량/파손"
-                - "WRONG_DELIVERY: 배송누락/오배송"
-                - "OUT_OF_STOCK_SYSTEM: 재고부족(품절취소)"
-                - "CANCEL_BEFORE_PAY: 입금전취소"
-                - "WRONG_PRODUCT_DETAIL: 상품상세 정보와 다름"
-                - "DELAY_DELIVERY: 판매자 배송 지연"
-                - "OTHERS_SELLER: 기타(판매자 귀책)"
-                - "OTHERS_BUYER: 기타(구매자 귀책)"
-                - "OUT_OF_STOCK: 상품 품절/재고 없음"
-                - "LATER_INPUT_ORDER: 배송지 미입력 취소"
-                - "LATER_INPUT_ORDER_RECEIVER_CANCEL: 선물거절취소"
-        saveBankAccountInfo:
-          type: boolean
-          description: 환불계좌정보 저장 여부(true일 경우 bankAccountInfo 필수)^|true
-        returnDeliveryProposedAmt:
+              description: 면세금액^|0
+          description: 환불세금
+        salesTaxAmt:
           type: number
-          description: 반품배송비 조정금액^|2000
-        refundAdjustRequestAmt:
-          type: number
-          description: 판매자 환불 조정 요청금액 (배송안함 상품만 환불 조정 가능) (nullable)^|1000
-          nullable: true
-        returnDeliveryAdjustReason:
-          type: string
-          description: 반품 배송비 조정사유
-        isRefundAdjust:
-          type: boolean
-          description: 환불 조정 여부 (배송안함 상품만 환불 조정 가능) (nullable)^|false
-          nullable: true
-        invoiceNo:
-          type: string
-          description: 반품 송장번호 (nullable)^|123455
-          nullable: true
-        complexRefundRequest:
-          type: object
-          description: 결제수단 별 환불금액
-          nullable: true
-    claims-available-complex-refund-amt-2002438613:
-      required:
-      - availableAccumulationRefundAmt
-      - availableCashRefundAmt
-      - availableExternalPayRefundAmts
-      - availablePgRefundAmt
-      - refundAmt
-      type: object
-      properties:
-        availableAccumulationRefundAmt:
-          type: number
-          description: 최대 환불 가능한 적립금 반환 금액^|1000
-        availablePgRefundAmt:
-          type: number
-          description: 최대 환불 가능한 PG 반환 금액^|3000
-        availableCashRefundAmt:
-          type: number
-          description: 최대 환불 가능한 현금 반환 금액^|5000
-        availableExternalPayRefundAmts:
-          type: array
-          description: "최대 환불 가능한 외부결제^|[]"
-          items:
-            required:
-            - externalPayKey
-            - refundAmt
-            type: object
-            properties:
-              externalPayKey:
-                type: string
-                description: 외부결제 키^|OK_CASH_BAG
-              refundAmt:
-                type: number
-                description: 금액^|2000
+          description: 판매세 금액^|0
         refundAmt:
           type: number
-          description: 총 환불 금액^|9000
-    cancel-exchanges-no-confirm-deposit1217307166:
-      type: object
-      properties:
-        additionalPayRemitter:
-          type: string
-          description: 입금자명(추가결제시)
-          nullable: true
-        additionalPayBankAccount:
-          required:
-          - bankName
-          type: object
-          properties:
-            depositorName:
-              type: string
-              description: 계좌소유자명 (nullable)^|홍길동
-              nullable: true
-            bank:
-              type: string
-              description: 은행코드 (nullable)^|KB
-              nullable: true
-              enum:
-              - "ANONYMOUS: Unverified Bank"
-              - "KDB: Korea Development Bank"
-              - "IBK: Industrial Bank of Korea"
-              - "KB: KOOKMIN BANK"
-              - "KEB: Korea Exchange Bank"
-              - "SUHYUP: National Federation of Fisheries Cooperatives"
-              - "KEXIM: The Export-Import Bank of Korea"
-              - "NH: NONGHYUP BANK"
-              - "NHLOCAL: National Agricultural Cooperative Federation"
-              - "WOORI: Woori Bank"
-              - "SC: Standard Chartered Bank Korea Limited"
-              - "CITY: Citibank Korea"
-              - "SUHYUP_LOCAL_BANK: Suhyup Local Bank"
-              - "DAEGU: Daegu Gyeongbuk Bank"
-              - "PUSAN: BUSAN BANK"
-              - "GWANGJU: The Kwangju Bank"
-              - "JEJU: Jeju Bank"
-              - "JEONBUK: Jeonbuk Bank"
-              - "GYEONGNAM: BNK KYONGNAM BANK"
-              - "KFCC: The Saemaeul finance firm."
-              - "CU: National Credit Union Federation"
-              - "SANGHO: Mutual Savings Bank / Thrift Institution"
-              - "HSBC: Hongkong and Shanghai Banking Corporation"
-              - "DEUTSCHE: Deutsche Bank AG"
-              - "NFCF: National Forestry Cooperative Federation"
-              - "EPOST: Post Office"
-              - "KEBHANA: KEB Hana Bank"
-              - "SHINHAN: SHINHAN BANK"
-              - "KBANK: Kbank"
-              - "KAKAO: Kakao Bank"
-              - "TOSS: Toss Bank"
-              - "YUANTA: Yuanta Securities"
-              - "KBSEC: KB Securities"
-              - "MIRAE: Mirae Asset Securities"
-              - "MIRAEDAEWOO: Miraeassetdaewoo Securities"
-              - "SAMSUNG: Samsung Securities"
-              - "HANKOOK: Korea Investment ＆ Securities"
-              - "NH_INVEST: NH Investment & Securities"
-              - "KYOBO: Kyobo Securities"
-              - "HI_INVEST: Hi Investment & Securities"
-              - "HMC_INVEST: HYUNDAI MOTOR SECURITIES"
-              - "KIWOOM: Kiwoom Securities"
-              - "EBEST: EBEST INVESTMENT & SECURITIES"
-              - "SK: SK Securities"
-              - "DAISHIN: Daishin Securities"
-              - "SOLOMON_INVEST: SOLOMON INVESTMENT & SECURITIES"
-              - "HANHWA: Hanwha Investment ＆ Securities"
-              - "HANA_INVEST: Hana Financial Investment"
-              - "SHINHAN_INVEST: Shinhan Investment"
-              - "DONGBU: DB Financial Investment"
-              - "EUGENE_INVEST: Eugene Investment ＆ Securities"
-              - "MERITZ_COMPREHENSIVE: Meritz Securities"
-              - "BOOKOOK: Bookook Securities"
-              - "SHINYOUNG: Shinyoung Securities"
-              - "CAPE: CAPE Investment & Securities"
-            bankName:
-              type: string
-              description: 은행명
-            account:
-              type: string
-              description: 계좌번호 (nullable)^|123-12-1234
-              nullable: true
-          description: 추가결제입금계좌(추가결제시) (nullable)^|KB
-    claims-orderNo-exchange-infos-1914356139:
-      type: array
-      items:
-        required:
-        - claimCompleteYmdt
-        - claimNo
-        - claimYmdt
-        - claimedCnt
-        - claimedMallOptionNo
-        - claimedMallProductNo
-        - claimedOptionName
-        - claimedOptionValue
-        - claimedOrderProductOptionNo
-        - claimedProductName
-        - exchangedCnt
-        - exchangedMallOptionNo
-        - exchangedMallProductNo
-        - exchangedOptionName
-        - exchangedOptionValue
-        - exchangedOrderProductOptionNo
-        - exchangedProductName
-        type: object
-        properties:
-          exchangedMallProductNo:
-            type: number
-            description: 교환출고된 몰 상품번호^|1001
-          claimedOptionValue:
-            type: string
-            description: 클레임된 옵션값^|빨강 (100)
-          claimNo:
-            type: number
-            description: 클레임 번호^|1
-          claimedOptionName:
-            type: string
-            description: 클레임된 옵션명^|색상
-          claimedProductName:
-            type: string
-            description: 클레임된 상품명^|난닝구
-          claimCompleteYmdt:
-            type: string
-            description: 클레임 완료 시각^|2024-12-24 12:34:56
-          claimedMallProductNo:
-            type: number
-            description: 클레임된 몰 상품번호^|1001
-          claimYmdt:
-            type: string
-            description: 클레임 신청 시각^|2024-12-17 00:00:00
-          claimedCnt:
-            type: number
-            description: 클레임된 개수^|1
-          exchangedOptionName:
-            type: string
-            description: 교환출고된 옵션명^|색상
-          exchangedOrderProductOptionNo:
-            type: number
-            description: 교환출고된 주문옵션번호^|5678
-          claimedOrderProductOptionNo:
-            type: number
-            description: 클레임된 주문옵션번호^|1234
-          claimedMallOptionNo:
-            type: number
-            description: 클레임된 몰 옵션번호^|2222
-          exchangedCnt:
-            type: number
-            description: 교환출고된 개수^|2
-          exchangedProductName:
-            type: string
-            description: 교환출고된 상품명^|난닝구
-          exchangedOptionValue:
-            type: string
-            description: 교환출고된 옵션값^|회색 (105)
-          exchangedMallOptionNo:
-            type: number
-            description: 교환출고된 몰 옵션번호^|3333
-    returns-no-collect-880281392:
-      required:
-      - refundHoldProposedAmt
-      - refundOnHold
-      - restoreStockOrderOptionNos
-      type: object
-      properties:
-        refundOnHoldReason:
-          type: string
-          description: 환불보류사유 (nullable)^|제품 확인 필요
-          nullable: true
-        restoreStockOrderOptionNos:
-          type: array
-          description: "재고복원하는 옵션번호^|[1,2,3]"
-          items:
-            type: number
-        refundOnHold:
-          type: boolean
-          description: 환불보류 여부^|false
-        refundHoldProposedAmt:
-          type: number
-          description: 환불보류 조정 요청금액^|2000
-    claims-claimNo-assign-return-invoice-2002730596:
-      required:
-      - deliveryCompanyType
-      - returnInvoiceNo
-      type: object
-      properties:
-        returnInvoiceNo:
-          type: string
-          description: 반품 송장번호
-        deliveryCompanyType:
-          type: string
-          description: 택배사^|CJ
-          enum:
-          - "CJ: CJ Logistics"
-          - "POST: Post Office"
-          - "HANJIN: Hanjin Transportation"
-          - "GTX: GTX LOGIS"
-          - "LOTTE: otte Global Logistics Corporation"
-          - "KGB: KGB LOGIS"
-          - "LOGEN: Logen"
-          - "GSI: gsi Express"
-          - "KGL: KG LOGIS"
-          - "INTRAS: INTRAS"
-          - "UPS: UPS"
-          - "CHUNIL: Chunil Express"
-          - "KDEXP: Kyungdong Express"
-          - "HDEXP: Hapdong Express"
-          - "ILYANG: Ilyang Logis"
-          - "POST_EMS: Post Office EMS"
-          - "DAESIN: daesin"
-          - "CVS: CVS Convenience Shop Delivery Service"
-          - "DHL: DHL"
-          - "FEDEX: FEDEX"
-          - "GSM: GSM International Courier"
-          - "WARPEX: WarpEx"
-          - "WIZWA: WIZWA"
-          - "ACI: ACI Express"
-          - "PANTOS: LX Pantos"
-          - "CJ_INTERNATIONAL: CJ Logistics(international courier)"
-          - "TNT: TNT"
-          - "CU: CU Convenience Shop Delivery Service"
-          - "KUNYOUNG: Geonyoung Express"
-          - "LOTTE_INTERNATIONAL: Lotte Global Logistics Corporation(international\
-            \ courier)"
-          - "HONAM: Honam Express"
-          - "HANIPS: Hanui Sarang Express"
-          - "IPARCEL: i-Parcel"
-          - "SLX: SLX Express"
-          - "USPS: USPS"
-          - "WONDERS: wonders quick"
-          - "REGISTPOST: Regist Post"
-          - "DHLDE: DHL(germany)"
-          - "EZUSA: EZUSA"
-          - "SWGEXP: Sungwon Global"
-          - "DAEWOON: Daewoon Global"
-          - "DODOFLEX: dodoFlex"
-          - "NH_LOGIS: NongHyup Logis"
-          - "UFO: UFO"
-          - "TODAY_PICKUP: Today Pickup"
-          - "QEXPRESS: Q Express"
-          - "PINGPONG: PingPong"
-          - "CR_LOGITECH: CR Logitech"
-          - "TODAY: Today"
-          - "SELLUV: SELLUV"
-          - "EXMATE: EXMATE"
-          - "WINION_LOGIS: Winion Logis"
-          - "ETC: ETC"
+          description: 환불금액^|10000
     return-exchanges-no-collect-1943409195:
       required:
       - restoresStock
@@ -4942,7 +5647,7 @@ components:
         restoresStock:
           type: boolean
           description: 재고복원여부 - 교환은 대상상품이 1개이기 때문에 true/false로만 선택합니다.
-    order-cancels1019577912:
+    order-cancels1069848186:
       required:
       - orderNo
       - reasonType
@@ -4966,6 +5671,7 @@ components:
           - ZERO_REFUND
           - EXTERNAL_PAY
           - ADMIN_ETC
+          - EXTERNAL_ORDER
         reasonDetail:
           type: string
           description: 취소사유-상세
@@ -5003,61 +5709,61 @@ components:
               description: 은행코드 (nullable)^|KB
               nullable: true
               enum:
-              - "ANONYMOUS: Unverified Bank"
-              - "KDB: Korea Development Bank"
-              - "IBK: Industrial Bank of Korea"
-              - "KB: KOOKMIN BANK"
-              - "KEB: Korea Exchange Bank"
-              - "SUHYUP: National Federation of Fisheries Cooperatives"
-              - "KEXIM: The Export-Import Bank of Korea"
-              - "NH: NONGHYUP BANK"
-              - "NHLOCAL: National Agricultural Cooperative Federation"
-              - "WOORI: Woori Bank"
-              - "SC: Standard Chartered Bank Korea Limited"
-              - "CITY: Citibank Korea"
-              - "SUHYUP_LOCAL_BANK: Suhyup Local Bank"
-              - "DAEGU: Daegu Gyeongbuk Bank"
-              - "PUSAN: BUSAN BANK"
-              - "GWANGJU: The Kwangju Bank"
-              - "JEJU: Jeju Bank"
-              - "JEONBUK: Jeonbuk Bank"
-              - "GYEONGNAM: BNK KYONGNAM BANK"
-              - "KFCC: The Saemaeul finance firm."
-              - "CU: National Credit Union Federation"
-              - "SANGHO: Mutual Savings Bank / Thrift Institution"
-              - "HSBC: Hongkong and Shanghai Banking Corporation"
-              - "DEUTSCHE: Deutsche Bank AG"
-              - "NFCF: National Forestry Cooperative Federation"
-              - "EPOST: Post Office"
-              - "KEBHANA: KEB Hana Bank"
-              - "SHINHAN: SHINHAN BANK"
-              - "KBANK: Kbank"
-              - "KAKAO: Kakao Bank"
-              - "TOSS: Toss Bank"
-              - "YUANTA: Yuanta Securities"
-              - "KBSEC: KB Securities"
-              - "MIRAE: Mirae Asset Securities"
-              - "MIRAEDAEWOO: Miraeassetdaewoo Securities"
-              - "SAMSUNG: Samsung Securities"
-              - "HANKOOK: Korea Investment ＆ Securities"
-              - "NH_INVEST: NH Investment & Securities"
-              - "KYOBO: Kyobo Securities"
-              - "HI_INVEST: Hi Investment & Securities"
-              - "HMC_INVEST: HYUNDAI MOTOR SECURITIES"
-              - "KIWOOM: Kiwoom Securities"
-              - "EBEST: EBEST INVESTMENT & SECURITIES"
-              - "SK: SK Securities"
-              - "DAISHIN: Daishin Securities"
-              - "SOLOMON_INVEST: SOLOMON INVESTMENT & SECURITIES"
-              - "HANHWA: Hanwha Investment ＆ Securities"
-              - "HANA_INVEST: Hana Financial Investment"
-              - "SHINHAN_INVEST: Shinhan Investment"
-              - "DONGBU: DB Financial Investment"
-              - "EUGENE_INVEST: Eugene Investment ＆ Securities"
-              - "MERITZ_COMPREHENSIVE: Meritz Securities"
-              - "BOOKOOK: Bookook Securities"
-              - "SHINYOUNG: Shinyoung Securities"
-              - "CAPE: CAPE Investment & Securities"
+              - "ANONYMOUS: 미확인은행"
+              - "KDB: 산업은행"
+              - "IBK: 기업은행"
+              - "KB: 국민은행"
+              - "KEB: 외환은행"
+              - "SUHYUP: 수협"
+              - "KEXIM: 수출입은행"
+              - "NH: NH농협은행"
+              - "NHLOCAL: 지역농축협"
+              - "WOORI: 우리은행"
+              - "SC: SC제일은행"
+              - "CITY: 한국씨티은행"
+              - "SUHYUP_LOCAL_BANK: 수협중앙회"
+              - "DAEGU: 아이엠뱅크"
+              - "PUSAN: 부산은행"
+              - "GWANGJU: 광주은행"
+              - "JEJU: 제주은행"
+              - "JEONBUK: 전북은행"
+              - "GYEONGNAM: 경남은행"
+              - "KFCC: 새마을금고"
+              - "CU: 신협"
+              - "SANGHO: 상호저축은행"
+              - "HSBC: HSBC은행"
+              - "DEUTSCHE: 도이치은행"
+              - "NFCF: 산림조합중앙회"
+              - "EPOST: 우체국"
+              - "KEBHANA: KEB하나은행"
+              - "SHINHAN: 신한은행"
+              - "KBANK: 케이뱅크"
+              - "KAKAO: 카카오뱅크"
+              - "TOSS: 토스뱅크"
+              - "YUANTA: 유안타증권"
+              - "KBSEC: KB증권"
+              - "MIRAE: 미래에셋증권"
+              - "MIRAEDAEWOO: 미래에셋대우증권"
+              - "SAMSUNG: 삼성증권"
+              - "HANKOOK: 한국투자증권"
+              - "NH_INVEST: NH투자증권"
+              - "KYOBO: 교보증권"
+              - "HI_INVEST: 하이투자증권"
+              - "HMC_INVEST: HMC투자증권"
+              - "KIWOOM: 키움증권"
+              - "EBEST: 이베스트투자증권"
+              - "SK: SK증권"
+              - "DAISHIN: 대신증권"
+              - "SOLOMON_INVEST: 솔로몬증권"
+              - "HANHWA: 한화투자증권"
+              - "HANA_INVEST: 하나금융투자"
+              - "SHINHAN_INVEST: 신한금융투자"
+              - "DONGBU: DB금융투자"
+              - "EUGENE_INVEST: 유진투자증권"
+              - "MERITZ_COMPREHENSIVE: 메리츠종합금융증권"
+              - "BOOKOOK: 부국증권"
+              - "SHINYOUNG: 신영증권"
+              - "CAPE: 케이프투자증권"
             bankName:
               type: string
               description: 은행명
@@ -5066,7 +5772,7 @@ components:
               description: 계좌번호 (nullable)^|123-12-1234
               nullable: true
           description: 환불계좌
-    returns1157243429:
+    cancel-exchanges1157243429:
       required:
       - claimNo
       - claimedOptions
@@ -5098,74 +5804,3 @@ components:
         claimNo:
           type: number
           description: 클레임 번호^|1
-    claims-claimNo-already-delivery-1650250404:
-      required:
-      - releaseYmd
-      type: object
-      properties:
-        deliveryCompanyType:
-          type: string
-          description: "택배사 타입 (nullable)^|CJ,POST,HANJIN,GTX,LOTTE,KGB,LOGEN,CJHBL,GSI,KGL,INTRAS,UPS,JAPANPOST,YAMATO,SAGAWA,CHUNIL,KDEXP,HDEXP,ILYANG,POST_EMS,DAESIN,CVS,DHL,FEDEX,GSM,WARPEX,WIZWA,ACI,PANTOS,CJ_INTERNATIONAL,TNT,CU,KUNYOUNG,LOTTE_INTERNATIONAL,HONAM,HANIPS,IPARCEL,SLX,USPS,WONDERS"
-          nullable: true
-          enum:
-          - "CJ: CJ Logistics"
-          - "POST: Post Office"
-          - "HANJIN: Hanjin Transportation"
-          - "GTX: GTX LOGIS"
-          - "LOTTE: otte Global Logistics Corporation"
-          - "KGB: KGB LOGIS"
-          - "LOGEN: Logen"
-          - "GSI: gsi Express"
-          - "KGL: KG LOGIS"
-          - "INTRAS: INTRAS"
-          - "UPS: UPS"
-          - "CHUNIL: Chunil Express"
-          - "KDEXP: Kyungdong Express"
-          - "HDEXP: Hapdong Express"
-          - "ILYANG: Ilyang Logis"
-          - "POST_EMS: Post Office EMS"
-          - "DAESIN: daesin"
-          - "CVS: CVS Convenience Shop Delivery Service"
-          - "DHL: DHL"
-          - "FEDEX: FEDEX"
-          - "GSM: GSM International Courier"
-          - "WARPEX: WarpEx"
-          - "WIZWA: WIZWA"
-          - "ACI: ACI Express"
-          - "PANTOS: LX Pantos"
-          - "CJ_INTERNATIONAL: CJ Logistics(international courier)"
-          - "TNT: TNT"
-          - "CU: CU Convenience Shop Delivery Service"
-          - "KUNYOUNG: Geonyoung Express"
-          - "LOTTE_INTERNATIONAL: Lotte Global Logistics Corporation(international\
-            \ courier)"
-          - "HONAM: Honam Express"
-          - "HANIPS: Hanui Sarang Express"
-          - "IPARCEL: i-Parcel"
-          - "SLX: SLX Express"
-          - "USPS: USPS"
-          - "WONDERS: wonders quick"
-          - "REGISTPOST: Regist Post"
-          - "DHLDE: DHL(germany)"
-          - "EZUSA: EZUSA"
-          - "SWGEXP: Sungwon Global"
-          - "DAEWOON: Daewoon Global"
-          - "DODOFLEX: dodoFlex"
-          - "NH_LOGIS: NongHyup Logis"
-          - "UFO: UFO"
-          - "TODAY_PICKUP: Today Pickup"
-          - "QEXPRESS: Q Express"
-          - "PINGPONG: PingPong"
-          - "CR_LOGITECH: CR Logitech"
-          - "TODAY: Today"
-          - "SELLUV: SELLUV"
-          - "EXMATE: EXMATE"
-          - "WINION_LOGIS: Winion Logis"
-          - "ETC: ETC"
-        releaseYmd:
-          type: string
-          description: 출고일시(yyyy-MM-dd)^|2020-05-31
-        invoiceNo:
-          type: string
-          description: 송장번호 (nullable)^|123455
-          nullable: true

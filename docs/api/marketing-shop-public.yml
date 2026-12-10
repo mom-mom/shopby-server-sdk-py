@@ -4,7 +4,7 @@ info:
   description: 마케팅(marketing) 관련 shop API입니다.
   version: "1.0"
 servers:
-- url: https://shop-api.e-ncp.com
+- url: https://shop-api.shopby.co.kr
 tags:
 - name: Marketing
   description: 마케팅

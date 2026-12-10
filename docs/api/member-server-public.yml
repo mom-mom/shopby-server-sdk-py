@@ -4,7 +4,7 @@ info:
   description: ' 쇼핑몰 회원(member) 관련 server API입니다.'
   version: "1.0"
 servers:
-- url: https://server-api.e-ncp.com
+- url: https://server-api.shopby.co.kr
 tags:
 - name: Profile
   description: 프로필
@@ -287,7 +287,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/configurations-member-open-id-providerType2005268368'
+                $ref: '#/components/schemas/configurations-member-open-id-providerType-189450516'
               examples:
                 get-openid-config-by-provider:
                   value: "{\"clientId\":\"\",\"clientSecret\":null,\"scopes\":null,\"\
@@ -395,7 +395,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/configurations-member-open-id-providerType-1864141721'
+              $ref: '#/components/schemas/configurations-member-open-id-providerType-1372932434'
             examples:
               patch-openid-config-by-provider:
                 value: "{\"clientId\":\"123\",\"clientSecret\":\"456\",\"scopes\"\
@@ -762,7 +762,7 @@ paths:
          - searchType 기본설정값은 `USER_ID` 입니다.
          - 가입일자, 수정일자 둘 중 하나는 반드시 입력해야 합니다.
          - 마지막 로그인일자 기간 검색 시, 회원 가입일자 기간을 필수로 입력해야 하고 각각 1년 이내 범위만 검색이 가능합니다.
-        ## V1.2
+         ### V1.2
          - header의 Version을 1.2로 해주세요
          - includesCount 값을 false 로 하면 조회 속도가 향상됩니다.
          - keySet search 방식 지원 : searchAfter 필수 (최초 조회 시 생략 가능. response의 lastId 값 사용.)
@@ -949,7 +949,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/members331746680'
+                $ref: '#/components/schemas/members903033721'
               examples:
                 get-members-v-1-2:
                   value: "{\"totalCount\":5,\"lastId\":\"5\",\"contents\":[{\"memberNo\"\
@@ -962,15 +962,15 @@ paths:
                     :\"\",\"jibunDetailAddress\":\"\",\"zipCode\":\"\",\"city\":\"\
                     \",\"state\":\"\",\"memberStatus\":\"ACTIVE\",\"providerType\"\
                     :\"KAKAO\",\"memberProvider\":\"KAKAO\",\"openIdProviders\":[],\"\
-                    birthday\":\"19660904\",\"sex\":\"M\",\"joinYmdt\":\"2026-06-16\
-                    \ 15:19:40\",\"lastLoginYmdt\":\"2026-06-16 15:19:40\",\"lastUpdateYmdt\"\
-                    :\"2026-06-16 15:19:40\",\"loginCount\":10,\"memberType\":\"MALL\"\
+                    birthday\":\"19660904\",\"sex\":\"M\",\"joinYmdt\":\"2026-10-19\
+                    \ 09:15:25\",\"lastLoginYmdt\":\"2026-10-19 09:15:25\",\"lastUpdateYmdt\"\
+                    :\"2026-10-19 09:15:25\",\"loginCount\":10,\"memberType\":\"MALL\"\
                     ,\"linked\":false,\"linkYmdt\":null,\"isPushNotificationAgreed\"\
                     :false,\"isSmsAgreed\":false,\"isDirectMailAgreed\":false,\"representativeMemberNo\"\
-                    :null,\"ci\":\"test-ci-1\",\"providerTypeLabel\":\"카카오\",\"memberStatusName\"\
-                    :\"가입완료\",\"linkedYn\":\"N\"},{\"memberNo\":2,\"memberName\":\"\
-                    백종원2\",\"firstName\":\"종원2\",\"lastName\":\"백\",\"nickname\":\"\
-                    nickname2\",\"memberGradeName\":\"테스트 등급\",\"memberGroupName\"\
+                    :null,\"ci\":\"test-ci-1\",\"linkedYn\":\"N\",\"providerTypeLabel\"\
+                    :\"카카오\",\"memberStatusName\":\"가입완료\"},{\"memberNo\":2,\"memberName\"\
+                    :\"백종원2\",\"firstName\":\"종원2\",\"lastName\":\"백\",\"nickname\"\
+                    :\"nickname2\",\"memberGradeName\":\"테스트 등급\",\"memberGroupName\"\
                     :\"테스트 그룹\",\"memberGroupCount\":1,\"memberId\":\"tester2\",\"\
                     mobileCountryCode\":null,\"mobileNo\":\"01012341234\",\"phoneNo\"\
                     :\"\",\"email\":\"tu2@nhn.com\",\"countryCode\":\"KR\",\"address\"\
@@ -978,13 +978,13 @@ paths:
                     :\"\",\"zipCode\":\"\",\"city\":\"\",\"state\":\"\",\"memberStatus\"\
                     :\"ACTIVE\",\"providerType\":\"KAKAO\",\"memberProvider\":\"KAKAO\"\
                     ,\"openIdProviders\":[],\"birthday\":\"19660904\",\"sex\":\"M\"\
-                    ,\"joinYmdt\":\"2026-06-16 15:19:40\",\"lastLoginYmdt\":\"2026-06-16\
-                    \ 15:19:40\",\"lastUpdateYmdt\":\"2026-06-16 15:19:40\",\"loginCount\"\
+                    ,\"joinYmdt\":\"2026-10-19 09:15:25\",\"lastLoginYmdt\":\"2026-10-19\
+                    \ 09:15:25\",\"lastUpdateYmdt\":\"2026-10-19 09:15:25\",\"loginCount\"\
                     :10,\"memberType\":\"MALL\",\"linked\":false,\"linkYmdt\":null,\"\
                     isPushNotificationAgreed\":false,\"isSmsAgreed\":false,\"isDirectMailAgreed\"\
                     :false,\"representativeMemberNo\":null,\"ci\":\"test-ci-2\",\"\
-                    providerTypeLabel\":\"카카오\",\"memberStatusName\":\"가입완료\",\"linkedYn\"\
-                    :\"N\"},{\"memberNo\":3,\"memberName\":\"백종원3\",\"firstName\"\
+                    linkedYn\":\"N\",\"providerTypeLabel\":\"카카오\",\"memberStatusName\"\
+                    :\"가입완료\"},{\"memberNo\":3,\"memberName\":\"백종원3\",\"firstName\"\
                     :\"종원3\",\"lastName\":\"백\",\"nickname\":\"nickname3\",\"memberGradeName\"\
                     :\"테스트 등급\",\"memberGroupName\":\"테스트 그룹\",\"memberGroupCount\"\
                     :1,\"memberId\":\"tester3\",\"mobileCountryCode\":null,\"mobileNo\"\
@@ -993,15 +993,15 @@ paths:
                     jibunAddress\":\"\",\"jibunDetailAddress\":\"\",\"zipCode\":\"\
                     \",\"city\":\"\",\"state\":\"\",\"memberStatus\":\"ACTIVE\",\"\
                     providerType\":\"KAKAO\",\"memberProvider\":\"KAKAO\",\"openIdProviders\"\
-                    :[],\"birthday\":\"19660904\",\"sex\":\"M\",\"joinYmdt\":\"2026-06-16\
-                    \ 15:19:40\",\"lastLoginYmdt\":\"2026-06-16 15:19:40\",\"lastUpdateYmdt\"\
-                    :\"2026-06-16 15:19:40\",\"loginCount\":10,\"memberType\":\"MALL\"\
+                    :[],\"birthday\":\"19660904\",\"sex\":\"M\",\"joinYmdt\":\"2026-10-19\
+                    \ 09:15:25\",\"lastLoginYmdt\":\"2026-10-19 09:15:25\",\"lastUpdateYmdt\"\
+                    :\"2026-10-19 09:15:25\",\"loginCount\":10,\"memberType\":\"MALL\"\
                     ,\"linked\":false,\"linkYmdt\":null,\"isPushNotificationAgreed\"\
                     :false,\"isSmsAgreed\":false,\"isDirectMailAgreed\":false,\"representativeMemberNo\"\
-                    :null,\"ci\":\"test-ci-3\",\"providerTypeLabel\":\"카카오\",\"memberStatusName\"\
-                    :\"가입완료\",\"linkedYn\":\"N\"},{\"memberNo\":4,\"memberName\":\"\
-                    백종원4\",\"firstName\":\"종원4\",\"lastName\":\"백\",\"nickname\":\"\
-                    nickname4\",\"memberGradeName\":\"테스트 등급\",\"memberGroupName\"\
+                    :null,\"ci\":\"test-ci-3\",\"linkedYn\":\"N\",\"providerTypeLabel\"\
+                    :\"카카오\",\"memberStatusName\":\"가입완료\"},{\"memberNo\":4,\"memberName\"\
+                    :\"백종원4\",\"firstName\":\"종원4\",\"lastName\":\"백\",\"nickname\"\
+                    :\"nickname4\",\"memberGradeName\":\"테스트 등급\",\"memberGroupName\"\
                     :\"테스트 그룹\",\"memberGroupCount\":1,\"memberId\":\"tester4\",\"\
                     mobileCountryCode\":null,\"mobileNo\":\"01012341234\",\"phoneNo\"\
                     :\"\",\"email\":\"tu4@nhn.com\",\"countryCode\":\"KR\",\"address\"\
@@ -1009,13 +1009,13 @@ paths:
                     :\"\",\"zipCode\":\"\",\"city\":\"\",\"state\":\"\",\"memberStatus\"\
                     :\"ACTIVE\",\"providerType\":\"KAKAO\",\"memberProvider\":\"KAKAO\"\
                     ,\"openIdProviders\":[],\"birthday\":\"19660904\",\"sex\":\"M\"\
-                    ,\"joinYmdt\":\"2026-06-16 15:19:40\",\"lastLoginYmdt\":\"2026-06-16\
-                    \ 15:19:40\",\"lastUpdateYmdt\":\"2026-06-16 15:19:40\",\"loginCount\"\
+                    ,\"joinYmdt\":\"2026-10-19 09:15:25\",\"lastLoginYmdt\":\"2026-10-19\
+                    \ 09:15:25\",\"lastUpdateYmdt\":\"2026-10-19 09:15:25\",\"loginCount\"\
                     :10,\"memberType\":\"MALL\",\"linked\":false,\"linkYmdt\":null,\"\
                     isPushNotificationAgreed\":false,\"isSmsAgreed\":false,\"isDirectMailAgreed\"\
                     :false,\"representativeMemberNo\":null,\"ci\":\"test-ci-4\",\"\
-                    providerTypeLabel\":\"카카오\",\"memberStatusName\":\"가입완료\",\"linkedYn\"\
-                    :\"N\"},{\"memberNo\":5,\"memberName\":\"백종원5\",\"firstName\"\
+                    linkedYn\":\"N\",\"providerTypeLabel\":\"카카오\",\"memberStatusName\"\
+                    :\"가입완료\"},{\"memberNo\":5,\"memberName\":\"백종원5\",\"firstName\"\
                     :\"종원5\",\"lastName\":\"백\",\"nickname\":\"nickname5\",\"memberGradeName\"\
                     :\"테스트 등급\",\"memberGroupName\":\"테스트 그룹\",\"memberGroupCount\"\
                     :1,\"memberId\":\"tester5\",\"mobileCountryCode\":null,\"mobileNo\"\
@@ -1024,13 +1024,13 @@ paths:
                     jibunAddress\":\"\",\"jibunDetailAddress\":\"\",\"zipCode\":\"\
                     \",\"city\":\"\",\"state\":\"\",\"memberStatus\":\"ACTIVE\",\"\
                     providerType\":\"KAKAO\",\"memberProvider\":\"KAKAO\",\"openIdProviders\"\
-                    :[],\"birthday\":\"19660904\",\"sex\":\"M\",\"joinYmdt\":\"2026-06-16\
-                    \ 15:19:40\",\"lastLoginYmdt\":\"2026-06-16 15:19:40\",\"lastUpdateYmdt\"\
-                    :\"2026-06-16 15:19:40\",\"loginCount\":10,\"memberType\":\"MALL\"\
+                    :[],\"birthday\":\"19660904\",\"sex\":\"M\",\"joinYmdt\":\"2026-10-19\
+                    \ 09:15:25\",\"lastLoginYmdt\":\"2026-10-19 09:15:25\",\"lastUpdateYmdt\"\
+                    :\"2026-10-19 09:15:25\",\"loginCount\":10,\"memberType\":\"MALL\"\
                     ,\"linked\":false,\"linkYmdt\":null,\"isPushNotificationAgreed\"\
                     :false,\"isSmsAgreed\":false,\"isDirectMailAgreed\":false,\"representativeMemberNo\"\
-                    :null,\"ci\":\"test-ci-5\",\"providerTypeLabel\":\"카카오\",\"memberStatusName\"\
-                    :\"가입완료\",\"linkedYn\":\"N\"}]}"
+                    :null,\"ci\":\"test-ci-5\",\"linkedYn\":\"N\",\"providerTypeLabel\"\
+                    :\"카카오\",\"memberStatusName\":\"가입완료\"}]}"
       deprecated: true
     post:
       tags:
@@ -1123,7 +1123,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/members1704146366'
+              $ref: '#/components/schemas/members-2097185933'
             examples:
               post-members-v-1-3:
                 value: "{\"searchType\":\"USER_ID\",\"keywords\":[\"tester1\",\"tester2\"\
@@ -1134,14 +1134,15 @@ paths:
                   startGradeUpdateDateTime\":null,\"endGradeUpdateDateTime\":null,\"\
                   status\":\"ACTIVE\",\"type\":null,\"blacklisted\":false,\"emailAgreed\"\
                   :true,\"smsAgreed\":true,\"gradeNo\":null,\"groupNo\":null,\"searchAfter\"\
-                  :\"12345678\",\"includesCount\":false,\"pageSize\":10}"
+                  :\"12345678\",\"includesCount\":false,\"pageSize\":10,\"ageGroup\"\
+                  :null,\"startBirthday\":null,\"endBirthday\":null}"
       responses:
         "200":
           description: "200"
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/members331746680'
+                $ref: '#/components/schemas/members903033721'
               examples:
                 post-members-v-1-3:
                   value: "{\"totalCount\":5,\"lastId\":\"5\",\"contents\":[{\"memberNo\"\
@@ -1154,15 +1155,15 @@ paths:
                     :\"\",\"jibunDetailAddress\":\"\",\"zipCode\":\"\",\"city\":\"\
                     \",\"state\":\"\",\"memberStatus\":\"ACTIVE\",\"providerType\"\
                     :\"KAKAO\",\"memberProvider\":\"KAKAO\",\"openIdProviders\":[],\"\
-                    birthday\":\"19660904\",\"sex\":\"M\",\"joinYmdt\":\"2026-06-16\
-                    \ 15:19:41\",\"lastLoginYmdt\":\"2026-06-16 15:19:41\",\"lastUpdateYmdt\"\
-                    :\"2026-06-16 15:19:41\",\"loginCount\":10,\"memberType\":\"MALL\"\
+                    birthday\":\"19660904\",\"sex\":\"M\",\"joinYmdt\":\"2026-10-19\
+                    \ 09:15:26\",\"lastLoginYmdt\":\"2026-10-19 09:15:26\",\"lastUpdateYmdt\"\
+                    :\"2026-10-19 09:15:26\",\"loginCount\":10,\"memberType\":\"MALL\"\
                     ,\"linked\":false,\"linkYmdt\":null,\"isPushNotificationAgreed\"\
                     :false,\"isSmsAgreed\":false,\"isDirectMailAgreed\":false,\"representativeMemberNo\"\
-                    :null,\"ci\":\"test-ci-1\",\"providerTypeLabel\":\"카카오\",\"memberStatusName\"\
-                    :\"가입완료\",\"linkedYn\":\"N\"},{\"memberNo\":2,\"memberName\":\"\
-                    홍길동2\",\"firstName\":\"길동2\",\"lastName\":\"홍\",\"nickname\":\"\
-                    nickname2\",\"memberGradeName\":\"테스트 등급\",\"memberGroupName\"\
+                    :null,\"ci\":\"test-ci-1\",\"linkedYn\":\"N\",\"providerTypeLabel\"\
+                    :\"카카오\",\"memberStatusName\":\"가입완료\"},{\"memberNo\":2,\"memberName\"\
+                    :\"홍길동2\",\"firstName\":\"길동2\",\"lastName\":\"홍\",\"nickname\"\
+                    :\"nickname2\",\"memberGradeName\":\"테스트 등급\",\"memberGroupName\"\
                     :\"테스트 그룹\",\"memberGroupCount\":1,\"memberId\":\"tester2\",\"\
                     mobileCountryCode\":null,\"mobileNo\":\"01012341234\",\"phoneNo\"\
                     :\"\",\"email\":\"tu2@nhn.com\",\"countryCode\":\"KR\",\"address\"\
@@ -1170,13 +1171,13 @@ paths:
                     :\"\",\"zipCode\":\"\",\"city\":\"\",\"state\":\"\",\"memberStatus\"\
                     :\"ACTIVE\",\"providerType\":\"KAKAO\",\"memberProvider\":\"KAKAO\"\
                     ,\"openIdProviders\":[],\"birthday\":\"19660904\",\"sex\":\"M\"\
-                    ,\"joinYmdt\":\"2026-06-16 15:19:41\",\"lastLoginYmdt\":\"2026-06-16\
-                    \ 15:19:41\",\"lastUpdateYmdt\":\"2026-06-16 15:19:41\",\"loginCount\"\
+                    ,\"joinYmdt\":\"2026-10-19 09:15:26\",\"lastLoginYmdt\":\"2026-10-19\
+                    \ 09:15:26\",\"lastUpdateYmdt\":\"2026-10-19 09:15:26\",\"loginCount\"\
                     :10,\"memberType\":\"MALL\",\"linked\":false,\"linkYmdt\":null,\"\
                     isPushNotificationAgreed\":false,\"isSmsAgreed\":false,\"isDirectMailAgreed\"\
                     :false,\"representativeMemberNo\":null,\"ci\":\"test-ci-2\",\"\
-                    providerTypeLabel\":\"카카오\",\"memberStatusName\":\"가입완료\",\"linkedYn\"\
-                    :\"N\"},{\"memberNo\":3,\"memberName\":\"홍길동3\",\"firstName\"\
+                    linkedYn\":\"N\",\"providerTypeLabel\":\"카카오\",\"memberStatusName\"\
+                    :\"가입완료\"},{\"memberNo\":3,\"memberName\":\"홍길동3\",\"firstName\"\
                     :\"길동3\",\"lastName\":\"홍\",\"nickname\":\"nickname3\",\"memberGradeName\"\
                     :\"테스트 등급\",\"memberGroupName\":\"테스트 그룹\",\"memberGroupCount\"\
                     :1,\"memberId\":\"tester3\",\"mobileCountryCode\":null,\"mobileNo\"\
@@ -1185,15 +1186,15 @@ paths:
                     jibunAddress\":\"\",\"jibunDetailAddress\":\"\",\"zipCode\":\"\
                     \",\"city\":\"\",\"state\":\"\",\"memberStatus\":\"ACTIVE\",\"\
                     providerType\":\"KAKAO\",\"memberProvider\":\"KAKAO\",\"openIdProviders\"\
-                    :[],\"birthday\":\"19660904\",\"sex\":\"M\",\"joinYmdt\":\"2026-06-16\
-                    \ 15:19:41\",\"lastLoginYmdt\":\"2026-06-16 15:19:41\",\"lastUpdateYmdt\"\
-                    :\"2026-06-16 15:19:41\",\"loginCount\":10,\"memberType\":\"MALL\"\
+                    :[],\"birthday\":\"19660904\",\"sex\":\"M\",\"joinYmdt\":\"2026-10-19\
+                    \ 09:15:26\",\"lastLoginYmdt\":\"2026-10-19 09:15:26\",\"lastUpdateYmdt\"\
+                    :\"2026-10-19 09:15:26\",\"loginCount\":10,\"memberType\":\"MALL\"\
                     ,\"linked\":false,\"linkYmdt\":null,\"isPushNotificationAgreed\"\
                     :false,\"isSmsAgreed\":false,\"isDirectMailAgreed\":false,\"representativeMemberNo\"\
-                    :null,\"ci\":\"test-ci-3\",\"providerTypeLabel\":\"카카오\",\"memberStatusName\"\
-                    :\"가입완료\",\"linkedYn\":\"N\"},{\"memberNo\":4,\"memberName\":\"\
-                    홍길동4\",\"firstName\":\"길동4\",\"lastName\":\"홍\",\"nickname\":\"\
-                    nickname4\",\"memberGradeName\":\"테스트 등급\",\"memberGroupName\"\
+                    :null,\"ci\":\"test-ci-3\",\"linkedYn\":\"N\",\"providerTypeLabel\"\
+                    :\"카카오\",\"memberStatusName\":\"가입완료\"},{\"memberNo\":4,\"memberName\"\
+                    :\"홍길동4\",\"firstName\":\"길동4\",\"lastName\":\"홍\",\"nickname\"\
+                    :\"nickname4\",\"memberGradeName\":\"테스트 등급\",\"memberGroupName\"\
                     :\"테스트 그룹\",\"memberGroupCount\":1,\"memberId\":\"tester4\",\"\
                     mobileCountryCode\":null,\"mobileNo\":\"01012341234\",\"phoneNo\"\
                     :\"\",\"email\":\"tu4@nhn.com\",\"countryCode\":\"KR\",\"address\"\
@@ -1201,13 +1202,13 @@ paths:
                     :\"\",\"zipCode\":\"\",\"city\":\"\",\"state\":\"\",\"memberStatus\"\
                     :\"ACTIVE\",\"providerType\":\"KAKAO\",\"memberProvider\":\"KAKAO\"\
                     ,\"openIdProviders\":[],\"birthday\":\"19660904\",\"sex\":\"M\"\
-                    ,\"joinYmdt\":\"2026-06-16 15:19:41\",\"lastLoginYmdt\":\"2026-06-16\
-                    \ 15:19:41\",\"lastUpdateYmdt\":\"2026-06-16 15:19:41\",\"loginCount\"\
+                    ,\"joinYmdt\":\"2026-10-19 09:15:26\",\"lastLoginYmdt\":\"2026-10-19\
+                    \ 09:15:26\",\"lastUpdateYmdt\":\"2026-10-19 09:15:26\",\"loginCount\"\
                     :10,\"memberType\":\"MALL\",\"linked\":false,\"linkYmdt\":null,\"\
                     isPushNotificationAgreed\":false,\"isSmsAgreed\":false,\"isDirectMailAgreed\"\
                     :false,\"representativeMemberNo\":null,\"ci\":\"test-ci-4\",\"\
-                    providerTypeLabel\":\"카카오\",\"memberStatusName\":\"가입완료\",\"linkedYn\"\
-                    :\"N\"},{\"memberNo\":5,\"memberName\":\"홍길동5\",\"firstName\"\
+                    linkedYn\":\"N\",\"providerTypeLabel\":\"카카오\",\"memberStatusName\"\
+                    :\"가입완료\"},{\"memberNo\":5,\"memberName\":\"홍길동5\",\"firstName\"\
                     :\"길동5\",\"lastName\":\"홍\",\"nickname\":\"nickname5\",\"memberGradeName\"\
                     :\"테스트 등급\",\"memberGroupName\":\"테스트 그룹\",\"memberGroupCount\"\
                     :1,\"memberId\":\"tester5\",\"mobileCountryCode\":null,\"mobileNo\"\
@@ -1216,13 +1217,13 @@ paths:
                     jibunAddress\":\"\",\"jibunDetailAddress\":\"\",\"zipCode\":\"\
                     \",\"city\":\"\",\"state\":\"\",\"memberStatus\":\"ACTIVE\",\"\
                     providerType\":\"KAKAO\",\"memberProvider\":\"KAKAO\",\"openIdProviders\"\
-                    :[],\"birthday\":\"19660904\",\"sex\":\"M\",\"joinYmdt\":\"2026-06-16\
-                    \ 15:19:41\",\"lastLoginYmdt\":\"2026-06-16 15:19:41\",\"lastUpdateYmdt\"\
-                    :\"2026-06-16 15:19:41\",\"loginCount\":10,\"memberType\":\"MALL\"\
+                    :[],\"birthday\":\"19660904\",\"sex\":\"M\",\"joinYmdt\":\"2026-10-19\
+                    \ 09:15:26\",\"lastLoginYmdt\":\"2026-10-19 09:15:26\",\"lastUpdateYmdt\"\
+                    :\"2026-10-19 09:15:26\",\"loginCount\":10,\"memberType\":\"MALL\"\
                     ,\"linked\":false,\"linkYmdt\":null,\"isPushNotificationAgreed\"\
                     :false,\"isSmsAgreed\":false,\"isDirectMailAgreed\":false,\"representativeMemberNo\"\
-                    :null,\"ci\":\"test-ci-5\",\"providerTypeLabel\":\"카카오\",\"memberStatusName\"\
-                    :\"가입완료\",\"linkedYn\":\"N\"}]}"
+                    :null,\"ci\":\"test-ci-5\",\"linkedYn\":\"N\",\"providerTypeLabel\"\
+                    :\"카카오\",\"memberStatusName\":\"가입완료\"}]}"
   /members/expelled-members:
     get:
       tags:
@@ -1230,16 +1231,16 @@ paths:
       summary: 탈퇴 회원 조회하기 V1.1
       description: "\n## 부가설명 및 특이사항\n 특정 날짜에 탈퇴한 회원을 조회합니다. \n 응답 목록은 탈퇴시간 순으로 정렬\
         되어 노출됩니다.\n 회원 탈퇴 후 5일이 지나면 회원 정보를 파기하기 때문에 과거 날짜로 검색할 시 결과가 없을 수 있습니다.\n\
-        \ \n## Ver 1.0\n- MemberType = [MALL: 쇼핑몰 회원, OPENID: 연동형 회원, NEOID: 간편로그인\
+        \ \n# Ver 1.0\n- MemberType = [MALL: 쇼핑몰 회원, OPENID: 연동형 회원, NEOID: 간편로그인\
         \ 회원]\n- MemberStatus = [WAITING: 대기, ACTIVE: 가입완료, FREEZE or DORMANT: 휴면\
-        \ , PAUSED :이용정지]\n \n## Ver 1.1\n- MemberType = [MALL: 쇼핑몰 회원, SYNC_ID: 연\
-        동형 회원, OPEN_ID: 간편로그인 회원]\n- MemberStatus = [WAITING: 대기, ACTIVE: 가입완료, WITHDRAWN:\
+        \ , PAUSED :이용정지]\n \n# Ver 1.1\n- MemberType = [MALL: 쇼핑몰 회원, SYNC_ID: 연동\
+        형 회원, OPEN_ID: 간편로그인 회원]\n- MemberStatus = [WAITING: 대기, ACTIVE: 가입완료, WITHDRAWN:\
         \ 탈퇴, FREEZE or DORMANT: 휴면 , PAUSED :이용정지, PENDING: 승인대기]"
       operationId: get-members-expelled-members-v-1-1
       parameters:
       - name: targetDate
         in: query
-        description: 회원 탈퇴일시^|2026-06-16
+        description: 회원 탈퇴일시^|2026-10-19
         required: true
         schema:
           type: string
@@ -1295,7 +1296,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/members-expelled-members2118687990'
+                $ref: '#/components/schemas/members-expelled-members-1968012011'
               examples:
                 get-members-expelled-members-v-1-1:
                   value: "[{\"memberNo\":1000000,\"memberId\":\"test\",\"memberType\"\
@@ -1613,7 +1614,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/profile-1050061699'
+                $ref: '#/components/schemas/profile-810950213'
               examples:
                 get-profile:
                   value: "{\"memberNo\":12345,\"memberName\":\"홍길동\",\"memberGradeNo\"\
@@ -1635,9 +1636,9 @@ paths:
                     :null,\"businessName\":null,\"registrationNo\":null,\"extraInfo\"\
                     :[{\"extraInfoNo\":1,\"extraInfoOptionNos\":[10,11,12],\"extraInfoOptionTextContent\"\
                     :\"내용\"}],\"agreedTerms\":[{\"termsNo\":2,\"termsType\":\"TRANSFER_AGREE\"\
-                    ,\"isAgree\":true,\"agreementYmdt\":\"2026-06-16 15:19:43\"}],\"\
+                    ,\"isAgree\":true,\"agreementYmdt\":\"2026-10-19 09:15:29\"}],\"\
                     customAgreedTerms\":[{\"customTermsNo\":20,\"isAgree\":true,\"\
-                    agreementYmdt\":\"2026-06-16 15:19:43\"}]}"
+                    agreementYmdt\":\"2026-10-19 09:15:29\"}]}"
     put:
       tags:
       - Profile
@@ -1833,7 +1834,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/profile-blocked-release452550290'
+              $ref: '#/components/schemas/profile-blocked-release903904674'
             examples:
               release-blocked-member:
                 value: "{\"memberNo\":1,\"targetMemberId\":\"memberId\",\"targetMemberNo\"\
@@ -1998,10 +1999,10 @@ paths:
       summary: 휴면 회원 조회하기 V1.1
       description: "\n## 부가설명 및 특이사항\n 휴면 상태의 회원을 조회합니다\n\n개인정보 보호법에 따라 2021년 8월 1일\
         부터 분리보관된 휴면 회원의 개인정보를 제공하지 않도록 변경됩니다.\n - 아이디: 일반 아이디는 기존과 동일하게 제공되지만, 이메일\
-        \ 형식의 아이디는 '@' 이후의 도메인이 마스킹되어 제공됩니다.\n - 이메일: 삭제\n \n## Ver 1.0\n- MemberType\
+        \ 형식의 아이디는 '@' 이후의 도메인이 마스킹되어 제공됩니다.\n - 이메일: 삭제\n \n# Ver 1.0\n- MemberType\
         \ = [MALL: 쇼핑몰 회원, OPENID: 연동형 회원, NEOID: 간편로그인 회원]\n- MemberStatus = [WAITING:\
         \ 대기, ACTIVE: 가입완료, FREEZE or DORMANT: 휴면 , PAUSED :이용정지]\n- page = 페이지 번호\
-        \n- pageSize = 페이지 사이즈\n \n## Ver 1.1\n- MemberType = [MALL: 쇼핑몰 회원, SYNC_ID:\
+        \n- pageSize = 페이지 사이즈\n \n# Ver 1.1\n- MemberType = [MALL: 쇼핑몰 회원, SYNC_ID:\
         \ 연동형 회원, OPEN_ID: 간편로그인 회원]\n- MemberStatus = [WAITING: 대기, ACTIVE: 가입완료\
         , WITHDRAWN: 탈퇴, FREEZE or DORMANT: 휴면 , PAUSED :이용정지, PENDING: 승인대기]\n- page\
         \ = 페이지 번호 (Ver 1.0 과 동일)\n- size = 페이지 사이즈 (pageSize -> size 로 변동)"
@@ -2023,13 +2024,13 @@ paths:
           format: int32
       - name: startDormantDate
         in: query
-        description: 휴면전환일시 검색 시작일^|2026-06-16
+        description: 휴면전환일시 검색 시작일^|2026-10-19
         required: true
         schema:
           type: string
       - name: endDormantDate
         in: query
-        description: 휴면전환일시 검색 종료일^|2026-06-16
+        description: 휴면전환일시 검색 종료일^|2026-10-19
         required: true
         schema:
           type: string
@@ -2073,7 +2074,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/profile-dormant-71216701'
+                $ref: '#/components/schemas/profile-dormant27879065'
               examples:
                 get-profile-dormant-v-1-1:
                   value: "{\"content\":[{\"memberNo\":1000000,\"memberId\":\"test@************\"\
@@ -2086,7 +2087,7 @@ paths:
                     \ 00:00:00\"}}],\"pageable\":{\"pageSize\":10,\"sort\":{\"sorted\"\
                     :false,\"unsorted\":true,\"empty\":true},\"pageNumber\":1,\"offset\"\
                     :0,\"paged\":true,\"unpaged\":false},\"totalPages\":1,\"totalElements\"\
-                    :2,\"last\":true,\"first\":false,\"numberOfElements\":2,\"size\"\
+                    :2,\"last\":true,\"numberOfElements\":2,\"first\":false,\"size\"\
                     :10,\"number\":1,\"sort\":{\"sorted\":false,\"unsorted\":true,\"\
                     empty\":true},\"empty\":false}"
     put:
@@ -2668,6 +2669,21 @@ components:
         currentOauthId:
           type: string
           description: 현재 Oauth ID^|current_oauth_id
+    profile-blocked-release903904674:
+      type: object
+      properties:
+        memberNo:
+          type: number
+          description: 차단자 회원 번호 (nullable)
+          nullable: true
+        targetMemberId:
+          type: string
+          description: 차단 대상 회원 아이디 (nullable)
+          nullable: true
+        targetMemberNo:
+          type: number
+          description: 차단 대상 회원 번호 (nullable)
+          nullable: true
     profile-bulk-786404190:
       required:
       - memberNos
@@ -2682,79 +2698,6 @@ components:
             - type: boolean
             - type: string
             - type: number
-    profile-dormant-71216701:
-      required:
-      - content
-      - totalElements
-      - totalPages
-      type: object
-      properties:
-        totalPages:
-          type: number
-          description: 전체 페이지 수
-        content:
-          type: array
-          description: 조회 결과
-          items:
-            required:
-            - dormantYmdt
-            - memberId
-            - memberName
-            - memberNo
-            type: object
-            properties:
-              dormantYmdt:
-                type: string
-                description: 휴면전환일시^|2026-06-16 15:19
-              memberNo:
-                type: number
-                description: 회원 번호^|1000000
-              member:
-                required:
-                - joinYmdt
-                - memberNo
-                - memberType
-                type: object
-                properties:
-                  memberNo:
-                    type: number
-                    description: 회원 번호^|1000000
-                  joinYmdt:
-                    type: string
-                    description: 가입일시^|2026-06-16 15:19
-                  memberType:
-                    type: string
-                    description: 회원 유형^|MALL
-                    enum:
-                    - "MALL: 일반 회원"
-                    - "SYNC_ID: 연동형 회원"
-                    - "OPEN_ID: 간편로그인 회원"
-                  providerType:
-                    type: string
-                    description: 연동 유형 (nullable)
-                    nullable: true
-                    enum:
-                    - "PAYCO: 페이코"
-                    - "NAVER: 네이버"
-                    - "KAKAO: 카카오"
-                    - "KAKAO_SYNC: 카카오싱크"
-                    - "FACEBOOK: 페이스북"
-                    - "LINE: 라인"
-                    - "APPLE: 애플"
-                    - "GOOGLE: 구글"
-                    - "APP_CARD: 앱카드"
-                    - "IAMSCHOOL: 아이엠스쿨"
-                    - "UNIONE: 유니원"
-                    - "NCPSTORE: NCP스토어"
-              memberName:
-                type: string
-                description: 이름^|샵바이
-              memberId:
-                type: string
-                description: 아이디^|test@************
-        totalElements:
-          type: number
-          description: 전체 조회건수
     profile-groups-64494364:
       required:
       - memberNo
@@ -2763,7 +2706,7 @@ components:
         memberNo:
           type: number
           description: 회원 번호^|111
-    configurations-member-open-id-providerType-1864141721:
+    configurations-member-open-id-providerType-1372932434:
       required:
       - clientId
       type: object
@@ -2800,7 +2743,7 @@ components:
               type: string
               description: 애플인 경우 config 의 keyId^|test-keyId
               nullable: true
-          description: 애플인 경우 config^|com.ncp.member.presentation.request.OpenIdConfigClientRequest$AppleLoginConfigRequest@690f7902
+          description: 애플인 경우 config^|com.ncp.member.presentation.request.OpenIdConfigClientRequest$AppleLoginConfigRequest@1769fe0d
     members-external1437284076:
       required:
       - id
@@ -2940,37 +2883,118 @@ components:
           type: string
           description: 앱카드 store id (nullable)
           nullable: true
-    member-groups-groupNo-1944155955:
+    members-2097185933:
       required:
-      - description
-      - name
-      - "no"
-      - reserveBenefit
+      - status
       type: object
       properties:
-        "no":
+        emailAgreed:
+          type: boolean
+          description: 이메일 수신 동의 여부 (nullable)
+          nullable: true
+        endBirthday:
+          type: string
+          description: "생일 구간 종료 (MMdd). startBirthday 보다 앞설 수 없습니다 (연말연시를 걸치는 구간은\
+            \ 지원하지 않습니다). 월 전체를 조회할 때는 그 달의 말일을 지정하며, 2월은 0229 로 지정해야 2월 29일생이 누락되\
+            지 않습니다. (nullable)"
+          nullable: true
+        startUpdateDateTime:
+          type: string
+          description: 수정일시 검색 시작 (yyyy-MM-dd HH:mm:ss) (nullable)
+          nullable: true
+        keywords:
+          type: array
+          description: 검색어 배열 (최대 1000개). searchType에 맞는 값을 배열로 전달합니다. 미입력 시 키워드 검색
+            조건이 제외됩니다. (nullable)
+          nullable: true
+          items:
+            oneOf:
+            - type: object
+            - type: boolean
+            - type: string
+            - type: number
+        searchType:
+          type: string
+          description: "검색 유형. 미입력 시 키워드 검색 조건이 제외됩니다. (MEMBER_NO: 회원번호, USER_ID:\
+            \ 회원아이디, EMAIL: 이메일, MOBILE: 휴대전화번호, NAME: 이름, NICKNAME: 닉네임) (nullable)"
+          nullable: true
+        smsAgreed:
+          type: boolean
+          description: SMS 수신 동의 여부 (nullable)
+          nullable: true
+        gradeNo:
           type: number
-          description: 회원 그룹 번호^|1
-        name:
+          description: 등급 번호 (nullable)
+          nullable: true
+        pageSize:
+          type: number
+          description: "페이지 사이즈 (기본 10, 최대 500). ES 조회 결과를 RDB IN절로 조회하므로 최대 500으로\
+            \ 제한됩니다. (nullable)"
+          nullable: true
+        ageGroup:
+          type: number
+          description: "연령대 (10, 20, 30, 40, 50, 60). 조회 시점 기준 만 나이로 해석되며, 60은 60세\
+            \ 이상 전체를 의미합니다. (nullable)"
+          nullable: true
+        type:
           type: string
-          description: 회원 그룹 이름^|임직원
-        description:
+          description: "회원타입 (MALL, SYNC_ID, OPEN_ID) (nullable)"
+          nullable: true
+        startBirthday:
           type: string
-          description: 회원 그룹 상세 설명^|임직원 확인용 그룹
-        reserveBenefit:
-          required:
-          - reserveRate
-          - used
-          type: object
-          properties:
-            reserveRate:
-              type: number
-              description: 적립금 혜택 적립률^|0
-            used:
-              type: boolean
-              description: 적립금 혜택 사용 여부^|false
-          description: 적립금 혜택 정보
-    profile-1050061699:
+          description: "생일 구간 시작 (MMdd, 하이픈 없이 4자리, 예: 0716). 출생연도와 무관하게 해당 월일 기준으\
+            로 조회합니다. endBirthday 와 같은 값을 주면 특정일 조회가 됩니다. (nullable)"
+          nullable: true
+        endLastLoginDateTime:
+          type: string
+          description: 마지막 로그인일시 검색 종료 (yyyy-MM-dd HH:mm:ss) (nullable)
+          nullable: true
+        blacklisted:
+          type: boolean
+          description: 블랙리스트 여부 (nullable)
+          nullable: true
+        startGradeUpdateDateTime:
+          type: string
+          description: 등급변경일시 검색 시작 (yyyy-MM-dd HH:mm:ss) (nullable)
+          nullable: true
+        startLastLoginDateTime:
+          type: string
+          description: 마지막 로그인일시 검색 시작 (yyyy-MM-dd HH:mm:ss) (nullable)
+          nullable: true
+        endGradeUpdateDateTime:
+          type: string
+          description: 등급변경일시 검색 종료 (yyyy-MM-dd HH:mm:ss) (nullable)
+          nullable: true
+        includesCount:
+          type: boolean
+          description: totalCount 포함 여부. 기본값 false. false로 설정하면 조회 속도가 향상됩니다. (nullable)
+          nullable: true
+        endUpdateDateTime:
+          type: string
+          description: 수정일시 검색 종료 (yyyy-MM-dd HH:mm:ss) (nullable)
+          nullable: true
+        searchAfter:
+          type: string
+          description: "keySet search 방식의 커서 값. 첫 페이지 조회 시 생략 가능하며, 이후 페이지 조회 시 이전\
+            \ 응답의 lastId 값을 사용합니다. (nullable)"
+          nullable: true
+        endSignUpDateTime:
+          type: string
+          description: 가입일시 검색 종료 (yyyy-MM-dd HH:mm:ss) (nullable)
+          nullable: true
+        startSignUpDateTime:
+          type: string
+          description: 가입일시 검색 시작 (yyyy-MM-dd HH:mm:ss) (nullable)
+          nullable: true
+        groupNo:
+          type: number
+          description: 그룹 번호 (nullable)
+          nullable: true
+        status:
+          type: string
+          description: "회원상태 (필수). WAITING(대기), ACTIVE(가입완료), PAUSED(이용정지), PENDING(승\
+            인대기) 중 하나를 입력해야 합니다.^|ACTIVE"
+    profile-810950213:
       required:
       - adultCertificated
       - agreedTerms
@@ -3078,7 +3102,7 @@ components:
         agreedTerms:
           type: array
           description: "기본 동의 항목 목록^|[AgreedTerms(termsNo=2, termsType=TRANSFER_AGREE,\
-            \ isAgree=true, agreementYmdt=2026-06-16T15:19:43.414246567)]"
+            \ isAgree=true, agreementYmdt=2026-10-19T09:15:29.608440269)]"
           items:
             required:
             - agreementYmdt
@@ -3092,7 +3116,7 @@ components:
                 description: 기본 동의 항목 동의 여부^|true
               agreementYmdt:
                 type: string
-                description: 기본 동의 항목 동의 시각^|2026-06-16T15:19:43.414246567
+                description: 기본 동의 항목 동의 시각^|2026-10-19T09:15:29.608440269
               termsType:
                 type: string
                 description: "동의 타입 (MALL_INTRODUCTION, USE, E_COMMERCE, PI_PROCESS,\
@@ -3137,7 +3161,7 @@ components:
         customAgreedTerms:
           type: array
           description: "추가 동의 항목 목록^|[CustomAgreedTerms(customTermsNo=20, isAgree=true,\
-            \ agreementYmdt=2026-06-16T15:19:43.414228738)]"
+            \ agreementYmdt=2026-10-19T09:15:29.608392673)]"
           items:
             required:
             - agreementYmdt
@@ -3150,7 +3174,7 @@ components:
                 description: 추가 동의 항목 동의 여부^|true
               agreementYmdt:
                 type: string
-                description: 추가 동의 항목 동의 시각^|2026-06-16T15:19:43.414228738
+                description: 추가 동의 항목 동의 시각^|2026-10-19T09:15:29.608392673
               customTermsNo:
                 type: number
                 description: 추가 동의 항목 번호^|20
@@ -3216,44 +3240,36 @@ components:
         memberGroupNames:
           type: string
           description: 회원 그룹 이름^|그룹 1
-    configurations-member-open-id-providerType2005268368:
+    member-groups-groupNo-1944155955:
       required:
-      - clientId
+      - description
+      - name
+      - "no"
+      - reserveBenefit
       type: object
       properties:
-        clientId:
+        "no":
+          type: number
+          description: 회원 그룹 번호^|1
+        name:
           type: string
-          description: 간편로그인 client id^|123
-        clientSecret:
+          description: 회원 그룹 이름^|임직원
+        description:
           type: string
-          description: 간편로그인 clientSecret - 마스킹^|456
-          nullable: true
-        scopes:
-          type: array
-          description: "간편로그인 scopes^|[id, name]"
-          nullable: true
-          items:
-            oneOf:
-            - type: object
-            - type: boolean
-            - type: string
-            - type: number
-        appleConfig:
+          description: 회원 그룹 상세 설명^|임직원 확인용 그룹
+        reserveBenefit:
+          required:
+          - reserveRate
+          - used
           type: object
           properties:
-            encKey:
-              type: string
-              description: 애플인 경우 config 의 시크릿 - 마스킹^|key
-              nullable: true
-            teamId:
-              type: string
-              description: 애플인 경우 config 의 teamId^|test-teamId
-              nullable: true
-            keyId:
-              type: string
-              description: 애플인 경우 config 의 keyId^|test-keyId
-              nullable: true
-          description: 애플인 경우 config^|com.ncp.member.presentation.response.OpenIdConfigClientResponse$AppleLoginConfigResponse@6c7eb038
+            reserveRate:
+              type: number
+              description: 적립금 혜택 적립률^|0
+            used:
+              type: boolean
+              description: 적립금 혜택 사용 여부^|false
+          description: 적립금 혜택 정보
     member-groups-969948294:
       type: array
       items:
@@ -3509,6 +3525,44 @@ components:
               extraInfoNo:
                 type: number
                 description: 추가항목 번호^|1
+    configurations-member-open-id-providerType-189450516:
+      required:
+      - clientId
+      type: object
+      properties:
+        clientId:
+          type: string
+          description: 간편로그인 client id^|123
+        clientSecret:
+          type: string
+          description: 간편로그인 clientSecret - 마스킹^|456
+          nullable: true
+        scopes:
+          type: array
+          description: "간편로그인 scopes^|[id, name]"
+          nullable: true
+          items:
+            oneOf:
+            - type: object
+            - type: boolean
+            - type: string
+            - type: number
+        appleConfig:
+          type: object
+          properties:
+            encKey:
+              type: string
+              description: 애플인 경우 config 의 시크릿 - 마스킹^|key
+              nullable: true
+            teamId:
+              type: string
+              description: 애플인 경우 config 의 teamId^|test-teamId
+              nullable: true
+            keyId:
+              type: string
+              description: 애플인 경우 config 의 keyId^|test-keyId
+              nullable: true
+          description: 애플인 경우 config^|com.ncp.member.presentation.response.OpenIdConfigClientResponse$AppleLoginConfigResponse@39af2801
     profile-dormant-release486549215:
       type: object
     profile-grades508071144:
@@ -3584,6 +3638,84 @@ components:
           used:
             type: boolean
             description: 사용 여부^|true
+    members-expelled-members-1968012011:
+      type: array
+      items:
+        required:
+        - joinYmdt
+        - loginCount
+        - memberGradeName
+        - memberGroupNames
+        - memberId
+        - memberNo
+        - memberStatus
+        - memberType
+        - withdrawalDateTime
+        - withdrawalReason
+        type: object
+        properties:
+          lastLoginYmdt:
+            type: string
+            description: 최근 접속 시간 (nullable) (nullable)
+            nullable: true
+          joinTypeName:
+            type: string
+            description: 가입 경로 (nullable)
+            nullable: true
+          memberStatus:
+            type: string
+            description: 회원 상태^|WITHDRAWN
+            enum:
+            - "WAITING: 가입대기"
+            - "ACTIVE: 가입완료"
+            - "WITHDRAWN: 회원 탈퇴"
+            - "FREEZE: 휴면"
+            - "DORMANT: 휴면"
+            - "PAUSED: 일시 이용정지"
+            - "PENDING: 승인대기"
+          withdrawalDateTime:
+            type: string
+            description: 탈퇴 일시^|2021-01-01T00:00
+          loginCount:
+            type: number
+            description: 로그인 횟수^|0
+          providerType:
+            type: string
+            description: 마지막 연동 SNS (nullable)
+            nullable: true
+          lastLoginIp:
+            type: string
+            description: 마지막 접속 IP (nullable)
+            nullable: true
+          memberNo:
+            type: number
+            description: 회원번호^|1000000
+          memberGradeName:
+            type: string
+            description: 회원등급이름^|기본등급
+          additionalInfo:
+            type: string
+            description: 추가 정보(JSON) (nullable)
+            nullable: true
+          withdrawalReason:
+            type: string
+            description: 탈퇴 사유^|탙퇴 사유
+          joinYmdt:
+            type: string
+            description: 가입 일시^|2026-10-19 09:15
+          memberType:
+            type: string
+            description: 회원 구분^|MALL
+            enum:
+            - "MALL: 일반 회원"
+            - "SYNC_ID: 연동형 회원"
+            - "OPEN_ID: 간편로그인 회원"
+          memberGroupNames:
+            type: string
+            description: "회원그룹이름^|그룹1, 그룹2"
+          memberId:
+            type: string
+            description: 아이디^|test
     members-prohibit-849892994:
       required:
       - memberNos
@@ -3624,21 +3756,229 @@ components:
           type: string
           description: 변경시킬 회원 상태 (nullable)
           nullable: true
-    profile-blocked-release452550290:
+    members903033721:
       required:
-      - memberNo
+      - contents
       type: object
       properties:
-        memberNo:
-          type: number
-          description: 차단자 회원 번호^|1
-        targetMemberId:
+        contents:
+          type: array
+          description: 조회 결과
+          items:
+            required:
+            - countryCode
+            - firstName
+            - isDirectMailAgreed
+            - isPushNotificationAgreed
+            - isSmsAgreed
+            - joinYmdt
+            - lastName
+            - linked
+            - linkedYn
+            - loginCount
+            - memberGradeName
+            - memberGroupCount
+            - memberId
+            - memberName
+            - memberNo
+            - memberStatus
+            - memberType
+            - mobileNo
+            - nickname
+            - openIdProviders
+            - phoneNo
+            - providerTypeLabel
+            - sex
+            type: object
+            properties:
+              birthday:
+                type: string
+                description: 생년월일 (nullable)
+                nullable: true
+              zipCode:
+                type: string
+                description: 우편번호 (nullable)
+                nullable: true
+              memberGroupName:
+                type: string
+                description: 회원그룹 (nullable)
+                nullable: true
+              lastName:
+                type: string
+                description: 성^|성
+              city:
+                type: string
+                description: "(국내, 해외 겸용) 도시 (nullable)"
+                nullable: true
+              memberStatus:
+                type: string
+                description: 회원 상태^|ACTIVE
+                enum:
+                - "WAITING: 가입대기"
+                - "ACTIVE: 가입완료"
+                - "WITHDRAWN: 회원 탈퇴"
+                - "FREEZE: 휴면"
+                - "DORMANT: 휴면"
+                - "PAUSED: 일시 이용정지"
+                - "PENDING: 승인대기"
+              memberName:
+                type: string
+                description: 이름^|홍길동
+              representativeMemberNo:
+                type: number
+                description: 대표몰 회원번호 (nullable)
+                nullable: true
+              linkYmdt:
+                type: string
+                description: 회원 연동일자 (nullable)
+                nullable: true
+              providerType:
+                type: string
+                description: 마지막 연동 SNS (nullable)
+                nullable: true
+                enum:
+                - "PAYCO: 페이코"
+                - "NAVER: 네이버"
+                - "KAKAO: 카카오"
+                - "KAKAO_SYNC: 카카오싱크"
+                - "FACEBOOK: 페이스북"
+                - "LINE: 라인"
+                - "APPLE: 애플"
+                - "GOOGLE: 구글"
+                - "APP_CARD: 앱카드"
+                - "IAMSCHOOL: 아이엠스쿨"
+                - "UNIONE: 유니원"
+                - "NCPSTORE: NCP스토어"
+              phoneNo:
+                type: string
+                description: 전화번호^|0212345678
+              lastUpdateYmdt:
+                type: string
+                description: 최종업데이트일자 (nullable)
+                nullable: true
+              countryCode:
+                type: string
+                description: 거주 국가^|KR
+              nickname:
+                type: string
+                description: 닉네임^|활빈당
+              isDirectMailAgreed:
+                type: boolean
+                description: email 알림 동의 여부^|false
+              joinYmdt:
+                type: string
+                description: 회원가입일자^|2026-10-19 09:15
+              state:
+                type: string
+                description: "(국내, 해외 겸용) 국내: 군/구, 해외: 주 (nullable)"
+                nullable: true
+              email:
+                type: string
+                description: 이메일 (nullable)
+                nullable: true
+              memberStatusName:
+                type: string
+                description: 회원 상태 표기 (nullable)
+                nullable: true
+              linked:
+                type: boolean
+                description: 회원 연동여부^|false
+              jibunDetailAddress:
+                type: string
+                description: 지번 상세주소 (nullable)
+                nullable: true
+              memberId:
+                type: string
+                description: 아이디^|test-id
+              isPushNotificationAgreed:
+                type: boolean
+                description: 푸시 알림 동의 여부^|false
+              memberGroupCount:
+                type: number
+                description: 회원그룹 갯수^|1
+              lastLoginYmdt:
+                type: string
+                description: 최종로그인일자 (nullable)
+                nullable: true
+              address:
+                type: string
+                description: 도로명 주소 (nullable)
+                nullable: true
+              mobileCountryCode:
+                type: string
+                description: 국제전화번호 코드 (nullable)
+                nullable: true
+              ci:
+                type: string
+                description: CI (nullable)
+                nullable: true
+              sex:
+                type: string
+                description: 성별(M/F)^|F
+              jibunAddress:
+                type: string
+                description: 지번주소 (nullable)
+                nullable: true
+              memberProvider:
+                type: string
+                description: 회원 OpenID (nullable)
+                nullable: true
+              mobileNo:
+                type: string
+                description: 휴대전화번호^|01011111111
+              providerTypeLabel:
+                type: string
+                description: 연동 SNS 명^|페이코
+              loginCount:
+                type: number
+                description: 로그인 횟수^|1
+              firstName:
+                type: string
+                description: 이름^|이름
+              memberNo:
+                type: number
+                description: 회원번호^|1
+              isSmsAgreed:
+                type: boolean
+                description: SMS 알림 동의 여부^|false
+              memberGradeName:
+                type: string
+                description: 회원등급명^|서자
+              detailAddress:
+                type: string
+                description: 도로명 상세주소 (nullable)
+                nullable: true
+              openIdProviders:
+                type: array
+                description: "연동된 오픈아이디 리스트^|[]"
+                items:
+                  type: object
+                  properties:
+                    provider:
+                      type: string
+                      description: 오픈아이디 명^|null
+                      nullable: true
+                    oauthIdNo:
+                      type: string
+                      description: 오픈아이디의 oauthIdNo^|null
+                      nullable: true
+              linkedYn:
+                type: string
+                description: 연동 여부^|N
+              memberType:
+                type: string
+                description: 회원 유형^|MALL
+                enum:
+                - "MALL: 일반 회원"
+                - "SYNC_ID: 연동형 회원"
+                - "OPEN_ID: 간편로그인 회원"
+        lastId:
           type: string
-          description: 차단 대상 회원 아이디 (nullable)
+          description: keySet 조회시 사용. searchAfter 파라미터 값으로 사용
           nullable: true
-        targetMemberNo:
+        totalCount:
           type: number
-          description: 차단 대상 회원 번호 (nullable)
+          description: 전체 조회건수 - includesCount false의 경우 null
           nullable: true
     configurations-member-extra-info-config-1692811019:
       required:
@@ -3689,101 +4029,6 @@ components:
               status:
                 type: string
                 description: 사용 상태^|USED
-    members1704146366:
-      required:
-      - status
-      type: object
-      properties:
-        emailAgreed:
-          type: boolean
-          description: 이메일 수신 동의 여부 (nullable)
-          nullable: true
-        startUpdateDateTime:
-          type: string
-          description: 수정일시 검색 시작 (yyyy-MM-dd HH:mm:ss) (nullable)
-          nullable: true
-        keywords:
-          type: array
-          description: 검색어 배열 (최대 1000개). searchType에 맞는 값을 배열로 전달합니다. 미입력 시 키워드 검색
-            조건이 제외됩니다. (nullable)
-          nullable: true
-          items:
-            oneOf:
-            - type: object
-            - type: boolean
-            - type: string
-            - type: number
-        searchType:
-          type: string
-          description: "검색 유형. 미입력 시 키워드 검색 조건이 제외됩니다. (MEMBER_NO: 회원번호, USER_ID:\
-            \ 회원아이디, EMAIL: 이메일, MOBILE: 휴대전화번호, NAME: 이름, NICKNAME: 닉네임) (nullable)"
-          nullable: true
-        smsAgreed:
-          type: boolean
-          description: SMS 수신 동의 여부 (nullable)
-          nullable: true
-        gradeNo:
-          type: number
-          description: 등급 번호 (nullable)
-          nullable: true
-        pageSize:
-          type: number
-          description: "페이지 사이즈 (기본 10, 최대 500). ES 조회 결과를 RDB IN절로 조회하므로 최대 500으로\
-            \ 제한됩니다. (nullable)"
-          nullable: true
-        type:
-          type: string
-          description: "회원타입 (MALL, SYNC_ID, OPEN_ID) (nullable)"
-          nullable: true
-        endLastLoginDateTime:
-          type: string
-          description: 마지막 로그인일시 검색 종료 (yyyy-MM-dd HH:mm:ss) (nullable)
-          nullable: true
-        blacklisted:
-          type: boolean
-          description: 블랙리스트 여부 (nullable)
-          nullable: true
-        startGradeUpdateDateTime:
-          type: string
-          description: 등급변경일시 검색 시작 (yyyy-MM-dd HH:mm:ss) (nullable)
-          nullable: true
-        startLastLoginDateTime:
-          type: string
-          description: 마지막 로그인일시 검색 시작 (yyyy-MM-dd HH:mm:ss) (nullable)
-          nullable: true
-        endGradeUpdateDateTime:
-          type: string
-          description: 등급변경일시 검색 종료 (yyyy-MM-dd HH:mm:ss) (nullable)
-          nullable: true
-        includesCount:
-          type: boolean
-          description: totalCount 포함 여부. 기본값 false. false로 설정하면 조회 속도가 향상됩니다. (nullable)
-          nullable: true
-        endUpdateDateTime:
-          type: string
-          description: 수정일시 검색 종료 (yyyy-MM-dd HH:mm:ss) (nullable)
-          nullable: true
-        searchAfter:
-          type: string
-          description: "keySet search 방식의 커서 값. 첫 페이지 조회 시 생략 가능하며, 이후 페이지 조회 시 이전\
-            \ 응답의 lastId 값을 사용합니다. (nullable)"
-          nullable: true
-        endSignUpDateTime:
-          type: string
-          description: 가입일시 검색 종료 (yyyy-MM-dd HH:mm:ss) (nullable)
-          nullable: true
-        startSignUpDateTime:
-          type: string
-          description: 가입일시 검색 시작 (yyyy-MM-dd HH:mm:ss) (nullable)
-          nullable: true
-        groupNo:
-          type: number
-          description: 그룹 번호 (nullable)
-          nullable: true
-        status:
-          type: string
-          description: "회원상태 (필수). WAITING(대기), ACTIVE(가입완료), PAUSED(이용정지), PENDING(승\
-            인대기) 중 하나를 입력해야 합니다.^|ACTIVE"
     profile-bulk-1153989928:
       type: array
       items:
@@ -3977,6 +4222,79 @@ components:
                 extraInfoNo:
                   type: number
                   description: 추가항목 번호^|2
+    profile-dormant27879065:
+      required:
+      - content
+      - totalElements
+      - totalPages
+      type: object
+      properties:
+        totalPages:
+          type: number
+          description: 전체 페이지 수
+        content:
+          type: array
+          description: 조회 결과
+          items:
+            required:
+            - dormantYmdt
+            - memberId
+            - memberName
+            - memberNo
+            type: object
+            properties:
+              dormantYmdt:
+                type: string
+                description: 휴면전환일시^|2026-10-19 09:15
+              memberNo:
+                type: number
+                description: 회원 번호^|1000000
+              member:
+                required:
+                - joinYmdt
+                - memberNo
+                - memberType
+                type: object
+                properties:
+                  memberNo:
+                    type: number
+                    description: 회원 번호^|1000000
+                  joinYmdt:
+                    type: string
+                    description: 가입일시^|2026-10-19 09:15
+                  memberType:
+                    type: string
+                    description: 회원 유형^|MALL
+                    enum:
+                    - "MALL: 일반 회원"
+                    - "SYNC_ID: 연동형 회원"
+                    - "OPEN_ID: 간편로그인 회원"
+                  providerType:
+                    type: string
+                    description: 연동 유형 (nullable)
+                    nullable: true
+                    enum:
+                    - "PAYCO: 페이코"
+                    - "NAVER: 네이버"
+                    - "KAKAO: 카카오"
+                    - "KAKAO_SYNC: 카카오싱크"
+                    - "FACEBOOK: 페이스북"
+                    - "LINE: 라인"
+                    - "APPLE: 애플"
+                    - "GOOGLE: 구글"
+                    - "APP_CARD: 앱카드"
+                    - "IAMSCHOOL: 아이엠스쿨"
+                    - "UNIONE: 유니원"
+                    - "NCPSTORE: NCP스토어"
+              memberName:
+                type: string
+                description: 이름^|샵바이
+              memberId:
+                type: string
+                description: 아이디^|test@************
+        totalElements:
+          type: number
+          description: 전체 조회건수
     profile-bulk-delete-722054971:
       required:
       - memberNos
@@ -4037,230 +4355,6 @@ components:
         value:
           type: string
           description: 회원 정지 / 정지 해제^|일시 이용정지
-    members331746680:
-      required:
-      - contents
-      type: object
-      properties:
-        contents:
-          type: array
-          description: 조회 결과
-          items:
-            required:
-            - countryCode
-            - firstName
-            - isDirectMailAgreed
-            - isPushNotificationAgreed
-            - isSmsAgreed
-            - joinYmdt
-            - lastName
-            - linked
-            - linkedYn
-            - loginCount
-            - memberGradeName
-            - memberGroupCount
-            - memberId
-            - memberName
-            - memberNo
-            - memberStatus
-            - memberType
-            - mobileNo
-            - nickname
-            - openIdProviders
-            - phoneNo
-            - providerTypeLabel
-            - sex
-            type: object
-            properties:
-              birthday:
-                type: string
-                description: 생년월일 (nullable)
-                nullable: true
-              zipCode:
-                type: string
-                description: 우편번호 (nullable)
-                nullable: true
-              memberGroupName:
-                type: string
-                description: 회원그룹 (nullable)
-                nullable: true
-              lastName:
-                type: string
-                description: 성^|성
-              city:
-                type: string
-                description: "(국내, 해외 겸용) 도시 (nullable)"
-                nullable: true
-              memberStatus:
-                type: string
-                description: 회원 상태^|ACTIVE
-                enum:
-                - "WAITING: 가입대기"
-                - "ACTIVE: 가입완료"
-                - "WITHDRAWN: 회원 탈퇴"
-                - "FREEZE: 휴면"
-                - "DORMANT: 휴면"
-                - "PAUSED: 일시 이용정지"
-                - "PENDING: 승인대기"
-              memberName:
-                type: string
-                description: 이름^|홍길동
-              representativeMemberNo:
-                type: number
-                description: 대표몰 회원번호 (nullable)
-                nullable: true
-              linkYmdt:
-                type: string
-                description: 회원 연동일자 (nullable)
-                nullable: true
-              providerType:
-                type: string
-                description: 마지막 연동 SNS (nullable)
-                nullable: true
-                enum:
-                - "PAYCO: 페이코"
-                - "NAVER: 네이버"
-                - "KAKAO: 카카오"
-                - "KAKAO_SYNC: 카카오싱크"
-                - "FACEBOOK: 페이스북"
-                - "LINE: 라인"
-                - "APPLE: 애플"
-                - "GOOGLE: 구글"
-                - "APP_CARD: 앱카드"
-                - "IAMSCHOOL: 아이엠스쿨"
-                - "UNIONE: 유니원"
-                - "NCPSTORE: NCP스토어"
-              phoneNo:
-                type: string
-                description: 전화번호^|0212345678
-              lastUpdateYmdt:
-                type: string
-                description: 최종업데이트일자 (nullable)
-                nullable: true
-              countryCode:
-                type: string
-                description: 거주 국가^|KR
-              nickname:
-                type: string
-                description: 닉네임^|활빈당
-              isDirectMailAgreed:
-                type: boolean
-                description: email 알림 동의 여부^|false
-              joinYmdt:
-                type: string
-                description: 회원가입일자^|2026-06-16 15:19
-              state:
-                type: string
-                description: "(국내, 해외 겸용) 국내: 군/구, 해외: 주 (nullable)"
-                nullable: true
-              email:
-                type: string
-                description: 이메일 (nullable)
-                nullable: true
-              memberStatusName:
-                type: string
-                description: 회원 상태 표기 (nullable)
-                nullable: true
-              linked:
-                type: boolean
-                description: 회원 연동여부^|false
-              jibunDetailAddress:
-                type: string
-                description: 지번 상세주소 (nullable)
-                nullable: true
-              memberId:
-                type: string
-                description: 아이디^|test-id
-              isPushNotificationAgreed:
-                type: boolean
-                description: 푸시 알림 동의 여부^|false
-              memberGroupCount:
-                type: number
-                description: 회원그룹 갯수^|1
-              lastLoginYmdt:
-                type: string
-                description: 최종로그인일자 (nullable)
-                nullable: true
-              address:
-                type: string
-                description: 도로명 주소 (nullable)
-                nullable: true
-              mobileCountryCode:
-                type: string
-                description: 국제전화번호 코드 (nullable)
-                nullable: true
-              ci:
-                type: string
-                description: CI (nullable)
-                nullable: true
-              sex:
-                type: string
-                description: 성별(M/F)^|F
-              jibunAddress:
-                type: string
-                description: 지번주소 (nullable)
-                nullable: true
-              memberProvider:
-                type: string
-                description: 회원 OpenID (nullable)
-                nullable: true
-              mobileNo:
-                type: string
-                description: 휴대전화번호^|01011111111
-              providerTypeLabel:
-                type: string
-                description: 연동 SNS 명^|페이코
-              loginCount:
-                type: number
-                description: 로그인 횟수^|1
-              firstName:
-                type: string
-                description: 이름^|이름
-              memberNo:
-                type: number
-                description: 회원번호^|1
-              isSmsAgreed:
-                type: boolean
-                description: SMS 알림 동의 여부^|false
-              memberGradeName:
-                type: string
-                description: 회원등급명^|서자
-              detailAddress:
-                type: string
-                description: 도로명 상세주소 (nullable)
-                nullable: true
-              openIdProviders:
-                type: array
-                description: "연동된 오픈아이디 리스트^|[]"
-                items:
-                  type: object
-                  properties:
-                    provider:
-                      type: string
-                      description: 오픈아이디 명^|null
-                      nullable: true
-                    oauthIdNo:
-                      type: string
-                      description: 오픈아이디의 oauthIdNo^|null
-                      nullable: true
-              linkedYn:
-                type: string
-                description: 연동 여부^|N
-              memberType:
-                type: string
-                description: 회원 유형^|MALL
-                enum:
-                - "MALL: 일반 회원"
-                - "SYNC_ID: 연동형 회원"
-                - "OPEN_ID: 간편로그인 회원"
-        lastId:
-          type: string
-          description: keySet 조회시 사용. searchAfter 파라미터 값으로 사용
-          nullable: true
-        totalCount:
-          type: number
-          description: 전체 조회건수 - includesCount false의 경우 null
-          nullable: true
     member-groups-67331454:
       required:
       - description
@@ -4287,81 +4381,3 @@ components:
               type: boolean
               description: 적립금 혜택 사용 여부^|false
           description: 적립금 혜택 정보
-    members-expelled-members2118687990:
-      type: array
-      items:
-        required:
-        - joinYmdt
-        - loginCount
-        - memberGradeName
-        - memberGroupNames
-        - memberId
-        - memberNo
-        - memberStatus
-        - memberType
-        - withdrawalDateTime
-        - withdrawalReason
-        type: object
-        properties:
-          lastLoginYmdt:
-            type: string
-            description: 최근 접속 시간 (nullable) (nullable)
-            nullable: true
-          joinTypeName:
-            type: string
-            description: 가입 경로 (nullable)
-            nullable: true
-          memberStatus:
-            type: string
-            description: 회원 상태^|WITHDRAWN
-            enum:
-            - "WAITING: 가입대기"
-            - "ACTIVE: 가입완료"
-            - "WITHDRAWN: 회원 탈퇴"
-            - "FREEZE: 휴면"
-            - "DORMANT: 휴면"
-            - "PAUSED: 일시 이용정지"
-            - "PENDING: 승인대기"
-          withdrawalDateTime:
-            type: string
-            description: 탈퇴 일시^|2021-01-01T00:00
-          loginCount:
-            type: number
-            description: 로그인 횟수^|0
-          providerType:
-            type: string
-            description: 마지막 연동 SNS (nullable)
-            nullable: true
-          lastLoginIp:
-            type: string
-            description: 마지막 접속 IP (nullable)
-            nullable: true
-          memberNo:
-            type: number
-            description: 회원번호^|1000000
-          memberGradeName:
-            type: string
-            description: 회원등급이름^|기본등급
-          additionalInfo:
-            type: string
-            description: 추가 정보(JSON) (nullable)
-            nullable: true
-          withdrawalReason:
-            type: string
-            description: 탈퇴 사유^|탙퇴 사유
-          joinYmdt:
-            type: string
-            description: 가입 일시^|2026-06-16 15:19
-          memberType:
-            type: string
-            description: 회원 구분^|MALL
-            enum:
-            - "MALL: 일반 회원"
-            - "SYNC_ID: 연동형 회원"
-            - "OPEN_ID: 간편로그인 회원"
-          memberGroupNames:
-            type: string
-            description: "회원그룹이름^|그룹1, 그룹2"
-          memberId:
-            type: string
-            description: 아이디^|test

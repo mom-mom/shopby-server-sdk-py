@@ -6,7 +6,7 @@ info:
      기본 정보 관리(admin) 관련 shop API입니다.
   version: "1.0"
 servers:
-- url: https://shop-api.e-ncp.com
+- url: https://shop-api.shopby.co.kr
 tags:
 - name: Mall
   description: 몰
@@ -79,7 +79,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/malls1513324780'
+                $ref: '#/components/schemas/malls-1399020887'
               examples:
                 get-malls:
                   value: |-
@@ -135,7 +135,7 @@ paths:
                           "mobile" : "ONLY_ADULT"
                         },
                         "godoSno" : "1234",
-                        "createdDateTime" : "2026-06-10T05:05:49.672586729",
+                        "createdDateTime" : "2026-09-02T04:34:55.925342673",
                         "escrowLogo" : {
                           "pgType" : "KCP",
                           "exposure" : true,
@@ -289,6 +289,7 @@ paths:
                         "representEmail" : "cs@nhn-commerce.com",
                         "faxNo" : "02-567-3744",
                         "onlineMarketingBusinessDeclarationNo" : "2015-서울구로-0049",
+                        "ecommerceBusinessCode" : "K-26-000074",
                         "zipCd" : "08393",
                         "address" : "서울특별시 구로구 구로동 디지털로26길 43, 대륭포스트타워 8차 R동 6~7층",
                         "addressDetail" : "3층",
@@ -494,7 +495,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/malls-partners650086238'
+                $ref: '#/components/schemas/malls-partners1975011988'
               examples:
                 get-malls-partners:
                   value: |-
@@ -503,6 +504,7 @@ paths:
                       "businessRegistrationNo" : "",
                       "companyName" : "",
                       "onlineMarketingBusinessDeclarationNo" : null,
+                      "ecommerceBusinessCode" : null,
                       "officeAddressLabel" : "",
                       "faxNo" : "",
                       "partnerNo" : 1,
@@ -560,7 +562,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/malls-service-basic-info80696937'
+                $ref: '#/components/schemas/malls-service-basic-info-1266806074'
               examples:
                 get-service-basic-info:
                   value: |-
@@ -574,6 +576,7 @@ paths:
                       "representEmail" : "cs@nhn-commerce.com",
                       "faxNo" : "02-567-3744",
                       "onlineMarketingBusinessDeclarationNo" : "2015-서울구로-0049",
+                      "ecommerceBusinessCode" : "K-26-000074",
                       "zipCd" : "08393",
                       "address" : "서울특별시 구로구 구로동 디지털로26길 43, 대륭포스트타워 8차 R동 6~7층",
                       "addressDetail" : "3층",
@@ -639,61 +642,6 @@ paths:
                     } ]
 components:
   schemas:
-    malls-partners650086238:
-      type: array
-      description: ""
-      items:
-        type: object
-        properties:
-          partnerNo:
-            type: number
-            description: 파트너 번호
-            example: 0
-          contractStatus:
-            type: string
-            description: 계약 상태
-            example: ACTIVE
-            enum:
-            - "WAITING: 거래대기"
-            - "INVESTIGATION: 검토중"
-            - "ACTIVE: 거래중"
-            - "SUSPEND: 일시중지"
-          ownerName:
-            type: string
-            description: 대표자명 (nullable)
-            example: string
-          faxNo:
-            type: string
-            description: FAX 번호 (nullable)
-            example: string
-          partnerName:
-            type: string
-            description: 판매자명 (nullable)
-            example: string
-          officeAddressLabel:
-            type: string
-            description: 사업장 주소
-            example: string
-          companyName:
-            type: string
-            description: 상호명 (nullable)
-            example: string
-          businessRegistrationNo:
-            type: string
-            description: 사업자 번호 (nullable)
-            example: string
-          onlineMarketingBusinessDeclarationNo:
-            type: string
-            description: 통신판매신고번호 (nullable)
-            example: string
-          email:
-            type: string
-            description: 대표 이메일 (nullable)
-            example: string
-          phoneNo:
-            type: string
-            description: 대표번호 (nullable)
-            example: string
     malls-ssl-953646756:
       type: array
       description: ""
@@ -716,108 +664,7 @@ components:
             type: string
             description: 보안서버 인증서 씰 스크립트 (nullable)
             example: trustSeal-script
-    malls-service-basic-info80696937:
-      type: object
-      properties:
-        address:
-          type: string
-          description: 도로명주소 (nullable)
-          example: "서울특별시 구로구 구로동 디지털로26길 43, 대륭포스트타워 8차 R동 6~7층"
-        representEmail:
-          type: string
-          description: 대표이메일 (nullable)
-          example: cs@nhn-commerce.com
-        companyName:
-          type: string
-          description: 상호명 (nullable)
-          example: 엔에이치엔커머스
-        privacyManagerName:
-          type: string
-          description: 개인정보보호책임자명 (nullable)
-          example: 홍길동
-        jibunAddress:
-          type: string
-          description: 지번주소 (nullable)
-          example: 서울특별시 구로구 구로동 222-22
-        onlineMarketingBusinessDeclarationNo:
-          type: string
-          description: 통신판매업신고번호 (nullable)
-          example: 2015-서울구로-0049
-        businessCondition:
-          type: string
-          description: 종목 (nullable)
-          example: 정보통신업
-        zipCd:
-          type: string
-          description: 우편번호 (nullable)
-          example: "08393"
-        addressDetail:
-          type: string
-          description: 도로명주소 상세 (nullable)
-          example: 3층
-        faxNo:
-          type: string
-          description: 팩스번호 (nullable)
-          example: 02-567-3744
-        privacyManagerPhoneNo:
-          type: string
-          description: 개인정보보호책임자 전화번호 (nullable)
-          example: 1688-7662
-        businessRegistrationNo:
-          type: string
-          description: 사업자등록번호 (nullable)
-          example: 120-86-46911
-        representPhoneNo:
-          type: string
-          description: 대표전화번호 (nullable)
-          example: 1688-7662
-        businessType:
-          type: string
-          description: 업태 (nullable)
-          example: 통신판매업
-        plan:
-          type: string
-          description: 서비스 플랜 (nullable)
-          example: PREMIUM
-        jibunAddressDetail:
-          type: string
-          description: 지번주소 상세 (nullable)
-          example: 3층
-        representativeName:
-          type: string
-          description: 대표자명 (nullable)
-          example: 홍길동
-      description: ""
-    malls-internationalization-1441815995:
-      type: object
-      properties:
-        languages:
-          type: array
-          description: 다국어 설정
-          example: "[KO]"
-          items:
-            type: string
-            enum:
-            - "KO: 한국어"
-            - "ZH: 중국어"
-            - "JA: 일본어"
-            - "EN: 영어"
-        currencies:
-          type: array
-          description: "통화 설정^|[CurrencyResponse(exchangeTo=KRW, exchangeRate=1)]"
-          items:
-            type: object
-            properties:
-              exchangeTo:
-                type: string
-                description: 통화
-                example: USD
-              exchangeRate:
-                type: number
-                description: 1 통화(exchangeTo) 당 기준통화(KRW) 비율 ex) 1 USD 는 KRW 로 1100원
-                example: 1100
-      description: ""
-    malls1513324780:
+    malls-1399020887:
       type: object
       properties:
         memberJoinConfig:
@@ -1641,6 +1488,10 @@ components:
               type: string
               description: 우편번호 (nullable)
               example: "08393"
+            ecommerceBusinessCode:
+              type: string
+              description: 관세청 전자상거래업자 부호 (nullable)
+              example: K-26-000074
             addressDetail:
               type: string
               description: 상세주소 (nullable)
@@ -2417,3 +2268,167 @@ components:
                 description: 게시판 번호
                 example: 1
       description: ""
+    malls-service-basic-info-1266806074:
+      type: object
+      properties:
+        address:
+          type: string
+          description: 도로명주소 (nullable)
+          example: "서울특별시 구로구 구로동 디지털로26길 43, 대륭포스트타워 8차 R동 6~7층"
+        representEmail:
+          type: string
+          description: 대표이메일 (nullable)
+          example: cs@nhn-commerce.com
+        companyName:
+          type: string
+          description: 상호명 (nullable)
+          example: 엔에이치엔커머스
+        privacyManagerName:
+          type: string
+          description: 개인정보보호책임자명 (nullable)
+          example: 홍길동
+        jibunAddress:
+          type: string
+          description: 지번주소 (nullable)
+          example: 서울특별시 구로구 구로동 222-22
+        onlineMarketingBusinessDeclarationNo:
+          type: string
+          description: 통신판매업신고번호 (nullable)
+          example: 2015-서울구로-0049
+        businessCondition:
+          type: string
+          description: 종목 (nullable)
+          example: 정보통신업
+        zipCd:
+          type: string
+          description: 우편번호 (nullable)
+          example: "08393"
+        ecommerceBusinessCode:
+          type: string
+          description: 관세청 전자상거래업자 부호 (nullable)
+          example: K-26-000074
+        addressDetail:
+          type: string
+          description: 도로명주소 상세 (nullable)
+          example: 3층
+        faxNo:
+          type: string
+          description: 팩스번호 (nullable)
+          example: 02-567-3744
+        privacyManagerPhoneNo:
+          type: string
+          description: 개인정보보호책임자 전화번호 (nullable)
+          example: 1688-7662
+        businessRegistrationNo:
+          type: string
+          description: 사업자등록번호 (nullable)
+          example: 120-86-46911
+        representPhoneNo:
+          type: string
+          description: 대표전화번호 (nullable)
+          example: 1688-7662
+        businessType:
+          type: string
+          description: 업태 (nullable)
+          example: 통신판매업
+        plan:
+          type: string
+          description: 서비스 플랜 (nullable)
+          example: PREMIUM
+        jibunAddressDetail:
+          type: string
+          description: 지번주소 상세 (nullable)
+          example: 3층
+        representativeName:
+          type: string
+          description: 대표자명 (nullable)
+          example: 홍길동
+      description: ""
+    malls-internationalization-1441815995:
+      type: object
+      properties:
+        languages:
+          type: array
+          description: 다국어 설정
+          example: "[KO]"
+          items:
+            type: string
+            enum:
+            - "KO: 한국어"
+            - "ZH: 중국어"
+            - "JA: 일본어"
+            - "EN: 영어"
+        currencies:
+          type: array
+          description: "통화 설정^|[CurrencyResponse(exchangeTo=KRW, exchangeRate=1)]"
+          items:
+            type: object
+            properties:
+              exchangeTo:
+                type: string
+                description: 통화
+                example: USD
+              exchangeRate:
+                type: number
+                description: 1 통화(exchangeTo) 당 기준통화(KRW) 비율 ex) 1 USD 는 KRW 로 1100원
+                example: 1100
+      description: ""
+    malls-partners1975011988:
+      type: array
+      description: ""
+      items:
+        type: object
+        properties:
+          partnerNo:
+            type: number
+            description: 파트너 번호
+            example: 0
+          contractStatus:
+            type: string
+            description: 계약 상태
+            example: ACTIVE
+            enum:
+            - "WAITING: 거래대기"
+            - "INVESTIGATION: 검토중"
+            - "ACTIVE: 거래중"
+            - "SUSPEND: 일시중지"
+          ownerName:
+            type: string
+            description: 대표자명 (nullable)
+            example: string
+          faxNo:
+            type: string
+            description: FAX 번호 (nullable)
+            example: string
+          partnerName:
+            type: string
+            description: 판매자명 (nullable)
+            example: string
+          officeAddressLabel:
+            type: string
+            description: 사업장 주소
+            example: string
+          companyName:
+            type: string
+            description: 상호명 (nullable)
+            example: string
+          businessRegistrationNo:
+            type: string
+            description: 사업자 번호 (nullable)
+            example: string
+          onlineMarketingBusinessDeclarationNo:
+            type: string
+            description: 통신판매신고번호 (nullable)
+            example: string
+          email:
+            type: string
+            description: 대표 이메일 (nullable)
+            example: string
+          phoneNo:
+            type: string
+            description: 대표번호 (nullable)
+            example: string
+          ecommerceBusinessCode:
+            type: string
+            description: 관세청 전자상거래업자 부호 (nullable)
+            example: string
