@@ -5,6 +5,8 @@ from typing import Any, TypeVar, Type
 from httpx import HTTPStatusError, Response
 from pydantic import TypeAdapter
 
+from shopby_sdk.base.open_enum import RESPONSE_CONTEXT
+
 logger = logging.getLogger(__name__)
 
 _ResponseType = TypeVar("_ResponseType")
@@ -52,7 +54,7 @@ class ShopbyServerApiClient:
         if self._raw if raw is None else raw:
             return resp.json()
         try:
-            return TypeAdapter(type_model).validate_python(resp.json())
+            return TypeAdapter(type_model).validate_python(resp.json(), context=RESPONSE_CONTEXT)
         except ValueError:
             self._log_response(resp)
             raise

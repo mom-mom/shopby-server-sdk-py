@@ -33,16 +33,16 @@ CsStatusType = Literal["PROCESSING", "DONE"] | UnknownEnumValue
 CsPathType = Literal["IN_BOUND", "OUT_BOUND", "ETC", "SYSTEM"] | UnknownEnumValue
 """CS 경로 타입"""
 
-SettlementPartnerType = Literal["DOMESTIC", "OVERSEAS"] | UnknownEnumValue
+SettlementPartnerType = Literal["DOMESTIC", "OVERSEAS"]
 """파트너 구분 (DOMESTIC: 국내파트너, OVERSEAS: 해외파트너)"""
 
 CouponType = Literal["PRODUCT", "CART", "GIFT"] | UnknownEnumValue
 """쿠폰 타입"""
 
-GenderType = Literal["MALE", "FEMALE", "UNKNOWN"] | UnknownEnumValue
+GenderType = Literal["MALE", "FEMALE", "UNKNOWN"]
 """회원 성별"""
 
-MemberJoinType = Literal["MEMBER", "NON_MEMBER"] | UnknownEnumValue
+MemberJoinType = Literal["MEMBER", "NON_MEMBER"]
 """회원 구분"""
 
 MemberType = Literal[
@@ -69,16 +69,16 @@ MemberType = Literal[
 PlatformType = Literal["PC", "MOBILE_WEB", "MOBILE_APP"] | UnknownEnumValue
 """플랫폼 구분"""
 
-PromotionKeywordType = Literal["NO", "NAME", "REGISTRANT"] | UnknownEnumValue
+PromotionKeywordType = Literal["NO", "NAME", "REGISTRANT"]
 """프로모션 검색 키워드 타입"""
 
-ProductKeywordType = Literal["NO", "NAME", "MANAGEMENT_CD"] | UnknownEnumValue
+ProductKeywordType = Literal["NO", "NAME", "MANAGEMENT_CD"]
 """상품 검색 키워드 타입"""
 
-ProductType = Literal["PRODUCT", "OPTION"] | UnknownEnumValue
+ProductType = Literal["PRODUCT", "OPTION"]
 """상품 조회 기준"""
 
-SaleMethodType = Literal["PURCHASE", "CONSIGNMENT"] | UnknownEnumValue
+SaleMethodType = Literal["PURCHASE", "CONSIGNMENT"]
 """판매방식 구분 (PURCHASE: 사입, CONSIGNMENT: 위탁)"""
 
 PayType = Literal[

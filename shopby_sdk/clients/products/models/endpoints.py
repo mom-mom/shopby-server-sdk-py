@@ -21,7 +21,7 @@ BrandNameType = Literal["NAME_KO", "NAME_EN", "NONE"] | UnknownEnumValue
 DiscountUnitType = Literal["WON", "RATE"] | UnknownEnumValue
 """할인 단위 타입 (WON: 정액, RATE: 정률)"""
 
-ImmediateDiscountAmountUnitType = Literal["AMOUNT", "PERCENT"] | UnknownEnumValue
+ImmediateDiscountAmountUnitType = Literal["AMOUNT", "PERCENT"]
 """즉시할인 단위 (AMOUNT: 원, PERCENT: %)"""
 
 SaleStatusType = Literal[
@@ -35,7 +35,7 @@ SaleStatusType = Literal[
 ] | UnknownEnumValue
 """판매상태"""
 
-PartialSaleStatusType = Literal["READY", "STOP", "PROHIBITION"] | UnknownEnumValue
+PartialSaleStatusType = Literal["READY", "STOP", "PROHIBITION"]
 """부분수정용 판매상태 (READY: 판매가능, STOP: 판매중지, PROHIBITION: 판매금지)"""
 
 OptionSaleType = Literal["AVAILABLE", "SOLDOUT", "UNAVAILABLE"] | UnknownEnumValue
@@ -71,7 +71,7 @@ SalePeriodType = Literal["REGULAR", "PERIOD"] | UnknownEnumValue
 
 ProductGuideType = Literal[
     "DELIVERY", "AFTER_SERVICE", "REFUND", "EXCHANGE", "DELEGATION_BY_LIQUOR"
-] | UnknownEnumValue
+]
 """상품 안내 타입"""
 
 PartialQuickStatus = Literal["SUCCESS", "PARTIAL_SUCCESS", "FAILURE"] | UnknownEnumValue

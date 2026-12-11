@@ -40,7 +40,7 @@ ScriptType = Literal[
     "MEMBER_JOIN_COMPLETE",
     "MY_PAGE",
     "LOGIN",
-] | UnknownEnumValue
+]
 """외부 스크립트 노출 위치 타입"""
 
 

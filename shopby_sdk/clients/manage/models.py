@@ -15,7 +15,7 @@ from shopby_sdk.base.open_enum import UnknownEnumValue
 # ------------------------------------
 #  Literal 타입 별칭
 # ------------------------------------
-AccumulationPeriodType = Literal["REGISTER", "START", "EXPIRE"] | UnknownEnumValue
+AccumulationPeriodType = Literal["REGISTER", "START", "EXPIRE"]
 """적립금 조회 기간 설정 타입 (REGISTER: 등록일, START: 생성일, EXPIRE: 만료일)"""
 
 AccumulationStatus = Literal[
@@ -55,10 +55,10 @@ AccumulationReserveReason = Literal[
 ] | UnknownEnumValue
 """적립 사유 코드"""
 
-AssembleSearchType = Literal["ALL", "REASON", "REGISTER", "UPDATER", "REQUEST_NO"] | UnknownEnumValue
+AssembleSearchType = Literal["ALL", "REASON", "REGISTER", "UPDATER", "REQUEST_NO"]
 """적립금 변동 요청 검색 유형 (ALL: 전체, REASON: 지급사유, REGISTER: 지급등록자, UPDATER: 최종수정자, REQUEST_NO: 적립금번호)"""
 
-AssemblePeriodType = Literal["REGISTER", "PAYMENT", "REQUEST", "UPDATE"] | UnknownEnumValue
+AssemblePeriodType = Literal["REGISTER", "PAYMENT", "REQUEST", "UPDATE"]
 """적립금 변동 요청 검색 기간 유형 (REGISTER: 등록일시, PAYMENT: 지급일시, REQUEST: 예약일시, UPDATE: 최종수정일)"""
 
 RequestGroupType = Literal["ALL", "ADD", "SUB"] | UnknownEnumValue
@@ -81,16 +81,16 @@ ExternalMappingKeyType = Literal["REVIEW", "ORDER", "ORDER_OPTION"] | UnknownEnu
 
 InquirySearchType = Literal[
     "ALL", "INQUIRY_NO", "TITLE", "CONTENT", "ISSUER", "ASSIGNEE"
-] | UnknownEnumValue
+]
 """1:1문의 검색 유형 (ALL: 전체, INQUIRY_NO: 문의번호, TITLE: 문의제목, CONTENT: 문의내용, ISSUER: 문의자, ASSIGNEE: 담당자명)"""
 
 InquiryStatus = Literal["ISSUED", "ASKED", "IN_PROGRESS", "ANSWERED"] | UnknownEnumValue
 """1:1문의 상태 (ISSUED/ASKED: 답변대기, IN_PROGRESS: 진행중, ANSWERED: 답변완료)"""
 
-InquirySearchDateType = Literal["REGISTER", "ANSWER"] | UnknownEnumValue
+InquirySearchDateType = Literal["REGISTER", "ANSWER"]
 """1:1문의 날짜 검색 유형 (REGISTER: 등록일, ANSWER: 답변일)"""
 
-NotificationChannel = Literal["EMAIL", "SMS"] | UnknownEnumValue
+NotificationChannel = Literal["EMAIL", "SMS"]
 """만료 알림 수단 (EMAIL, SMS)"""
 
 TermsType = Literal[

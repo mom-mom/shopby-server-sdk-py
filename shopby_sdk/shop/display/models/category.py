@@ -9,7 +9,7 @@ from pydantic import Field
 from shopby_sdk.base.dto import BaseDto
 from shopby_sdk.base.open_enum import UnknownEnumValue
 
-CategoryViewType = Literal["ALL", "MULTI_LEVEL", "FLAT"] | UnknownEnumValue
+CategoryViewType = Literal["ALL", "MULTI_LEVEL", "FLAT"]
 
 
 class MultiLevelCategory(BaseDto):

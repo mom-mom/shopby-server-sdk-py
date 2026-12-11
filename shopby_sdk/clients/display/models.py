@@ -225,25 +225,25 @@ BannerDisplayPeriodType = Literal["REGULAR", "PERIOD"] | UnknownEnumValue
 AccountDisplayType = Literal["SEQUENTIAL", "RANDOM"] | UnknownEnumValue
 """구좌 노출 방식"""
 
-EventSearchDateType = Literal["REGISTER_YMDT", "DISPLAY_YMDT"] | UnknownEnumValue
+EventSearchDateType = Literal["REGISTER_YMDT", "DISPLAY_YMDT"]
 """기획전 조회 기간 타입"""
 
-EventSearchType = Literal["EVENT_NAME", "EVENT_NO", "ADMIN", "EVENT_ID"] | UnknownEnumValue
+EventSearchType = Literal["EVENT_NAME", "EVENT_NO", "ADMIN", "EVENT_ID"]
 """기획전 검색어 타입"""
 
-InquirySearchDateType = Literal["REGISTER_YMDT", "REPLY_YMDT"] | UnknownEnumValue
+InquirySearchDateType = Literal["REGISTER_YMDT", "REPLY_YMDT"]
 """상품문의 기간 검색 종류"""
 
-InquiryMemberSearchType = Literal["NAME", "ID", "NO"] | UnknownEnumValue
+InquiryMemberSearchType = Literal["NAME", "ID", "NO"]
 """상품문의 회원 검색 타입"""
 
-ReviewSearchType = Literal["REVIEW_NO", "PRODUCT_NO"] | UnknownEnumValue
+ReviewSearchType = Literal["REVIEW_NO", "PRODUCT_NO"]
 """상품평 검색 유형"""
 
-ReviewDateSearchType = Literal["REGISTER", "UPDATE"] | UnknownEnumValue
+ReviewDateSearchType = Literal["REGISTER", "UPDATE"]
 """상품평 날짜 검색 유형"""
 
-BannerKeywordType = Literal["CODE", "ID", "NO"] | UnknownEnumValue
+BannerKeywordType = Literal["CODE", "ID", "NO"]
 """배너 검색 타입"""
 
 HeadlessBannerKeywordType = Literal[
@@ -251,7 +251,7 @@ HeadlessBannerKeywordType = Literal[
     "BANNER_NO",
     "BANNER_ID",
     "BANNER_CODE",
-] | UnknownEnumValue
+]
 """헤드리스 배너 검색어 타입"""
 
 

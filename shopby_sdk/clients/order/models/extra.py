@@ -22,7 +22,7 @@ from shopby_sdk.clients.order.models.base import (
 #  추가 Enum 타입 정의
 # ============================================
 
-CartSearchDateType = Literal["REGISTER_YMDT", "UPDATE_YMDT"] | UnknownEnumValue
+CartSearchDateType = Literal["REGISTER_YMDT", "UPDATE_YMDT"]
 """장바구니 날짜 검색 조건"""
 
 DeliverySearchType = Literal[
@@ -30,7 +30,7 @@ DeliverySearchType = Literal[
     "DELIVERY_NO",
     "ORDER_NO",
     "MALL_PRODUCT_NO",
-] | UnknownEnumValue
+]
 """배송 조회 검색 유형 (배송번호, 주문번호, 상품번호)"""
 
 PreviousOrderSearchType = Literal[
@@ -41,10 +41,10 @@ PreviousOrderSearchType = Literal[
     "RECEIVER_NAME",
     "RECEIVER_CONTACT1",
     "MEMBER_NO",
-] | UnknownEnumValue
+]
 """이전주문 검색 타입"""
 
-RecurringPaymentSearchType = Literal["RECURRING_PAYMENT_NO"] | UnknownEnumValue
+RecurringPaymentSearchType = Literal["RECURRING_PAYMENT_NO"]
 """정기결제 검색 타입"""
 
 ShippingAddressType = Literal[
@@ -52,10 +52,10 @@ ShippingAddressType = Literal[
     "RECENT",
     "RECURRING_PAYMENT",
     "RECURRING_PAYMENT_PRESENT",
-] | UnknownEnumValue
+]
 """배송지 타입"""
 
-TaskMessageDateType = Literal["REGISTER", "UPDATE", "COMPLETE"] | UnknownEnumValue
+TaskMessageDateType = Literal["REGISTER", "UPDATE", "COMPLETE"]
 """업무메시지 기간 검색 타입"""
 
 TaskMessageTargetType = Literal["PARTNER", "SERVICE"] | UnknownEnumValue

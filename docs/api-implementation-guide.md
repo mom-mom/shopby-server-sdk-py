@@ -220,7 +220,7 @@ uv run --env-file .env.local python scripts/{script_name}.py <test_value>
   - 번호(No), 개수(Cnt), 순서(Order) 등 → `int`
   - 가격(Price), 금액(Amt), 비율(Rate) 등 → `float`
   - description과 example을 보고 판단
-- OpenAPI `type: string` + Enum → Python `Literal["A", "B"] | UnknownEnumValue` (아래 "응답 Enum 허용" 참고)
+- OpenAPI `type: string` + Enum → Python `Literal["A", "B"]` (응답 모델에 쓰이면 `| UnknownEnumValue`, 아래 "응답의 미정의 enum 값 허용" 참고)
 - OpenAPI `type: array` → Python `list[...]`
 - OpenAPI `nullable` → Python `| None`
 - **Datetime/Date 필드**: Shopby API는 timezone 명시가 없으면 KST 사용
@@ -287,11 +287,12 @@ async def get_orders(
 - 타입 검사로 오타 방지
 - API 스펙 변경 시 한 곳만 수정
 
-#### ⭐ 응답 Enum 허용 — `Literal[...] | UnknownEnumValue` (중요!)
+#### ⭐ 응답의 미정의 enum 값 허용 — `Literal[...] | UnknownEnumValue` (중요!)
 
-샵바이는 기존 enum 필드에 값을 예고 없이 추가한다. `Literal[...]` 만으로 선언하면 **값 하나 때문에
-응답 전체가 ValidationError** 로 떨어진다(v1.2.1 `SOLD_OUT`/`SOLDOUT` 사고). 그래서 models 의 모든
-문자열 enum 은 `UnknownEnumValue` 를 붙여 선언한다.
+샵바이는 기존 enum 필드에 값을 예고 없이 추가한다. 응답 모델을 `Literal[...]` 만으로 선언하면 **값 하나
+때문에 응답 전체가 ValidationError** 로 떨어진다(v1.2.1 `SOLD_OUT`/`SOLDOUT` 사고). 그래서 응답 모델에
+쓰이는 문자열 enum 은 `UnknownEnumValue` 를 붙여 선언한다. **요청 전용 DTO · 쿼리 파라미터 타입은 `Literal`
+그대로** 둔다.
 
 ```python
 from shopby_sdk.base.open_enum import UnknownEnumValue
@@ -303,10 +304,12 @@ class Foo(BaseDto):
     status: Literal["A", "B"] | UnknownEnumValue | None = Field(None, description="...")
 ```
 
-- 선언된 값은 그냥 `str`, 미선언 값만 `UnknownEnumValue`(`str` 하위 클래스)로 들어온다.
-- 처음 보는 값은 프로세스당 한 번 `shopby_sdk.base.open_enum` 로거에 WARNING → 값 추가 신호.
+- 정의된 값은 그냥 `str`, 미정의 값만 `UnknownEnumValue`(`str` 하위 클래스)로 들어온다.
+- 미정의 값 허용은 **응답 파싱 경로(`handle_resp` 가 넘기는 `RESPONSE_CONTEXT`)에서만** 동작한다. 요청 · 응답이
+  공유하는 타입에 붙어 있어도, 요청 DTO 를 만들거나 검증할 때는 오타가 지금처럼 오류다. 그래서 공유 타입을
+  요청용 · 응답용으로 나눌 필요는 없다.
+- 미정의 값은 프로세스당 한 번 `shopby_sdk.base.open_enum` 로거에 WARNING → 값 추가 신호.
 - 스펙 enum 이 실응답과 다를 수 있다(예: 옵션 saleType 스펙 `SOLD_OUT`, 실응답 `SOLDOUT`). 가능하면 실응답으로 확인한다.
-- client.py 메서드 시그니처의 인라인 `Literal` (요청 전용)은 그대로 둔다.
 
 #### ⭐ Comma-Separated 파라미터 처리 (중요!)
 

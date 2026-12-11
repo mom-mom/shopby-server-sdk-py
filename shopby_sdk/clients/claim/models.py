@@ -52,13 +52,13 @@ RefundType = Literal[
 ReturnWayType = Literal["SELLER_COLLECT", "BUYER_DIRECT_RETURN"] | UnknownEnumValue
 """반품수거 방법 (SELLER_COLLECT: 판매자수거요청, BUYER_DIRECT_RETURN: 구매자직접반품)"""
 
-AdditionalPayType = Literal["CASH", "ACCUMULATION", "NAVER_PAY"] | UnknownEnumValue
+AdditionalPayType = Literal["CASH", "ACCUMULATION", "NAVER_PAY"]
 """추가결제 방법 (CASH: 무통장입금, ACCUMULATION: 적립금 전액 사용, NAVER_PAY: 네이버페이 주문형)"""
 
-ClaimSearchType = Literal["ALL", "CLAIM_NO", "ORDER_NO", "MEMBER_NO"] | UnknownEnumValue
+ClaimSearchType = Literal["ALL", "CLAIM_NO", "ORDER_NO", "MEMBER_NO"]
 """클레임 검색 타입"""
 
-ClaimSearchDateType = Literal["APPLY_YMDT", "COMPLETE_YMDT"] | UnknownEnumValue
+ClaimSearchDateType = Literal["APPLY_YMDT", "COMPLETE_YMDT"]
 """클레임 검색일자 타입 (APPLY_YMDT: 클레임일자, COMPLETE_YMDT: 클레임완료일자)"""
 
 ClaimStatusType = Literal[

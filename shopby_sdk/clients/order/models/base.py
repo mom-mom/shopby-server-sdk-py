@@ -27,7 +27,7 @@ OrderRequestType = Literal[
     "RETURN_PROCESSING",
     "EXCHANGE_WAITING",
     "EXCHANGE_PROCESSING",
-] | UnknownEnumValue
+]
 """주문상태 타입 (Request용)"""
 
 SearchDateType = Literal[
@@ -39,10 +39,10 @@ SearchDateType = Literal[
     "DELIVERY_DONE",
     "BUY_CONFIRM",
     "STATUS_CHANGE",
-] | UnknownEnumValue
+]
 """조회 주문일시 유형"""
 
-SearchType = Literal["ALL", "ORDER_NO", "MALL_PRODUCT_NO"] | UnknownEnumValue
+SearchType = Literal["ALL", "ORDER_NO", "MALL_PRODUCT_NO"]
 """검색 유형"""
 
 ShippingAreaType = Literal["PARTNER_SHIPPING_AREA", "MALL_SHIPPING_AREA"] | UnknownEnumValue

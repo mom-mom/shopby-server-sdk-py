@@ -19,7 +19,7 @@ MemberSearchType = Literal[
     "MOBILE",
     "NAME",
     "NICKNAME",
-] | UnknownEnumValue
+]
 """회원 검색 유형"""
 
 MemberStatus = Literal[
@@ -217,13 +217,13 @@ class MembersListResponse(BaseDto):
 JoinConfigItemStatus = Literal["USED", "NOT_USED", "REQUIRED"] | UnknownEnumValue
 """회원가입 항목 설정 상태 (USED: 사용, NOT_USED: 미사용, REQUIRED: 필수)"""
 
-PendingProviderAction = Literal["ADD", "REMOVE"] | UnknownEnumValue
+PendingProviderAction = Literal["ADD", "REMOVE"]
 """간편회원 로그인 일시중지 프로바이더 추가/제거 액션"""
 
-ProhibitStatus = Literal["PAUSED", "BLOCKED"] | UnknownEnumValue
+ProhibitStatus = Literal["PAUSED", "BLOCKED"]
 """회원 이용정지 시 변경할 상태 (PAUSED: 일시정지, BLOCKED: 영구정지)"""
 
-NotificationType = Literal["KAKAO", "SMS", "EMAIL", "ALL"] | UnknownEnumValue
+NotificationType = Literal["KAKAO", "SMS", "EMAIL", "ALL"]
 """회원 이용정지 알림 종류"""
 
 JoinTermsAgreementType = Literal[
@@ -243,7 +243,7 @@ JoinTermsAgreementType = Literal[
     "ORDER_INFO_AGREE",
     "CLEARANCE_INFO_COLLECTION_AND_USE",
     "TRANSFER_AGREE",
-] | UnknownEnumValue
+]
 """선택동의항목 타입"""
 
 

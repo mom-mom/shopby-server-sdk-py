@@ -40,11 +40,11 @@ SellerTaxationType = Literal[
 """과세 형태 - NORMAL: 일반과세자, SIMPLE: 간이과세자, VAT_FREE: 부가세 면세사업자,
 CORPORATION: 법인사업자, FREE_CORPORATION: 면세법인사업자, ETC: 기타"""
 
-ContractStatusUpdateType = Literal["APPROVAL", "DISAPPROVAL", "SUSPEND", "UNSUSPEND"] | UnknownEnumValue
+ContractStatusUpdateType = Literal["APPROVAL", "DISAPPROVAL", "SUSPEND", "UNSUSPEND"]
 """계약 상태 변경 - APPROVAL: 계약 동의, DISAPPROVAL: 계약 반려,
 SUSPEND: 계약 일시정지, UNSUSPEND: 계약 일시정지 해제"""
 
-ContractType = Literal["ELECTRONIC", "HANDWRITING"] | UnknownEnumValue
+ContractType = Literal["ELECTRONIC", "HANDWRITING"]
 """거래 유형 - ELECTRONIC: 전자계약, HANDWRITING: 수기계약"""
 
 AdminStatus = Literal[
@@ -132,7 +132,7 @@ BankCode = Literal[
     "UFJ",
     "SMBC",
     "RESONA",
-] | UnknownEnumValue
+]
 """은행 코드"""
 
 ProductAuthorityType = Literal[

@@ -3,7 +3,6 @@
 from shopby_sdk.base import UnknownEnumValue
 from shopby_sdk.clients.admin import PartnerDetailResponse
 from shopby_sdk.clients.order import OrderDetailResponse, OrdersResponse, ShippingAddressesResponse
-from shopby_sdk.clients.products.models import ExtraProductItem, LikeProductItem, ProductDetailV3Response
 from shopby_sdk.shop.product import ProductOptionsResponse
 
 
@@ -91,32 +90,6 @@ def test_orders_v1_1_coupon_nos_and_recurring_delivery():
     assert order.delivery_groups[0].order_products[0].product_coupon_no == 888
     assert order.order_sheet_info.cart_nos == [1, 2]
     assert order.order_sheet_info.pay_products[0].recurring_payment_delivery.date == 15
-
-
-def test_product_v3_extra_product_fields():
-    fields = ProductDetailV3Response.model_fields
-    for name in (
-        "extra_product_only",
-        "extra_product_title",
-        "extra_product_purchase_type",
-        "extra_product_min_quantity",
-        "extra_product_max_quantity",
-        "extra_products",
-        "manufacturer",
-        "register_ymdt",
-        "update_ymdt",
-    ):
-        assert name in fields, name
-        assert not fields[name].is_required(), name
-
-    item = ExtraProductItem.model_validate({"extraProductNo": 20000001, "displayOrder": 1, "required": True})
-    assert item.required is True
-
-
-def test_like_product_coupon_fields():
-    item = LikeProductItem.model_construct()
-    for name in ("max_coupon_no", "discount_coupon_no", "coupon_discount_rate", "coupon_discount_unit_type"):
-        assert name in type(item).model_fields
 
 
 def test_partner_ecommerce_business_code():

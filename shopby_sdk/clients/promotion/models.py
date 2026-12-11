@@ -86,19 +86,19 @@ PayType = Literal[
 """결제수단"""
 
 # 검색 파라미터용 Literal
-CouponSearchDateType = Literal["REGISTER_YMD", "ISSUE_START_YMD", "ISSUE_END_YMD", "UPDATE_YMD", "USE_END_YMD"] | UnknownEnumValue
+CouponSearchDateType = Literal["REGISTER_YMD", "ISSUE_START_YMD", "ISSUE_END_YMD", "UPDATE_YMD", "USE_END_YMD"]
 """쿠폰 검색 날짜 타입"""
 
-CouponSearchKeywordType = Literal["ALL", "COUPON_NAME", "COUPON_NO", "REGISTER_ADMIN"] | UnknownEnumValue
+CouponSearchKeywordType = Literal["ALL", "COUPON_NAME", "COUPON_NO", "REGISTER_ADMIN"]
 """쿠폰 검색어 타입"""
 
-CouponIssueSearchDateType = Literal["ISSUE_START_YMD", "ISSUE_END_YMD", "ISSUE_YMD", "USE_END_YMD"] | UnknownEnumValue
+CouponIssueSearchDateType = Literal["ISSUE_START_YMD", "ISSUE_END_YMD", "ISSUE_YMD", "USE_END_YMD"]
 """지급 쿠폰 검색 날짜 타입"""
 
-CouponUseSearchKeywordType = Literal["ORDER_NO", "COUPON_NO"] | UnknownEnumValue
+CouponUseSearchKeywordType = Literal["ORDER_NO", "COUPON_NO"]
 """사용 쿠폰 검색어 타입"""
 
-CouponUseSearchDateType = Literal["ISSUE_YMD", "USE_YMD"] | UnknownEnumValue
+CouponUseSearchDateType = Literal["ISSUE_YMD", "USE_YMD"]
 """사용 쿠폰 검색 날짜 타입"""
 
 

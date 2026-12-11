@@ -8,9 +8,8 @@ from pydantic import Field
 
 from shopby_sdk.base.dto import BaseDto
 from shopby_sdk.base.kst import KstDatetime
-from shopby_sdk.base.open_enum import UnknownEnumValue
 
-PopupPageType = Literal["MAIN", "CATEGORY", "EVENT", "PRODUCT"] | UnknownEnumValue
+PopupPageType = Literal["MAIN", "CATEGORY", "EVENT", "PRODUCT"]
 
 
 class PopupDisplayCategoryInfo(BaseDto):

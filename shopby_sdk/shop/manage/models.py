@@ -121,13 +121,13 @@ class BoardCategory(BaseDto):
     label: str | None = Field(None, description="카테고리 명")
 
 
-BoardDirection = Literal["ASC", "DESC", "RECOMMEND_COUNT", "READ_COUNT"] | UnknownEnumValue
+BoardDirection = Literal["ASC", "DESC", "RECOMMEND_COUNT", "READ_COUNT"]
 """게시글 정렬 방식."""
 
-PostSearchType = Literal["ALL", "TITLE", "CONTENT", "WRITER"] | UnknownEnumValue
+PostSearchType = Literal["ALL", "TITLE", "CONTENT", "WRITER"]
 """게시글 검색 유형."""
 
-RegisterType = Literal["MEMBER", "ADMIN", "GUEST"] | UnknownEnumValue
+RegisterType = Literal["MEMBER", "ADMIN", "GUEST"]
 """작성자/수정자 유형."""
 
 
@@ -374,8 +374,8 @@ class PostPreviewItem(BaseDto):
 # 1:1문의 설정(configurations) 응답은 공통 board 설정 스키마와 동일하며
 # 필드가 명확해 타입화한다.
 
-InquiryDisplayType = Literal["LIST", "GALLERY"] | UnknownEnumValue
-InquiryImageDisplayType = Literal["NOT_USED", "ATTACHMENT", "CONTENT"] | UnknownEnumValue
+InquiryDisplayType = Literal["LIST", "GALLERY"]
+InquiryImageDisplayType = Literal["NOT_USED", "ATTACHMENT", "CONTENT"]
 
 
 class InquiryConfigurationResponse(BaseDto):
@@ -406,7 +406,7 @@ class InquiryType(BaseDto):
     display_order: int | None = Field(None, description="노출 순서")
 
 
-InquiryTypeDirection = Literal["ADMIN", "CREATED_ASC", "CREATED_DESC"] | UnknownEnumValue
+InquiryTypeDirection = Literal["ADMIN", "CREATED_ASC", "CREATED_DESC"]
 """1:1 문의 유형 정렬 방식."""
 
 
@@ -489,7 +489,7 @@ TermsType = Literal[
 ] | UnknownEnumValue
 """몰 약관 타입."""
 
-CustomTermsCategoryType = Literal["MEMBER", "ORDER"] | UnknownEnumValue
+CustomTermsCategoryType = Literal["MEMBER", "ORDER"]
 """추가 약관 카테고리 유형."""
 
 

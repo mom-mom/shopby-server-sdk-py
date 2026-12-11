@@ -5,7 +5,6 @@ from typing import Any, Literal
 from pydantic import Field
 
 from shopby_sdk.base.dto import BaseDto
-from shopby_sdk.base.open_enum import UnknownEnumValue
 
 
 class PatchContentDetail(BaseDto):
@@ -30,9 +29,9 @@ class PatchUnitPriceInfo(BaseDto):
 class PatchImmediateDiscountInfo(BaseDto):
     """즉시 할인 정보"""
 
-    unit_type: Literal["AMOUNT", "PERCENT"] | UnknownEnumValue | None = Field(None, description="즉시 할인 단위")
+    unit_type: Literal["AMOUNT", "PERCENT"] | None = Field(None, description="즉시 할인 단위")
     amount: float | None = Field(None, description="즉시 할인 값")
-    period_yn: Literal["Y", "N"] | UnknownEnumValue | None = Field(None, description="즉시 할인 기간 여부")
+    period_yn: Literal["Y", "N"] | None = Field(None, description="즉시 할인 기간 여부")
     start_ymdt: str | None = Field(None, description="즉시 할인 시작 일시")
     end_ymdt: str | None = Field(None, description="즉시 할인 종료 일시")
 
@@ -40,14 +39,14 @@ class PatchImmediateDiscountInfo(BaseDto):
 class PatchAccumulationLimitInfo(BaseDto):
     """적립금 사용 한도율"""
 
-    unit_type: Literal["AMOUNT", "PERCENT"] | UnknownEnumValue | None = Field(None, description="적립금 사용 금액 단위")
+    unit_type: Literal["AMOUNT", "PERCENT"] | None = Field(None, description="적립금 사용 금액 단위")
     limit_value: float | None = Field(None, description="적립금 사용 양")
 
 
 class PatchCommissionInfo(BaseDto):
     """수수료 정보"""
 
-    type: Literal["PRODUCT", "CATEGORY", "PARTNER", "PURCHASE_PRICE"] | UnknownEnumValue | None = Field(
+    type: Literal["PRODUCT", "CATEGORY", "PARTNER", "PURCHASE_PRICE"] | None = Field(
         None, description="판매수수료 타입"
     )
     rate: float | None = Field(None, description="판매수수료")
@@ -63,15 +62,15 @@ class PatchPriceInfo(BaseDto):
     immediate_discount_info: PatchImmediateDiscountInfo | None = Field(None, description="즉시 할인 정보")
     unit_price_info: PatchUnitPriceInfo | None = Field(None, description="가격 단위 정보")
     accumulation_rate: float | None = Field(None, description="적립률(%)")
-    accumulation_use_yn: Literal["Y", "N"] | UnknownEnumValue | None = Field(None, description="적립금 사용 여부")
+    accumulation_use_yn: Literal["Y", "N"] | None = Field(None, description="적립금 사용 여부")
     accumulation_limit_info: PatchAccumulationLimitInfo | None = Field(None, description="적립금 사용 한도율")
-    surtax_type: Literal["DUTY", "DUTYFREE", "SMALL"] | UnknownEnumValue | None = Field(None, description="과세 적용 기준")
+    surtax_type: Literal["DUTY", "DUTYFREE", "SMALL"] | None = Field(None, description="과세 적용 기준")
 
 
 class PatchMaxBuyQuantityInfo(BaseDto):
     """최대구매수량 정보"""
 
-    type: Literal["PER_TIME", "PER_PERIOD", "PER_PERSON", "PER_DAY"] | UnknownEnumValue | None = Field(
+    type: Literal["PER_TIME", "PER_PERIOD", "PER_PERSON", "PER_DAY"] | None = Field(
         None, description="최대구매수량 유형"
     )
     max_buy_quantity: int | None = Field(None, description="최대구매수량 유형에 따른 최대구매수량")
@@ -89,7 +88,7 @@ class PatchPlatformDisplayInfo(BaseDto):
     """플랫폼 별 노출 설정"""
 
     is_all: bool | None = Field(None, description="전체 노출 여부")
-    any_values: list[Literal["PC", "MOBILE_WEB", "MOBILE"] | UnknownEnumValue] | None = Field(
+    any_values: list[Literal["PC", "MOBILE_WEB", "MOBILE"]] | None = Field(
         None, description="노출할 플랫폼 리스트"
     )
 
@@ -97,7 +96,7 @@ class PatchPlatformDisplayInfo(BaseDto):
 class PatchMemberDisplayInfo(BaseDto):
     """회원 등급/그룹 노출 설정 정보"""
 
-    check: Literal["NONE", "ANY", "ALL"] | UnknownEnumValue | None = Field(None, description="노출 설정")
+    check: Literal["NONE", "ANY", "ALL"] | None = Field(None, description="노출 설정")
     info: list[int] | None = Field(None, description="노출 설정할 회원 등급/그룹 번호 리스트")
 
 
@@ -119,7 +118,7 @@ class PatchProductImage(BaseDto):
     image_no: int | None = Field(None, description="이미지 번호 (신규 생성 시 0)")
     url: str | None = Field(None, description="이미지 URL")
     is_main: bool | None = Field(None, description="대표 이미지 여부")
-    url_type: Literal["IMAGE_URL", "VIDEO_URL"] | UnknownEnumValue | None = Field(None, description="url 타입")
+    url_type: Literal["IMAGE_URL", "VIDEO_URL"] | None = Field(None, description="url 타입")
     is_external: bool | None = Field(None, description="외부이미지 사용여부")
 
 
@@ -128,7 +127,7 @@ class PatchListImage(BaseDto):
 
     image_no: int | None = Field(None, description="리스트 이미지 번호 (신규 생성 시 0)")
     url: str | None = Field(None, description="리스트 이미지 URL")
-    url_type: Literal["IMAGE_URL", "VIDEO_URL"] | UnknownEnumValue | None = Field(None, description="url 타입")
+    url_type: Literal["IMAGE_URL", "VIDEO_URL"] | None = Field(None, description="url 타입")
     is_external: bool | None = Field(None, description="외부이미지 사용여부")
 
 
@@ -150,7 +149,7 @@ class PatchSalePeriod(BaseDto):
 class PatchSalePeriodInfo(BaseDto):
     """판매 기간 정보"""
 
-    sale_period_type: Literal["REGULAR", "PERIOD"] | UnknownEnumValue | None = Field(None, description="판매 기간 유형")
+    sale_period_type: Literal["REGULAR", "PERIOD"] | None = Field(None, description="판매 기간 유형")
     sale_period: PatchSalePeriod | None = Field(None, description="판매 기간")
 
 
@@ -158,7 +157,7 @@ class PatchPlaceOriginInfo(BaseDto):
     """원산지 정보"""
 
     place_origin_seq: int | None = Field(None, description="원산지 번호")
-    place_origins_yn: Literal["Y", "N"] | UnknownEnumValue | None = Field(None, description="원산지 직접 입력 사용 유무")
+    place_origins_yn: Literal["Y", "N"] | None = Field(None, description="원산지 직접 입력 사용 유무")
     place_origin: str | None = Field(None, description="원산지 직접 입력인 경우, 원산지 입력")
 
 
@@ -174,7 +173,7 @@ class PatchProductGuide(BaseDto):
     """상품 안내 정보"""
 
     template_no: int | None = Field(None, description="상품 안내 정보 - 템플릿 번호")
-    type: Literal["DELIVERY", "AFTER_SERVICE", "REFUND", "EXCHANGE", "DELEGATION_BY_LIQUOR"] | UnknownEnumValue | None = Field(
+    type: Literal["DELIVERY", "AFTER_SERVICE", "REFUND", "EXCHANGE", "DELEGATION_BY_LIQUOR"] | None = Field(
         None, description="상품 안내 정보 - 템플릿 유형"
     )
     content: str | None = Field(None, description="상품 안내 정보 - 직접 입력하는 경우에만 입력")
@@ -198,7 +197,7 @@ class PatchRefundableInfo(BaseDto):
     """환불 정보"""
 
     refundable: bool | None = Field(None, description="환불 가능 여부")
-    non_refund_types: list[Literal["RETURN", "EXCHANGE"] | UnknownEnumValue] | None = Field(
+    non_refund_types: list[Literal["RETURN", "EXCHANGE"]] | None = Field(
         None, description="환불 불가인 경우, 불가능 항목"
     )
 
@@ -220,7 +219,7 @@ class PatchBrandNameInfo(BaseDto):
 class PatchBrandInfo(BaseDto):
     """브랜드 정보"""
 
-    input_type: Literal["NO", "NAME"] | UnknownEnumValue | None = Field(None, description="브랜드 입력 유형")
+    input_type: Literal["NO", "NAME"] | None = Field(None, description="브랜드 입력 유형")
     brand_no_info: PatchBrandNoInfo | None = Field(None, description="브랜드 번호 정보")
     brand_name_info: PatchBrandNameInfo | None = Field(None, description="브랜드명 정보")
 
@@ -254,7 +253,7 @@ class PatchCustomerDemand(BaseDto):
 
     customer_demand_no: int | None = Field(None, description="작성형 옵션 번호 (신규 생성 0)")
     content: str | None = Field(None, description="작성형 옵션 텍스트 내용")
-    target_type: Literal["OPTION", "PRODUCT", "AMOUNT"] | UnknownEnumValue | None = Field(None, description="작성형 옵션 매칭 유형")
+    target_type: Literal["OPTION", "PRODUCT", "AMOUNT"] | None = Field(None, description="작성형 옵션 매칭 유형")
     required: bool | None = Field(None, description="작성형 옵션 입력 필수 여부")
     usable: bool | None = Field(None, description="작성형 옵션 사용 여부")
 
@@ -263,7 +262,7 @@ class PatchOptionInfo(BaseDto):
     """옵션 설정"""
 
     options: list[PatchOption] | None = Field(None, description="옵션 목록")
-    option_select_type: Literal["MULTI", "FLAT"] | UnknownEnumValue | None = Field(None, description="옵션 노출 유형")
+    option_select_type: Literal["MULTI", "FLAT"] | None = Field(None, description="옵션 노출 유형")
     customer_demands: list[PatchCustomerDemand] | None = Field(None, description="구매자 작성형 옵션")
     sets: list[dict[str, Any]] | None = Field(None, description="세트 옵션")
 
@@ -272,7 +271,7 @@ class PatchDeliveryInfo(BaseDto):
     """배송 관련 설정"""
 
     uses_delivery: bool | None = Field(None, description="배송 여부")
-    shipping_area_type: Literal["PARTNER_SHIPPING_AREA", "MALL_SHIPPING_AREA"] | UnknownEnumValue | None = Field(
+    shipping_area_type: Literal["PARTNER_SHIPPING_AREA", "MALL_SHIPPING_AREA"] | None = Field(
         None, description="출고유형"
     )
     shipping_area_partner_no: int | None = Field(None, description="출고지 파트너 번호")
@@ -330,14 +329,14 @@ class PatchExtraJson(BaseDto):
     naver_display_yn: str | None = Field(None, description="네이버 쇼핑 EP - 노출 여부")
     serial_number: str | None = Field(None, description="제품 일련번호")
     naver_pay_limit_yn: str | None = Field(None, description="네이버 페이 결제 제한 여부")
-    naver_product_status: Literal["NEW", "USED", "REFURB", "DISPLAY", "RETURN", "SCRATCH"] | UnknownEnumValue | None = Field(
+    naver_product_status: Literal["NEW", "USED", "REFURB", "DISPLAY", "RETURN", "SCRATCH"] | None = Field(
         None, description="네이버 쇼핑 EP - 상품 상태"
     )
     naver_category_id: str | None = Field(None, description="네이버 쇼핑 EP - 카테고리 ID")
     manufacture_name: str | None = Field(None, description="제조사명")
     naver_product_flag: Literal[
         "WHOLESALE", "RENTAL", "LENT", "INSTALLMENT", "RESERVATION_SALE", "SUBSTITUTION", "RESERVATION_BUY"
-    ] | UnknownEnumValue | None = Field(None, description="네이버 쇼핑 EP - 상품 판매 종류")
+    ] | None = Field(None, description="네이버 쇼핑 EP - 상품 판매 종류")
     naver_extra: str | None = Field(None, description="네이버 쇼핑 EP 기타 정보")
     product_model_name: str | None = Field(None, description="제품모델명")
     price_compare_page_id: str | None = Field(None, description="네이버 쇼핑 EP - 가격 비교 페이지 ID")
@@ -347,8 +346,8 @@ class PatchExtraJson(BaseDto):
 class PatchRelatedProductInfo(BaseDto):
     """관련 상품 정보"""
 
-    config_type: Literal["DISPLAY_CATEGORY", "SELECTED"] | UnknownEnumValue | None = Field(None, description="관련 상품 설정")
-    sort_criterion: Literal["LATEST_REGISTER_DATE", "SALES_COUNT", "REVIEW_COUNT", "CUSTOM_ORDER"] | UnknownEnumValue | None = Field(
+    config_type: Literal["DISPLAY_CATEGORY", "SELECTED"] | None = Field(None, description="관련 상품 설정")
+    sort_criterion: Literal["LATEST_REGISTER_DATE", "SALES_COUNT", "REVIEW_COUNT", "CUSTOM_ORDER"] | None = Field(
         None, description="관련 상품 진열 순서"
     )
     product_nos: list[int] | None = Field(None, description="상품 번호 리스트")
@@ -364,9 +363,9 @@ class PatchProductV2Request(BaseDto):
     """
 
     # 기본 정보
-    group_type: Literal["DELIVERY", "SERVICE"] | UnknownEnumValue | None = Field(None, description="상품군")
-    class_type: Literal["DEFAULT", "EVENT", "OFFLINE", "RENTAL"] | UnknownEnumValue | None = Field(None, description="상품분류")
-    sale_method_type: Literal["PURCHASE", "CONSIGNMENT"] | UnknownEnumValue | None = Field(None, description="판매방식")
+    group_type: Literal["DELIVERY", "SERVICE"] | None = Field(None, description="상품군")
+    class_type: Literal["DEFAULT", "EVENT", "OFFLINE", "RENTAL"] | None = Field(None, description="상품분류")
+    sale_method_type: Literal["PURCHASE", "CONSIGNMENT"] | None = Field(None, description="판매방식")
     standard_category_no: int | None = Field(None, description="표준 카테고리")
     display_category_nos: list[int] | None = Field(None, description="전시 카테고리 리스트")
     representative_display_category_no: int | None = Field(None, description="대표 전시 카테고리")
@@ -432,7 +431,7 @@ class PatchProductV2Request(BaseDto):
     brand: PatchBrandInfo | None = Field(None, description="브랜드 정보")
 
     # 옵션
-    option_type: Literal["COMBINATION", "NONE", "REQUIRED"] | UnknownEnumValue | None = Field(None, description="옵션 유형")
+    option_type: Literal["COMBINATION", "NONE", "REQUIRED"] | None = Field(None, description="옵션 유형")
     option: PatchOptionInfo | None = Field(None, description="옵션 설정")
 
     # 배송
@@ -455,4 +454,4 @@ class PatchProductV2Request(BaseDto):
 
     # 기타
     extra_info: str | None = Field(None, description="추가 정보")
-    url_shortening_yn: Literal["Y", "N"] | UnknownEnumValue | None = Field(None, description="단축URL 사용여부")
+    url_shortening_yn: Literal["Y", "N"] | None = Field(None, description="단축URL 사용여부")

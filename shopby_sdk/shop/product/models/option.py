@@ -18,8 +18,9 @@ OptionSaleType = Literal["AVAILABLE", "SOLDOUT", "UNAVAILABLE"] | UnknownEnumVal
 
 품절은 언더스코어 없는 `SOLDOUT` 이다 — 실응답으로 확인했다
 (`GET /products/135945103/options` → `flatOptions[].saleType == "SOLDOUT"`).
-`SOLD_OUT` 으로 두면 품절 옵션이 하나라도 있는 상품에서 응답 전체가 ValidationError 로
-떨어져, 호출부는 "옵션 조회 실패" 와 구분할 수 없게 된다.
+v1.2.1 이전에는 `SOLD_OUT` 으로 선언된 엄격한 `Literal` 이라, 품절 옵션이 하나라도 있는 상품은
+응답 전체가 ValidationError 로 떨어졌다. 지금은 미정의 값도 `UnknownEnumValue` 로 받지만,
+품절 판정이 정확하려면 실제 값 `SOLDOUT` 이 정의돼 있어야 한다.
 """
 OptionSelectType = Literal["MULTI", "FLAT"] | UnknownEnumValue
 OptionType = Literal["STANDARD", "COMBINATION", "DEFAULT", "MAPPING", "REQUIRED"] | UnknownEnumValue
