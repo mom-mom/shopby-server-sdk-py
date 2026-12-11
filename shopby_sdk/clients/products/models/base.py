@@ -6,6 +6,7 @@ from pydantic import Field
 
 from shopby_sdk.base.dto import BaseDto
 from shopby_sdk.base.kst import KstDate, KstDatetime
+from shopby_sdk.base.open_enum import UnknownEnumValue
 
 
 class PlatformDisplayInfo(BaseDto):
@@ -29,7 +30,7 @@ class PromotionTextInfo(BaseDto):
 class SalePeriodInfo(BaseDto):
     """판매기간 정보"""
 
-    period_type: Literal["REGULAR", "PERIOD"] = Field(..., description="판매기간설정")
+    period_type: Literal["REGULAR", "PERIOD"] | UnknownEnumValue = Field(..., description="판매기간설정")
     start_ymdt: KstDatetime = Field(..., description="판매 시작 시간")
     end_ymdt: KstDatetime = Field(..., description="판매 종료 시간")
 
@@ -37,7 +38,7 @@ class SalePeriodInfo(BaseDto):
 class ImmediateDiscountInfo(BaseDto):
     """즉시할인 정보"""
 
-    unit_type: Literal["AMOUNT", "PERCENT"] = Field(..., description="즉시할인 단위")
+    unit_type: Literal["AMOUNT", "PERCENT"] | UnknownEnumValue = Field(..., description="즉시할인 단위")
     amount: float = Field(..., description="즉시할인 양")
     period_yn: str = Field(..., description="즉시할인 기간설정 여부")
     start_ymdt: KstDatetime | None = Field(None, description="즉시할인 시작 시간")
@@ -47,7 +48,7 @@ class ImmediateDiscountInfo(BaseDto):
 class CommissionInfo(BaseDto):
     """판매수수료 정보"""
 
-    type: Literal["PRODUCT", "CATEGORY", "PARTNER", "PURCHASE_PRICE"] = Field(..., description="판매수수료타입")
+    type: Literal["PRODUCT", "CATEGORY", "PARTNER", "PURCHASE_PRICE"] | UnknownEnumValue = Field(..., description="판매수수료타입")
     rate: float = Field(..., description="수수료율")
 
 

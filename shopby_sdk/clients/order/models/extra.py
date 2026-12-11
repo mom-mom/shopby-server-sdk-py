@@ -11,6 +11,7 @@ from pydantic import Field
 
 from shopby_sdk.base.dto import BaseDto
 from shopby_sdk.base.kst import KstDatetime
+from shopby_sdk.base.open_enum import UnknownEnumValue
 from shopby_sdk.clients.order.models.base import (
     OrderStatusType,
     PlatformType,
@@ -57,7 +58,7 @@ ShippingAddressType = Literal[
 TaskMessageDateType = Literal["REGISTER", "UPDATE", "COMPLETE"]
 """업무메시지 기간 검색 타입"""
 
-TaskMessageTargetType = Literal["PARTNER", "SERVICE"]
+TaskMessageTargetType = Literal["PARTNER", "SERVICE"] | UnknownEnumValue
 """업무메시지 담당자 타입"""
 
 PgType = Literal[
@@ -93,7 +94,7 @@ PgType = Literal[
     "APP_CARD",
     "TOSS_EASY_PAY",
     "VERITRANS",
-]
+] | UnknownEnumValue
 """PG 구분"""
 
 
@@ -675,7 +676,9 @@ class ShippingAddressItem(BaseDto):
     receiver_city: str | None = Field(None, description="도시")
     country_cd: str | None = Field(None, description="국가코드")
     customs_id_number: str | None = Field(None, description="개인고유통관부호")
-    shipping_etc_info: str | None = Field(None, description="해외배송지 기타정보")
+    shipping_etc_info: ShippingEtcInfo | str | None = Field(
+        None, description="해외배송지 기타정보 (스펙은 string 이지만 실응답은 객체 — 둘 다 허용)"
+    )
     last_use_ymdt: KstDatetime | None = Field(None, description="배송지 마지막 사용일")
     register_ymdt: KstDatetime | None = Field(None, description="배송지 등록일")
 

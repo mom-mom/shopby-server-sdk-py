@@ -6,6 +6,7 @@ from pydantic import Field
 
 from shopby_sdk.base.dto import BaseDto
 from shopby_sdk.base.kst import KstDatetime
+from shopby_sdk.base.open_enum import UnknownEnumValue
 
 
 # ------------------------------------
@@ -57,9 +58,9 @@ class MemberDisplayInfo(BaseDto):
 class PlatformDisplay(BaseDto):
     """플랫폼별 노출 설정"""
 
-    display_mobile_yn: Literal["Y", "N"] | None = Field(None, description="모바일앱 노출 여부")
-    display_pc_yn: Literal["Y", "N"] | None = Field(None, description="PC 노출 여부")
-    display_mobile_web_yn: Literal["Y", "N"] | None = Field(None, description="모바일웹 노출 여부")
+    display_mobile_yn: Literal["Y", "N"] | UnknownEnumValue | None = Field(None, description="모바일앱 노출 여부")
+    display_pc_yn: Literal["Y", "N"] | UnknownEnumValue | None = Field(None, description="PC 노출 여부")
+    display_mobile_web_yn: Literal["Y", "N"] | UnknownEnumValue | None = Field(None, description="모바일웹 노출 여부")
 
 
 class PcImageDetail(BaseDto):
@@ -81,7 +82,7 @@ class DisplayCategoryMapping(BaseDto):
 
     display_category_no: int = Field(..., description="전시 카테고리 번호")
     display_category_full_name: str | None = Field(None, description="전시 카테고리명")
-    display_yn: Literal["Y", "N"] | None = Field(None, description="전시 여부")
+    display_yn: Literal["Y", "N"] | UnknownEnumValue | None = Field(None, description="전시 여부")
 
 
 class EventCoupon(BaseDto):
@@ -95,7 +96,7 @@ class MallProduct(BaseDto):
     """기획전 섹션 상품"""
 
     mall_product_no: int = Field(..., description="상품번호")
-    display_yn: Literal["Y", "N"] | None = Field(None, description="상품 노출 여부")
+    display_yn: Literal["Y", "N"] | UnknownEnumValue | None = Field(None, description="상품 노출 여부")
     display_order: int | None = Field(None, description="상품 노출 순서")
 
 
@@ -115,7 +116,7 @@ class EventSection(BaseDto):
     num_products_displayed_per_row_mobile: int | None = Field(None, description="모바일 상품 노출 수")
     event_section_value: EventSectionValue | None = Field(None, description="섹션 값")
     event_section_order: int | None = Field(None, description="섹션 노출 순서")
-    allow_duplicate_product_yn: Literal["Y", "N"] | None = Field(None, description="중복 상품 허용 여부")
+    allow_duplicate_product_yn: Literal["Y", "N"] | UnknownEnumValue | None = Field(None, description="중복 상품 허용 여부")
 
 
 class EventDetailResponse(BaseDto):
@@ -127,16 +128,16 @@ class EventDetailResponse(BaseDto):
 
     event_no: int = Field(..., description="기획전 번호")
     mall_no: int = Field(..., description="몰번호")
-    event_type: Literal["GENERAL", "EXTERNAL"] = Field(..., description="기획전 유형")
+    event_type: Literal["GENERAL", "EXTERNAL"] | UnknownEnumValue = Field(..., description="기획전 유형")
     event_name: str | None = Field(None, description="기획전 이름")
     event_id: str | None = Field(None, description="기획전 ID")
-    event_url_type: Literal["EVENT_NUMBER", "DIRECT"] | None = Field(None, description="기획전 상세 URL 타입")
+    event_url_type: Literal["EVENT_NUMBER", "DIRECT"] | UnknownEnumValue | None = Field(None, description="기획전 상세 URL 타입")
     event_url: str | None = Field(None, description="기획전 상세 URL")
-    event_yn: Literal["Y", "N"] = Field(..., description="이벤트 여부")
+    event_yn: Literal["Y", "N"] | UnknownEnumValue = Field(..., description="이벤트 여부")
     event_display_period: EventDisplayPeriod | None = Field(None, description="전시기간 설정")
     main_pc_image_url: str | None = Field(None, description="PC 대표 이미지")
     main_mobile_image_url: str | None = Field(None, description="모바일 대표 이미지")
-    coupon_yn: Literal["Y", "N"] | None = Field(None, description="쿠폰 사용여부")
+    coupon_yn: Literal["Y", "N"] | UnknownEnumValue | None = Field(None, description="쿠폰 사용여부")
     admin_no: int | None = Field(None, description="담당자 번호")
     register_ymdt: KstDatetime | None = Field(None, description="등록일")
     event_common_coupon_image: EventCommonCouponImage | None = Field(None, description="공통 쿠폰 이미지")
@@ -161,13 +162,13 @@ class EventDetailResponse(BaseDto):
 #  공통 Literal 별칭
 # ------------------------------------
 
-YnType = Literal["Y", "N"]
+YnType = Literal["Y", "N"] | UnknownEnumValue
 """Y/N 플래그"""
 
-ReviewDisplayStatusType = Literal["DISPLAY", "BLIND", "DELETE"]
+ReviewDisplayStatusType = Literal["DISPLAY", "BLIND", "DELETE"] | UnknownEnumValue
 """상품평 전시 상태 (DISPLAY: 전시중, BLIND: 전시안함, DELETE: 삭제)"""
 
-InquiryDisplayStatusType = Literal["DISPLAY", "BLIND"]
+InquiryDisplayStatusType = Literal["DISPLAY", "BLIND"] | UnknownEnumValue
 """상품문의 전시 상태 (DISPLAY: 전시중, BLIND: 전시안함)"""
 
 InquiryType = Literal[
@@ -178,7 +179,7 @@ InquiryType = Literal[
     "EXCHANGE",
     "REFUND",
     "OTHER",
-]
+] | UnknownEnumValue
 """상품문의 유형"""
 
 PlatformType = Literal[
@@ -188,7 +189,7 @@ PlatformType = Literal[
     "RESPONSIVE",
     "COMMON",
     "ALL",
-]
+] | UnknownEnumValue
 """플랫폼 타입"""
 
 ProviderType = Literal[
@@ -203,25 +204,25 @@ ProviderType = Literal[
     "LINE",
     "NCPSTORE",
     "KAKAO_SYNC",
-]
+] | UnknownEnumValue
 """간편가입 공급 타입"""
 
-MemberStatusType = Literal["WAITING", "ACTIVE", "FREEZE", "DORMANT", "PAUSED"]
+MemberStatusType = Literal["WAITING", "ACTIVE", "FREEZE", "DORMANT", "PAUSED"] | UnknownEnumValue
 """회원 상태"""
 
-MemberType = Literal["MALL", "PAYCO", "SYNC_ID", "OPEN_ID"]
+MemberType = Literal["MALL", "PAYCO", "SYNC_ID", "OPEN_ID"] | UnknownEnumValue
 """회원 종류"""
 
-BannerLandingUrlType = Literal["GENERAL", "IMAGE_MAP", "EVENT"]
+BannerLandingUrlType = Literal["GENERAL", "IMAGE_MAP", "EVENT"] | UnknownEnumValue
 """배너 랜딩 URL 타입"""
 
-BannerBrowserTargetType = Literal["CURRENT", "NEW", "REF_URL"]
+BannerBrowserTargetType = Literal["CURRENT", "NEW", "REF_URL"] | UnknownEnumValue
 """배너 랜딩 페이지 브라우저 타겟"""
 
-BannerDisplayPeriodType = Literal["REGULAR", "PERIOD"]
+BannerDisplayPeriodType = Literal["REGULAR", "PERIOD"] | UnknownEnumValue
 """배너 전시 기간 타입"""
 
-AccountDisplayType = Literal["SEQUENTIAL", "RANDOM"]
+AccountDisplayType = Literal["SEQUENTIAL", "RANDOM"] | UnknownEnumValue
 """구좌 노출 방식"""
 
 EventSearchDateType = Literal["REGISTER_YMDT", "DISPLAY_YMDT"]
@@ -622,7 +623,7 @@ class EventListItem(BaseDto):
     event_no: int = Field(..., description="기획전 번호")
     mall_no: int | None = Field(None, description="몰번호")
     mall_name: str | None = Field(None, description="몰이름")
-    event_type: Literal["GENERAL", "EXTERNAL"] | None = Field(None, description="기획전 유형")
+    event_type: Literal["GENERAL", "EXTERNAL"] | UnknownEnumValue | None = Field(None, description="기획전 유형")
     event_name: str | None = Field(None, description="기획전 이름")
     event_id: str | None = Field(None, description="기획전 Id")
     event_url: str | None = Field(None, description="기획전 Url")

@@ -6,6 +6,7 @@ from pydantic import Field
 
 from shopby_sdk.base.dto import BaseDto
 from shopby_sdk.base.kst import KstDate, KstDatetime
+from shopby_sdk.base.open_enum import UnknownEnumValue
 
 
 class V1RefundableInfo(BaseDto):
@@ -18,7 +19,7 @@ class V1RefundableInfo(BaseDto):
 class V1AccumulationLimitInfo(BaseDto):
     """적립금 사용 한도 (V1)"""
 
-    unit_type: Literal["AMOUNT", "PERCENT"] | None = Field(None, description="적립금 단위")
+    unit_type: Literal["AMOUNT", "PERCENT"] | UnknownEnumValue | None = Field(None, description="적립금 단위")
     limit_value: float | None = Field(None, description="적립금 제한값")
 
 
@@ -147,7 +148,7 @@ class V1MallProduct(BaseDto):
     max_buy_period_cnt: int = Field(..., description="최대 구매 기간 수량")
     immediate_discount_apply_price: float = Field(..., description="즉시할인 적용가")
     immediate_discount_value: float = Field(..., description="즉시할인 값")
-    immediate_discount_unit_type: Literal["WON", "RATE"] = Field(..., description="즉시할인 단위")
+    immediate_discount_unit_type: Literal["WON", "RATE"] | UnknownEnumValue = Field(..., description="즉시할인 단위")
     immediate_discount_period_yn: str = Field(..., description="즉시할인 기간설정 여부")
     immediate_discount_start_ymdt: KstDatetime | None = Field(None, description="즉시할인 시작일")
     immediate_discount_end_ymdt: KstDatetime | None = Field(None, description="즉시할인 종료일")

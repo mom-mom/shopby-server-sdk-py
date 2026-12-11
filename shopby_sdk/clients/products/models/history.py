@@ -6,6 +6,7 @@ from pydantic import Field
 
 from shopby_sdk.base.dto import BaseDto
 from shopby_sdk.base.kst import KstDatetime
+from shopby_sdk.base.open_enum import UnknownEnumValue
 
 
 class ProductHistoryItem(BaseDto):
@@ -25,7 +26,7 @@ class ProductHistoryItem(BaseDto):
         "FINISHED",
         "AFTER_APPROVAL_READY",
         "AFTER_APPROVAL_REJECTION",
-    ] = Field(..., description="승인상태")
+    ] | UnknownEnumValue = Field(..., description="승인상태")
     sale_status_type: Literal[
         "READY",
         "ONSALE",
@@ -34,12 +35,12 @@ class ProductHistoryItem(BaseDto):
         "PROHIBITION",
         "RESERVATION_ONSALE",
         "RESERVATION_FINISHED",
-    ] = Field(..., description="판매상태")
+    ] | UnknownEnumValue = Field(..., description="판매상태")
     sale_setting_status_type: Literal[
         "AVAILABLE_FOR_SALE",
         "STOP_SELLING",
         "PROHIBITION_SALE",
-    ] = Field(..., description="판매설정")
+    ] | UnknownEnumValue = Field(..., description="판매설정")
     admin_name: str = Field(..., description="요청 담당자")
     confirm_admin_name: str = Field(..., description="처리 담당자")
     # 운영데이터(717개 히스토리 모두 문자열 배열) → list[str]

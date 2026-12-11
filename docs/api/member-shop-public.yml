@@ -4,7 +4,7 @@ info:
   description: ' 쇼핑몰 회원(member) 관련 shop API입니다.'
   version: "1.0"
 servers:
-- url: https://shop-api.e-ncp.com
+- url: https://shop-api.shopby.co.kr
 tags:
 - name: Company
   description: 법인
@@ -334,8 +334,8 @@ paths:
       tags:
       - Profile
       summary: 회원정보 조회하기
-      description: "\n## 부가설명 및 특이사항\n 회원 정보를 조회합니다.\n \n## OAUTH2 참고사항 \n* [Oauth2\
-        \ API](https://docs.shopby.co.kr/?url.primaryName=auth/#/OAUTH2/post-oauth2-token)\
+      description: "\n## 부가설명 및 특이사항\n 회원 정보를 조회합니다.\n\n 마스킹 설정 기본값은 \"사용함\"이며, 미사\
+        용으로 변경을 원하실 경우 1:1 문의로 요청해 주세요.\n\n## OAUTH2 참고사항 \n* [Oauth2 API](https://docs.shopby.co.kr/?url.primaryName=auth/#/OAUTH2/post-oauth2-token)\
         \ 를 사용하여 토큰을 발급받은 경우,\n* 기존 accessToken 대신 Shop-By-Authorization 로 액세스 토큰을\
         \ 전달해야합니다.\n* ex) Shop-By-Authorization : Bearer test-access-token"
       operationId: get-profile
@@ -386,7 +386,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/profile-1151877189'
+                $ref: '#/components/schemas/profile1173783825'
               examples:
                 get-profile:
                   value: "{\"memberNo\":12345,\"memberGradeName\":\"VVIP\",\"memberGradeImageUrl\"\
@@ -402,23 +402,23 @@ paths:
                     ,\"detailAddress\":\"도로명 상세 주소\",\"jibunAddress\":\"지번 주소\",\"\
                     jibunDetailAddress\":\"지번 상세 주소\",\"state\":null,\"city\":null,\"\
                     nickname\":\"hongman\",\"mallName\":\"테스트 몰\",\"joinTypeName\"\
-                    :\"PC_WEB\",\"joinYmdt\":\"2026-06-16 15:20:21\",\"lastLoginYmdt\"\
-                    :\"2026-06-16 15:20:21\",\"lastLoginIp\":\"127.0.0.1\",\"loginCount\"\
+                    :\"PC_WEB\",\"joinYmdt\":\"2026-12-09 10:15:03\",\"lastLoginYmdt\"\
+                    :\"2026-12-09 10:15:03\",\"lastLoginIp\":\"127.0.0.1\",\"loginCount\"\
                     :10,\"pushNotificationAgreed\":true,\"pushNotificationAgreeYmdt\"\
-                    :\"2026-06-16 15:20:21\",\"pushNotificationDisagreeYmdt\":null,\"\
-                    smsAgreed\":true,\"smsAgreeYmdt\":\"2026-06-16 15:20:21\",\"smsDisagreeYmdt\"\
-                    :null,\"directMailAgreed\":true,\"directMailAgreeYmdt\":\"2026-06-16\
-                    \ 15:20:21\",\"directMailDisagreeYmdt\":null,\"oauthIdNo\":\"\
+                    :\"2026-12-09 10:15:03\",\"pushNotificationDisagreeYmdt\":null,\"\
+                    smsAgreed\":true,\"smsAgreeYmdt\":\"2026-12-09 10:15:03\",\"smsDisagreeYmdt\"\
+                    :null,\"directMailAgreed\":true,\"directMailAgreeYmdt\":\"2026-12-09\
+                    \ 10:15:03\",\"directMailDisagreeYmdt\":null,\"oauthIdNo\":\"\
                     123456789\",\"additionalInfo\":\"{}\",\"adultCertificated\":true,\"\
-                    adultCertificatedYmdt\":\"2026-06-16 15:20:21\",\"refundBank\"\
+                    adultCertificatedYmdt\":\"2026-12-09 10:15:03\",\"refundBank\"\
                     :\"KB\",\"refundBankAccount\":\"12345\",\"refundBankDepositorName\"\
                     :\"홍길동\",\"agreedTerms\":[\"ACCESS_GUIDE\",\"CLEARANCE_INFO_COLLECTION_AND_USE\"\
                     ],\"agreedTermsInfos\":[{\"termsType\":\"ACCESS_GUIDE\",\"agreementYmdt\"\
-                    :\"2026-06-16 15:20:21\",\"customTermsNo\":null},{\"termsType\"\
-                    :\"CLEARANCE_INFO_COLLECTION_AND_USE\",\"agreementYmdt\":\"2026-06-16\
-                    \ 15:20:21\",\"customTermsNo\":null}],\"customTermsAgreement\"\
-                    :[{\"customTermsNo\":1,\"isAgree\":null,\"updateYmdt\":\"2026-06-16\
-                    \ 15:20:21\"}],\"providerType\":\"PAYCO\",\"providerTypes\":[\"\
+                    :\"2026-12-09 10:15:03\",\"customTermsNo\":null},{\"termsType\"\
+                    :\"CLEARANCE_INFO_COLLECTION_AND_USE\",\"agreementYmdt\":\"2026-12-09\
+                    \ 10:15:03\",\"customTermsNo\":null}],\"customTermsAgreement\"\
+                    :[{\"customTermsNo\":1,\"isAgree\":null,\"updateYmdt\":\"2026-12-09\
+                    \ 10:15:03\"}],\"providerType\":\"PAYCO\",\"providerTypes\":[\"\
                     PAYCO\",\"NAVER\"],\"businessName\":\"(주)새회사\",\"registrationNo\"\
                     :\"1231212345\",\"recommender\":null,\"extraInfo\":[{\"extraInfoNo\"\
                     :1,\"extraInfoOptionNos\":[10,11,12],\"extraInfoOptionTextContent\"\
@@ -517,7 +517,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/profile-1325995201'
+                $ref: '#/components/schemas/profile123728515'
               examples:
                 put-profile:
                   value: "{\"memberNo\":1,\"memberGradeName\":\"VVIP\",\"memberGradeImageUrl\"\
@@ -532,20 +532,20 @@ paths:
                     ,\"zipCd\":null,\"countryCd\":null,\"address\":null,\"detailAddress\"\
                     :null,\"jibunAddress\":null,\"jibunDetailAddress\":null,\"state\"\
                     :null,\"city\":null,\"nickname\":null,\"mallName\":\"길동몰\",\"\
-                    joinTypeName\":\"PC_WEB\",\"joinYmdt\":\"2026-06-16 15:20:26\"\
-                    ,\"lastLoginYmdt\":\"2026-06-16 15:20:26\",\"lastLoginIp\":\"\
+                    joinTypeName\":\"PC_WEB\",\"joinYmdt\":\"2026-12-09 10:15:08\"\
+                    ,\"lastLoginYmdt\":\"2026-12-09 10:15:08\",\"lastLoginIp\":\"\
                     127.0.0.1\",\"loginCount\":1,\"pushNotificationAgreed\":true,\"\
-                    pushNotificationAgreeYmdt\":\"2026-06-16 15:20:26\",\"pushNotificationDisagreeYmdt\"\
-                    :null,\"smsAgreed\":true,\"smsAgreeYmdt\":\"2026-06-16 15:20:26\"\
+                    pushNotificationAgreeYmdt\":\"2026-12-09 10:15:08\",\"pushNotificationDisagreeYmdt\"\
+                    :null,\"smsAgreed\":true,\"smsAgreeYmdt\":\"2026-12-09 10:15:08\"\
                     ,\"smsDisagreeYmdt\":null,\"directMailAgreed\":true,\"directMailAgreeYmdt\"\
-                    :\"2026-06-16 15:20:26\",\"directMailDisagreeYmdt\":null,\"oauthIdNo\"\
+                    :\"2026-12-09 10:15:08\",\"directMailDisagreeYmdt\":null,\"oauthIdNo\"\
                     :\"123456\",\"additionalInfo\":null,\"adultCertificated\":false,\"\
                     adultCertificatedYmdt\":null,\"refundBank\":null,\"refundBankAccount\"\
                     :null,\"refundBankDepositorName\":null,\"agreedTerms\":[\"PI_PROCESS_CONSIGNMENT\"\
                     ,\"PI_PROCESS_CONSIGNMENT\"],\"agreedTermsInfos\":[{\"termsType\"\
-                    :\"PI_PROCESS_CONSIGNMENT\",\"agreementYmdt\":\"2026-06-16 15:20:26\"\
+                    :\"PI_PROCESS_CONSIGNMENT\",\"agreementYmdt\":\"2026-12-09 10:15:08\"\
                     ,\"customTermsNo\":null}],\"customTermsAgreement\":[{\"customTermsNo\"\
-                    :10,\"isAgree\":true,\"updateYmdt\":\"2026-06-16 15:20:26\"}],\"\
+                    :10,\"isAgree\":true,\"updateYmdt\":\"2026-12-09 10:15:08\"}],\"\
                     providerType\":\"NAVER\",\"providerTypes\":[\"NAVER\"],\"businessName\"\
                     :null,\"registrationNo\":null,\"recommender\":null,\"extraInfo\"\
                     :[{\"extraInfoNo\":1,\"extraInfoOptionNos\":[10,11,12],\"extraInfoOptionTextContent\"\
@@ -563,20 +563,20 @@ paths:
                     ,\"zipCd\":null,\"countryCd\":null,\"address\":null,\"detailAddress\"\
                     :null,\"jibunAddress\":null,\"jibunDetailAddress\":null,\"state\"\
                     :null,\"city\":null,\"nickname\":null,\"mallName\":\"길동몰\",\"\
-                    joinTypeName\":\"PC_WEB\",\"joinYmdt\":\"2026-06-16 15:20:27\"\
-                    ,\"lastLoginYmdt\":\"2026-06-16 15:20:27\",\"lastLoginIp\":\"\
+                    joinTypeName\":\"PC_WEB\",\"joinYmdt\":\"2026-12-09 10:15:09\"\
+                    ,\"lastLoginYmdt\":\"2026-12-09 10:15:09\",\"lastLoginIp\":\"\
                     127.0.0.1\",\"loginCount\":1,\"pushNotificationAgreed\":true,\"\
-                    pushNotificationAgreeYmdt\":\"2026-06-16 15:20:27\",\"pushNotificationDisagreeYmdt\"\
-                    :null,\"smsAgreed\":true,\"smsAgreeYmdt\":\"2026-06-16 15:20:27\"\
+                    pushNotificationAgreeYmdt\":\"2026-12-09 10:15:09\",\"pushNotificationDisagreeYmdt\"\
+                    :null,\"smsAgreed\":true,\"smsAgreeYmdt\":\"2026-12-09 10:15:09\"\
                     ,\"smsDisagreeYmdt\":null,\"directMailAgreed\":true,\"directMailAgreeYmdt\"\
-                    :\"2026-06-16 15:20:27\",\"directMailDisagreeYmdt\":null,\"oauthIdNo\"\
+                    :\"2026-12-09 10:15:09\",\"directMailDisagreeYmdt\":null,\"oauthIdNo\"\
                     :\"123456\",\"additionalInfo\":null,\"adultCertificated\":false,\"\
                     adultCertificatedYmdt\":null,\"refundBank\":null,\"refundBankAccount\"\
                     :null,\"refundBankDepositorName\":null,\"agreedTerms\":[\"PI_PROCESS_CONSIGNMENT\"\
                     ],\"agreedTermsInfos\":[{\"termsType\":null,\"agreementYmdt\"\
-                    :\"2026-06-16 15:20:27\",\"customTermsNo\":null}],\"customTermsAgreement\"\
-                    :[{\"customTermsNo\":1,\"isAgree\":true,\"updateYmdt\":\"2026-06-16\
-                    \ 15:20:27\"}],\"providerType\":\"NAVER\",\"providerTypes\":[\"\
+                    :\"2026-12-09 10:15:09\",\"customTermsNo\":null}],\"customTermsAgreement\"\
+                    :[{\"customTermsNo\":1,\"isAgree\":true,\"updateYmdt\":\"2026-12-09\
+                    \ 10:15:09\"}],\"providerType\":\"NAVER\",\"providerTypes\":[\"\
                     NAVER\"],\"businessName\":null,\"registrationNo\":null,\"recommender\"\
                     :null,\"extraInfo\":[{\"extraInfoNo\":1,\"extraInfoOptionNos\"\
                     :[10,11,12],\"extraInfoOptionTextContent\":null}]}"
@@ -620,11 +620,23 @@ paths:
         required: false
         schema:
           type: string
+      - name: analytics-client-id
+        in: header
+        description: 애널리틱스 방문자 식별자 (CID). 쇼핑몰 스크립트가 발급한 쿠키값을 그대로 전달^|01912f8e-0000-7000-8000-000000000001
+        required: false
+        schema:
+          type: string
+      - name: analytics-session-id
+        in: header
+        description: 애널리틱스 세션 식별자 (SID). 쇼핑몰 스크립트가 발급한 쿠키값을 그대로 전달^|01912f8e-0000-7000-8000-000000000002
+        required: false
+        schema:
+          type: string
       requestBody:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/profile1847516858'
+              $ref: '#/components/schemas/profile1117831038'
             examples:
               post-profile:
                 value: "{\"mobileCountryCode\":null,\"mobileNo\":\"01012344321\",\"\
@@ -649,7 +661,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/profile-1151877189'
+                $ref: '#/components/schemas/profile1173783825'
               examples:
                 post-profile:
                   value: "{\"memberNo\":12345,\"memberGradeName\":\"VVIP\",\"memberGradeImageUrl\"\
@@ -665,23 +677,23 @@ paths:
                     ,\"detailAddress\":\"도로명 상세 주소\",\"jibunAddress\":\"지번 주소\",\"\
                     jibunDetailAddress\":\"지번 상세 주소\",\"state\":null,\"city\":null,\"\
                     nickname\":\"hongman\",\"mallName\":\"테스트 몰\",\"joinTypeName\"\
-                    :\"PC_WEB\",\"joinYmdt\":\"2026-06-16 15:20:21\",\"lastLoginYmdt\"\
-                    :\"2026-06-16 15:20:21\",\"lastLoginIp\":\"127.0.0.1\",\"loginCount\"\
+                    :\"PC_WEB\",\"joinYmdt\":\"2026-12-09 10:15:03\",\"lastLoginYmdt\"\
+                    :\"2026-12-09 10:15:03\",\"lastLoginIp\":\"127.0.0.1\",\"loginCount\"\
                     :10,\"pushNotificationAgreed\":true,\"pushNotificationAgreeYmdt\"\
-                    :\"2026-06-16 15:20:21\",\"pushNotificationDisagreeYmdt\":null,\"\
-                    smsAgreed\":true,\"smsAgreeYmdt\":\"2026-06-16 15:20:21\",\"smsDisagreeYmdt\"\
-                    :null,\"directMailAgreed\":true,\"directMailAgreeYmdt\":\"2026-06-16\
-                    \ 15:20:21\",\"directMailDisagreeYmdt\":null,\"oauthIdNo\":\"\
+                    :\"2026-12-09 10:15:03\",\"pushNotificationDisagreeYmdt\":null,\"\
+                    smsAgreed\":true,\"smsAgreeYmdt\":\"2026-12-09 10:15:03\",\"smsDisagreeYmdt\"\
+                    :null,\"directMailAgreed\":true,\"directMailAgreeYmdt\":\"2026-12-09\
+                    \ 10:15:03\",\"directMailDisagreeYmdt\":null,\"oauthIdNo\":\"\
                     123456789\",\"additionalInfo\":\"{}\",\"adultCertificated\":true,\"\
-                    adultCertificatedYmdt\":\"2026-06-16 15:20:21\",\"refundBank\"\
+                    adultCertificatedYmdt\":\"2026-12-09 10:15:03\",\"refundBank\"\
                     :\"KB\",\"refundBankAccount\":\"12345\",\"refundBankDepositorName\"\
                     :\"홍길동\",\"agreedTerms\":[\"ACCESS_GUIDE\",\"CLEARANCE_INFO_COLLECTION_AND_USE\"\
                     ],\"agreedTermsInfos\":[{\"termsType\":\"ACCESS_GUIDE\",\"agreementYmdt\"\
-                    :\"2026-06-16 15:20:21\",\"customTermsNo\":null},{\"termsType\"\
-                    :\"CLEARANCE_INFO_COLLECTION_AND_USE\",\"agreementYmdt\":\"2026-06-16\
-                    \ 15:20:21\",\"customTermsNo\":null}],\"customTermsAgreement\"\
-                    :[{\"customTermsNo\":1,\"isAgree\":null,\"updateYmdt\":\"2026-06-16\
-                    \ 15:20:21\"}],\"providerType\":\"PAYCO\",\"providerTypes\":[\"\
+                    :\"2026-12-09 10:15:03\",\"customTermsNo\":null},{\"termsType\"\
+                    :\"CLEARANCE_INFO_COLLECTION_AND_USE\",\"agreementYmdt\":\"2026-12-09\
+                    \ 10:15:03\",\"customTermsNo\":null}],\"customTermsAgreement\"\
+                    :[{\"customTermsNo\":1,\"isAgree\":null,\"updateYmdt\":\"2026-12-09\
+                    \ 10:15:03\"}],\"providerType\":\"PAYCO\",\"providerTypes\":[\"\
                     PAYCO\",\"NAVER\"],\"businessName\":\"(주)새회사\",\"registrationNo\"\
                     :\"1231212345\",\"recommender\":null,\"extraInfo\":[{\"extraInfoNo\"\
                     :1,\"extraInfoOptionNos\":[10,11,12],\"extraInfoOptionTextContent\"\
@@ -961,12 +973,12 @@ paths:
         \ 최초 로그인한 회원인 경우 위 API를 호출하여 가입 완료 처리를 해야합니다.\n가입 처리시 약관 및 수신 동의 여부를 받을 수\
         \ 있습니다.\n\n## OAUTH2 참고사항 \n* [Oauth2 API](https://docs.shopby.co.kr/?url.primaryName=auth/#/OAUTH2/post-oauth2-token)\
         \ 를 사용하여 토큰을 발급받은 경우,\n* 기존 accessToken 대신 Shop-By-Authorization 로 액세스 토큰을\
-        \ 전달해야합니다.\n* ex) Shop-By-Authorization : Bearer test-access-token\n\n## Ver\
+        \ 전달해야합니다.\n* ex) Shop-By-Authorization : Bearer test-access-token\n\n# Ver\
         \ 1.0\n- MemberType = [MALL: 쇼핑몰 회원, OPENID: 연동형 회원, NEOID: 간편로그인 회원]\n- MemberStatus\
         \ = [WAITING: 대기, ACTIVE: 가입완료, FREEZE or DORMANT: 휴면 , PAUSED :이용정지]\n \n\
-        ## Ver 1.1\n- MemberType = [MALL: 쇼핑몰 회원, SYNC_ID: 연동형 회원, OPEN_ID: 간편로그인\
-        \ 회원]\n- MemberStatus = [WAITING: 대기, ACTIVE: 가입완료, WITHDRAWN: 탈퇴, FREEZE\
-        \ or DORMANT: 휴면 , PAUSED :이용정지, PENDING: 승인대기]"
+        # Ver 1.1\n- MemberType = [MALL: 쇼핑몰 회원, SYNC_ID: 연동형 회원, OPEN_ID: 간편로그인 회\
+        원]\n- MemberStatus = [WAITING: 대기, ACTIVE: 가입완료, WITHDRAWN: 탈퇴, FREEZE or\
+        \ DORMANT: 휴면 , PAUSED :이용정지, PENDING: 승인대기]"
       operationId: post-profile-brand-oauth
       parameters:
       - name: Version
@@ -1009,6 +1021,18 @@ paths:
         required: false
         schema:
           type: string
+      - name: analytics-client-id
+        in: header
+        description: 애널리틱스 방문자 식별자 (CID). 쇼핑몰 스크립트가 발급한 쿠키값을 그대로 전달^|01912f8e-0000-7000-8000-000000000001
+        required: false
+        schema:
+          type: string
+      - name: analytics-session-id
+        in: header
+        description: 애널리틱스 세션 식별자 (SID). 쇼핑몰 스크립트가 발급한 쿠키값을 그대로 전달^|01912f8e-0000-7000-8000-000000000002
+        required: false
+        schema:
+          type: string
       requestBody:
         content:
           application/json:
@@ -1025,7 +1049,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/profile-brand-oauth1379142226'
+                $ref: '#/components/schemas/profile-openid667111498'
               examples:
                 post-profile-brand-oauth:
                   value: "{\"memberNo\":1000,\"memberId\":\"\",\"oauthIdNo\":\"12345678\"\
@@ -1056,10 +1080,10 @@ paths:
       tags:
       - Profile
       summary: 비밀번호 변경
-      description: |2
+      description: |2-
 
-        ## 부가설명 및 특이사항
-         회원 인증 후 비밀번호를 변경합니다. 기존에 사용중이던 비밀번호와 동일한 비밀번호로 변경할 수 없습니다.
+        ## 에러 응답
+         오입력 10회 누적 시 60분 잠금(M0136)
       operationId: post-profile-change-password-after-cert
       parameters:
       - name: Version
@@ -1095,6 +1119,10 @@ paths:
             schema:
               $ref: '#/components/schemas/profile-change-password-after-cert-1055517755'
             examples:
+              post-profile-change-password-after-cert-locked:
+                value: "{\"findMethod\":\"SMS\",\"memberId\":\"nhncommerce\",\"newPassword\"\
+                  :\"password\",\"certificationNumber\":\"123456\",\"findMethod\"\
+                  :\"SMS\"}"
               post-profile-change-password-after-cert:
                 value: "{\"findMethod\":\"SMS\",\"memberId\":\"nhncommerce\",\"newPassword\"\
                   :\"password\",\"certificationNumber\":\"123456\",\"findMethod\"\
@@ -1107,6 +1135,17 @@ paths:
                 value: "{\"findMethod\":\"MOBILE\",\"key\":\"ABCDEFGH\",\"newPassword\"\
                   :\"passowrd\",\"findMethod\":\"MOBILE\"}"
       responses:
+        "400":
+          description: "400"
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/profile-find-id-874037102'
+              examples:
+                post-profile-change-password-after-cert-locked:
+                  value: "{\"timestamp\":\"2026-12-09 10:15:05\",\"path\":\"POST /shop/profile/change-password-after-cert\"\
+                    ,\"status\":400,\"error\":\"Bad Request\",\"code\":\"M0136\",\"\
+                    message\":\"인증 실패 횟수를 초과하여 1시간 동안 인증 요청이 제한됩니다.\"}"
         "204":
           description: "204"
   /profile/check-password:
@@ -1165,7 +1204,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/profile-non-masking-1321884890'
+              $ref: '#/components/schemas/profile-check-password-1321884890'
             examples:
               post-profile-check-password-failed:
                 value: "{\"password\":\"password\"}"
@@ -1180,7 +1219,7 @@ paths:
                 $ref: '#/components/schemas/profile-check-password-1287854604'
               examples:
                 post-profile-check-password-failed:
-                  value: "{\"timestamp\":\"2026-06-16 15:20:26\",\"path\":\"POST /shop/profile/check-password\"\
+                  value: "{\"timestamp\":\"2026-12-09 10:15:08\",\"path\":\"POST /shop/profile/check-password\"\
                     ,\"status\":400,\"error\":\"Bad Request\",\"code\":\"M0306\",\"\
                     key\":\"member:PasswordCheck:mallNo:id\",\"message\":\"로그인을 {0}회\
                     \ 이상 실패하였습니다. 자동등록방지 문자 입력 후 다시 시도해주세요.\"}"
@@ -1243,7 +1282,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/profile-dormancy48509162'
+                $ref: '#/components/schemas/profile-dormancy-148870682'
               examples:
                 get-profile-dormancy:
                   value: "{\"memberName\":\"홍길동\",\"dormantDateTime\":\"2021-02-02\
@@ -1254,10 +1293,10 @@ paths:
       tags:
       - Profile
       summary: 휴면 해제하기
-      description: "\n## 부가설명 및 특이사항\n회원의 휴면 상태를 해제합니다.\n## OAUTH2 참고사항 \n* [Oauth2\
-        \ API](https://docs.shopby.co.kr/?url.primaryName=auth/#/OAUTH2/post-oauth2-token)\
-        \ 를 사용하여 토큰을 발급받은 경우,\n* 기존 accessToken 대신 Shop-By-Authorization 로 액세스 토큰을\
-        \ 전달해야합니다.\n* ex) Shop-By-Authorization : Bearer test-access-token\n"
+      description: |2-
+
+        ## 에러 응답
+         오입력 10회 누적 시 60분 잠금(M0136)
       operationId: put-profile-dormancy
       parameters:
       - name: Version
@@ -1306,10 +1345,24 @@ paths:
             schema:
               $ref: '#/components/schemas/profile-dormancy1343096684'
             examples:
+              put-profile-dormancy-locked:
+                value: "{\"authType\":\"SMS\",\"mobileNo\":\"01012345678\",\"email\"\
+                  :\"\",\"certificationNumber\":\"123456\"}"
               put-profile-dormancy:
                 value: "{\"authType\":\"NONE\",\"mobileNo\":\"\",\"email\":\"\",\"\
                   certificationNumber\":\"\"}"
       responses:
+        "400":
+          description: "400"
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/profile-find-id-874037102'
+              examples:
+                put-profile-dormancy-locked:
+                  value: "{\"timestamp\":\"2026-12-09 10:15:06\",\"path\":\"PUT /shop/profile/dormancy\"\
+                    ,\"status\":400,\"error\":\"Bad Request\",\"code\":\"M0136\",\"\
+                    message\":\"인증 실패 횟수를 초과하여 1시간 동안 인증 요청이 제한됩니다.\"}"
         "204":
           description: "204"
   /profile/expel:
@@ -1387,8 +1440,15 @@ paths:
 
          - 운영자가 이름을 필수 항목으로 설정한 경우 회원 이름을 같이 전달해야합니다.
          - 이름의 경우, memberName 혹은 firstName,lastName 중 하나의 조합으로 전달해야합니다.
-         - 운영자가 인증번호 확인을 필수로 설정한 경우 인증번호를 같이 전달해야합니다.
-         - 인증번호 확인 또는 휴대폰 본인인증을 사용하지 않은 경우 아이디, 이름, 휴대폰번호, 이메일은 마스킹된 결과가 노출됩니다.
+         - 찾기 방법(findMethod)별 필수 입력값은 다음과 같습니다.
+           - MOBILE : 휴대폰 본인인증 키(key)
+           - SMS : 휴대폰번호
+           - EMAIL : 이메일 주소
+         - 휴대폰 본인인증(MOBILE)으로 조회한 경우 마스킹되지 않은 결과가 노출됩니다.
+         - SMS, EMAIL 방식으로 조회한 경우 아이디, 이름, 휴대폰번호, 이메일은 마스킹된 결과가 노출됩니다.
+         - 회원 상태(status), 가입일시(joinYmdt), 소셜 로그인 제공자(providers)는 마스킹되지 않습니다.
+         - SMS, EMAIL 방식은 별도 요청을 통해 인증번호 확인을 필수로 적용할 수 있습니다.
+           적용된 쇼핑몰은 위 입력값과 함께 인증번호(certificationNo)를 전달해야 하며, 이 경우 마스킹되지 않은 결과가 노출됩니다.
       operationId: post-profile-find-id
       parameters:
       - name: Version
@@ -1435,13 +1495,17 @@ paths:
               post-profile-find-id-by-mobile:
                 value: "{\"findMethod\":\"MOBILE\",\"key\":\"asdf\",\"findMethod\"\
                   :\"MOBILE\"}"
+              post-profile-find-id-locked:
+                value: "{\"findMethod\":\"SMS\",\"mobileNo\":\"01012345678\",\"memberName\"\
+                  :\"이쇼핑\",\"firstName\":null,\"lastName\":null,\"certificationNo\"\
+                  :\"123456\",\"findMethod\":\"SMS\"}"
       responses:
         "200":
           description: "200"
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/profile-find-id-1405487762'
+                $ref: '#/components/schemas/profile-find-id-927322110'
               examples:
                 post-profile-find-id:
                   value: "[{\"id\":\"nhncommerce\",\"memberName\":\"이쇼핑\",\"mobileNo\"\
@@ -1455,6 +1519,17 @@ paths:
                   value: "[{\"id\":\"nhncommerce\",\"memberName\":\"이쇼핑\",\"mobileNo\"\
                     :\"01012345678\",\"email\":\"commerce@nhn-commerce.com\",\"joinYmdt\"\
                     :\"2021-07-29 00:00:00\",\"status\":\"ACTIVE\",\"providers\":[]}]"
+        "400":
+          description: "400"
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/profile-find-id-874037102'
+              examples:
+                post-profile-find-id-locked:
+                  value: "{\"timestamp\":\"2026-12-09 10:15:07\",\"path\":\"POST /shop/profile/find-id\"\
+                    ,\"status\":400,\"error\":\"Bad Request\",\"code\":\"M0136\",\"\
+                    message\":\"인증 실패 횟수를 초과하여 1시간 동안 인증 요청이 제한됩니다.\"}"
   /profile/find-password:
     post:
       tags:
@@ -1462,11 +1537,8 @@ paths:
       summary: 비밀번호 찾기
       description: |2-
 
-        ## 부가설명 및 특이사항
-         회원 정보의 이메일로 비밀번호 재설정 주소 전달
-
-        ## 화면 예시
-         [![img](http://image.toast.com/aaaaahb/api-description/member/profile/put_profile_password_sending-email-with-url.png?autox150)](http://image.toast.com/aaaaahb/api-description/member/profile/put_profile_password_sending-email-with-url.png)
+        ## 에러 응답
+         60초 이내 재요청(M0135)
       operationId: post-profile-find-password
       parameters:
       - name: Version
@@ -1502,11 +1574,42 @@ paths:
             schema:
               $ref: '#/components/schemas/profile-find-password1588305481'
             examples:
+              post-profile-find-password-cooldown:
+                value: "{\"memberId\":\"memberId\",\"uri\":\"https://www.shoppingmall.com/member/resetPassword\"\
+                  ,\"content\":null,\"inputType\":\"ID\",\"receiveType\":\"EMAIL\"\
+                  ,\"authType\":\"INIT\"}"
+              post-profile-find-password-locked:
+                value: "{\"memberId\":\"memberId\",\"uri\":\"https://www.shoppingmall.com/member/resetPassword\"\
+                  ,\"content\":null,\"inputType\":\"ID\",\"receiveType\":\"EMAIL\"\
+                  ,\"authType\":\"INIT\"}"
+              post-profile-find-password-over-sending:
+                value: "{\"memberId\":\"memberId\",\"uri\":\"https://www.shoppingmall.com/member/resetPassword\"\
+                  ,\"content\":null,\"inputType\":\"ID\",\"receiveType\":\"EMAIL\"\
+                  ,\"authType\":\"INIT\"}"
               post-profile-find-password:
                 value: "{\"memberId\":\"memberId\",\"uri\":\"https://www.shoppingmall.com/member/resetPassword\"\
                   ,\"content\":null,\"inputType\":\"ID\",\"receiveType\":\"EMAIL\"\
                   ,\"authType\":\"INIT\"}"
       responses:
+        "400":
+          description: "400"
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/profile-id-email1902779622'
+              examples:
+                post-profile-find-password-cooldown:
+                  value: "{\"timestamp\":\"2026-12-09 10:15:07\",\"path\":\"POST /shop/profile/find-password\"\
+                    ,\"status\":400,\"error\":\"Bad Request\",\"code\":\"M0135\",\"\
+                    message\":\"인증번호 발송 중 입니다. 잠시만 기다려주세요.\"}"
+                post-profile-find-password-locked:
+                  value: "{\"timestamp\":\"2026-12-09 10:15:07\",\"path\":\"POST /shop/profile/find-password\"\
+                    ,\"status\":400,\"error\":\"Bad Request\",\"code\":\"M0136\",\"\
+                    message\":\"인증 실패 횟수를 초과하여 1시간 동안 인증 요청이 제한됩니다.\"}"
+                post-profile-find-password-over-sending:
+                  value: "{\"timestamp\":\"2026-12-09 10:15:07\",\"path\":\"POST /shop/profile/find-password\"\
+                    ,\"status\":400,\"error\":\"Bad Request\",\"code\":\"M0308\",\"\
+                    message\":\"인증번호 발송을 연속으로 요청할 수 없습니다. 10분 뒤 재시도 해주세요.\"}"
         "200":
           description: "200"
           content:
@@ -1670,11 +1773,26 @@ paths:
                 get-profile-id-1-1:
                   value: "[{\"id\":\"tester***\",\"memberName\":\"테*터\",\"mobileNo\"\
                     :\"010-12**-12**\",\"email\":\"te*******@nhn.com\",\"joinYmdt\"\
-                    :\"2026-06-16 15:20:25\",\"status\":\"ACTIVE\",\"providers\":[]}]"
+                    :\"2026-12-09 10:15:07\",\"status\":\"ACTIVE\",\"providers\":[]}]"
                 get-profile-id-1-0:
                   value: "{\"id\":\"tester***\",\"memberName\":\"테*터\",\"mobileNo\"\
                     :\"010-12**-12**\",\"email\":\"te*******@nhn.com\",\"joinYmdt\"\
-                    :\"2026-06-16 15:20:25\",\"status\":\"ACTIVE\",\"providers\":[]}"
+                    :\"2026-12-09 10:15:07\",\"status\":\"ACTIVE\",\"providers\":[]}"
+        "400":
+          description: "400"
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/profile-find-id-874037102'
+              examples:
+                get-profile-id-1-0-locked:
+                  value: "{\"timestamp\":\"2026-12-09 10:15:08\",\"path\":\"GET /shop/profile/id\"\
+                    ,\"status\":400,\"error\":\"Bad Request\",\"code\":\"M0136\",\"\
+                    message\":\"인증 실패 횟수를 초과하여 1시간 동안 인증 요청이 제한됩니다.\"}"
+                get-profile-id-1-1-locked:
+                  value: "{\"timestamp\":\"2026-12-09 10:15:08\",\"path\":\"GET /shop/profile/id\"\
+                    ,\"status\":400,\"error\":\"Bad Request\",\"code\":\"M0136\",\"\
+                    message\":\"인증 실패 횟수를 초과하여 1시간 동안 인증 요청이 제한됩니다.\"}"
     put:
       tags:
       - Profile
@@ -1716,14 +1834,28 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/profile-id414893891'
+              $ref: '#/components/schemas/profile-id-433684129'
             examples:
               put-profile-id:
+                value: "{\"currentMemberId\":\"memberId\",\"newMemberId\":\"newMemberId\"\
+                  ,\"certificationNumber\":\"123456\",\"updatesEmail\":false}"
+              put-profile-id-locked:
                 value: "{\"currentMemberId\":\"memberId\",\"newMemberId\":\"newMemberId\"\
                   ,\"certificationNumber\":\"123456\",\"updatesEmail\":false}"
       responses:
         "204":
           description: "204"
+        "400":
+          description: "400"
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/profile-find-id-874037102'
+              examples:
+                put-profile-id-locked:
+                  value: "{\"timestamp\":\"2026-12-09 10:15:07\",\"path\":\"PUT /shop/profile/id\"\
+                    ,\"status\":400,\"error\":\"Bad Request\",\"code\":\"M0136\",\"\
+                    message\":\"인증 실패 횟수를 초과하여 1시간 동안 인증 요청이 제한됩니다.\"}"
   /profile/next-grade:
     get:
       tags:
@@ -1781,14 +1913,14 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/profile-next-grade-1592249192'
+                $ref: '#/components/schemas/profile-next-grade1560705137'
               examples:
                 get-profile-next-grade:
                   value: "{\"gradeEvaluationConfig\":{\"evaluationCondition\":\"AMT_OR_CNT\"\
                     ,\"evaluationDetailCondition\":\"BUY_CONFIRM\",\"evaluationPeriod\"\
                     :0,\"validPeriod\":1,\"dayOfAdjustment\":1},\"currentGradeNo\"\
                     :10,\"currentPerformance\":{\"orderCount\":1,\"orderAmount\":0},\"\
-                    nextGradeNo\":11,\"nextGradeEvaluationDate\":\"2026-06-16\"}"
+                    nextGradeNo\":11,\"nextGradeEvaluationDate\":\"2026-12-09\"}"
   /profile/non-masking:
     post:
       tags:
@@ -1847,7 +1979,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/profile-non-masking-1321884890'
+              $ref: '#/components/schemas/profile-check-password-1321884890'
             examples:
               post-profile-non-masking:
                 value: "{\"password\":\"password\"}"
@@ -1857,7 +1989,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/profile-non-masking751760441'
+                $ref: '#/components/schemas/profile-non-masking-1217545841'
               examples:
                 post-profile-non-masking:
                   value: "{\"memberNo\":12345,\"memberGradeName\":\"VVIP\",\"memberGradeImageUrl\"\
@@ -1873,23 +2005,23 @@ paths:
                     ,\"detailAddress\":\"도로명 상세 주소\",\"jibunAddress\":\"지번 주소\",\"\
                     jibunDetailAddress\":\"지번 상세 주소\",\"state\":null,\"city\":null,\"\
                     nickname\":\"hongman\",\"mallName\":\"테스트 몰\",\"joinTypeName\"\
-                    :\"PC_WEB\",\"joinYmdt\":\"2026-06-16 15:20:21\",\"lastLoginYmdt\"\
-                    :\"2026-06-16 15:20:21\",\"lastLoginIp\":\"127.0.0.1\",\"loginCount\"\
+                    :\"PC_WEB\",\"joinYmdt\":\"2026-12-09 10:15:03\",\"lastLoginYmdt\"\
+                    :\"2026-12-09 10:15:03\",\"lastLoginIp\":\"127.0.0.1\",\"loginCount\"\
                     :10,\"pushNotificationAgreed\":true,\"pushNotificationAgreeYmdt\"\
-                    :\"2026-06-16 15:20:21\",\"pushNotificationDisagreeYmdt\":null,\"\
-                    smsAgreed\":true,\"smsAgreeYmdt\":\"2026-06-16 15:20:21\",\"smsDisagreeYmdt\"\
-                    :null,\"directMailAgreed\":true,\"directMailAgreeYmdt\":\"2026-06-16\
-                    \ 15:20:21\",\"directMailDisagreeYmdt\":null,\"oauthIdNo\":\"\
+                    :\"2026-12-09 10:15:03\",\"pushNotificationDisagreeYmdt\":null,\"\
+                    smsAgreed\":true,\"smsAgreeYmdt\":\"2026-12-09 10:15:03\",\"smsDisagreeYmdt\"\
+                    :null,\"directMailAgreed\":true,\"directMailAgreeYmdt\":\"2026-12-09\
+                    \ 10:15:03\",\"directMailDisagreeYmdt\":null,\"oauthIdNo\":\"\
                     123456789\",\"additionalInfo\":\"{}\",\"adultCertificated\":true,\"\
-                    adultCertificatedYmdt\":\"2026-06-16 15:20:21\",\"refundBank\"\
+                    adultCertificatedYmdt\":\"2026-12-09 10:15:03\",\"refundBank\"\
                     :\"KB\",\"refundBankAccount\":\"12345\",\"refundBankDepositorName\"\
                     :\"홍길동\",\"agreedTerms\":[\"ACCESS_GUIDE\",\"CLEARANCE_INFO_COLLECTION_AND_USE\"\
                     ],\"agreedTermsInfos\":[{\"termsType\":\"ACCESS_GUIDE\",\"agreementYmdt\"\
-                    :\"2026-06-16 15:20:21\",\"customTermsNo\":null},{\"termsType\"\
-                    :\"CLEARANCE_INFO_COLLECTION_AND_USE\",\"agreementYmdt\":\"2026-06-16\
-                    \ 15:20:21\",\"customTermsNo\":null}],\"customTermsAgreement\"\
-                    :[{\"customTermsNo\":1,\"isAgree\":null,\"updateYmdt\":\"2026-06-16\
-                    \ 15:20:21\"}],\"providerType\":\"PAYCO\",\"providerTypes\":[\"\
+                    :\"2026-12-09 10:15:03\",\"customTermsNo\":null},{\"termsType\"\
+                    :\"CLEARANCE_INFO_COLLECTION_AND_USE\",\"agreementYmdt\":\"2026-12-09\
+                    \ 10:15:03\",\"customTermsNo\":null}],\"customTermsAgreement\"\
+                    :[{\"customTermsNo\":1,\"isAgree\":null,\"updateYmdt\":\"2026-12-09\
+                    \ 10:15:03\"}],\"providerType\":\"PAYCO\",\"providerTypes\":[\"\
                     PAYCO\",\"NAVER\"],\"businessName\":\"(주)새회사\",\"registrationNo\"\
                     :\"1231212345\",\"recommender\":null,\"extraInfo\":[{\"extraInfoNo\"\
                     :1,\"extraInfoOptionNos\":[10,11,12],\"extraInfoOptionTextContent\"\
@@ -1904,12 +2036,12 @@ paths:
         니다.<br/>\n\n카카오싱크 회원의 경우 약관은 카카오싱크 연동과 동시에 저장되기 때문에 joinTermsAgreements는 null로\
         \ 보내주시면 됩니다.\n\n## OAUTH2 참고사항 \n* [Oauth2 API](https://docs.shopby.co.kr/?url.primaryName=auth/#/OAUTH2/post-oauth2-token)\
         \ 를 사용하여 토큰을 발급받은 경우,\n* 기존 accessToken 대신 Shop-By-Authorization 로 액세스 토큰을\
-        \ 전달해야합니다.\n* ex) Shop-By-Authorization : Bearer test-access-token\n\n## Ver\
+        \ 전달해야합니다.\n* ex) Shop-By-Authorization : Bearer test-access-token\n\n# Ver\
         \ 1.0\n- MemberType = [MALL: 쇼핑몰 회원, OPENID: 연동형 회원, NEOID: 간편로그인 회원]\n- MemberStatus\
         \ = [WAITING: 대기, ACTIVE: 가입완료, FREEZE or DORMANT: 휴면 , PAUSED :이용정지]\n \n\
-        ## Ver 1.1\n- MemberType = [MALL: 쇼핑몰 회원, SYNC_ID: 연동형 회원, OPEN_ID: 간편로그인\
-        \ 회원]\n- MemberStatus = [WAITING: 대기, ACTIVE: 가입완료, WITHDRAWN: 탈퇴, FREEZE\
-        \ or DORMANT: 휴면 , PAUSED :이용정지, PENDING: 승인대기]"
+        # Ver 1.1\n- MemberType = [MALL: 쇼핑몰 회원, SYNC_ID: 연동형 회원, OPEN_ID: 간편로그인 회\
+        원]\n- MemberStatus = [WAITING: 대기, ACTIVE: 가입완료, WITHDRAWN: 탈퇴, FREEZE or\
+        \ DORMANT: 휴면 , PAUSED :이용정지, PENDING: 승인대기]"
       operationId: post-profile-openid
       parameters:
       - name: Version
@@ -1952,11 +2084,23 @@ paths:
         required: false
         schema:
           type: string
+      - name: analytics-client-id
+        in: header
+        description: 애널리틱스 방문자 식별자 (CID). 쇼핑몰 스크립트가 발급한 쿠키값을 그대로 전달^|01912f8e-0000-7000-8000-000000000001
+        required: false
+        schema:
+          type: string
+      - name: analytics-session-id
+        in: header
+        description: 애널리틱스 세션 식별자 (SID). 쇼핑몰 스크립트가 발급한 쿠키값을 그대로 전달^|01912f8e-0000-7000-8000-000000000002
+        required: false
+        schema:
+          type: string
       requestBody:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/profile-openid-858639222'
+              $ref: '#/components/schemas/profile-openid-273039886'
             examples:
               post-profile-openid:
                 value: "{\"mobileCountryCode\":null,\"mobileNo\":null,\"telephoneNo\"\
@@ -1967,14 +2111,14 @@ paths:
                   nickname\":null,\"pushNotificationAgreed\":null,\"smsAgreed\":null,\"\
                   directMailAgreed\":null,\"joinTermsAgreements\":[\"PERSONAL_PROCESS_CONSIGNMENT\"\
                   ,\"PERSONAL_THIRD_PARTY_PROVISION\"],\"customTermsNos\":[],\"certificated\"\
-                  :null}"
+                  :null,\"recommenderId\":\"recommender01\"}"
       responses:
         "200":
           description: "200"
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/profile-brand-oauth1379142226'
+                $ref: '#/components/schemas/profile-openid667111498'
               examples:
                 post-profile-openid:
                   value: "{\"memberNo\":1000,\"memberId\":\"\",\"oauthIdNo\":\"12345678\"\
@@ -2519,10 +2663,10 @@ paths:
       tags:
       - Profile
       summary: ID 변경 메일 발송하기
-      description: "\n## 부가설명 및 특이사항\nID를 변경할 수 있는 내용을 첨부한 email을 발송하는 API 입니다.\n\
-        ## OAUTH2 참고사항 \n* [Oauth2 API](https://docs.shopby.co.kr/?url.primaryName=auth/#/OAUTH2/post-oauth2-token)\
-        \ 를 사용하여 토큰을 발급받은 경우,\n* 기존 accessToken 대신 Shop-By-Authorization 로 액세스 토큰을\
-        \ 전달해야합니다.\n* ex) Shop-By-Authorization : Bearer test-access-token\n\n"
+      description: |2-
+
+        ## 에러 응답
+         60초 이내 재요청(M0135)
       operationId: post-profile-id-email
       parameters:
       - name: Version
@@ -2571,9 +2715,34 @@ paths:
             schema:
               $ref: '#/components/schemas/profile-id-email1633415553'
             examples:
+              post-profile-id-email-cooldown:
+                value: "{\"url\":\"https://www.shoppingmall.com/member/id\"}"
+              post-profile-id-email-locked:
+                value: "{\"url\":\"https://www.shoppingmall.com/member/id\"}"
+              post-profile-id-email-over-sending:
+                value: "{\"url\":\"https://www.shoppingmall.com/member/id\"}"
               post-profile-id-email:
                 value: "{\"url\":\"https://www.shoppingmall.com/member/id\"}"
       responses:
+        "400":
+          description: "400"
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/profile-id-email1902779622'
+              examples:
+                post-profile-id-email-cooldown:
+                  value: "{\"timestamp\":\"2026-12-09 10:15:09\",\"path\":\"POST /shop/profile/id/email\"\
+                    ,\"status\":400,\"error\":\"Bad Request\",\"code\":\"M0135\",\"\
+                    message\":\"인증번호 발송 중 입니다. 잠시만 기다려주세요.\"}"
+                post-profile-id-email-locked:
+                  value: "{\"timestamp\":\"2026-12-09 10:15:09\",\"path\":\"POST /shop/profile/id/email\"\
+                    ,\"status\":400,\"error\":\"Bad Request\",\"code\":\"M0136\",\"\
+                    message\":\"인증 실패 횟수를 초과하여 1시간 동안 인증 요청이 제한됩니다.\"}"
+                post-profile-id-email-over-sending:
+                  value: "{\"timestamp\":\"2026-12-09 10:15:09\",\"path\":\"POST /shop/profile/id/email\"\
+                    ,\"status\":400,\"error\":\"Bad Request\",\"code\":\"M0308\",\"\
+                    message\":\"인증번호 발송을 연속으로 요청할 수 없습니다. 10분 뒤 재시도 해주세요.\"}"
         "200":
           description: "200"
           content:
@@ -2593,6 +2762,8 @@ paths:
         ## 부가설명 및 특이사항
          해당 쇼핑몰에 입력한 아이디로 가진 회원이 있는지 확인합니다.
          true가 회신되는 경우 이미 해당 아이디로 가입한 회원이 존재합니다. (아이디 중복 입력)
+         (version 1.1) 아이디가 회원가입과 같은 아이디 규칙에 맞지 않으면 중복 여부를 확인하지 않고 400 에러를 반환합니다.
+         version 1.0 은 아이디 규칙을 검사하지 않고 중복 여부만 확인합니다.
 
         ## 화면 예시
          ![img](http://image.toast.com/aaaaahb/api-description/member/profile/get_profile_id_exist.png?autox150)
@@ -2600,17 +2771,18 @@ paths:
       parameters:
       - name: memberId
         in: query
-        description: 회원 ID^|memberId
+        description: "회원 ID <br> 기본 규칙: 5~35자, 영문 대소문자·숫자·특수문자(-, _, ., @) 사용 가능,\
+          \ @는 1개만 허용^|memberId"
         required: true
         schema:
           type: string
       - name: Version
         in: header
-        description: API 버전^|1.0
+        description: API 버전^|1.1
         required: true
         schema:
           type: string
-        example: "1.0"
+        example: "1.1"
       - name: platform
         in: header
         description: "클라이언트 플랫폼 (PC, MOBILE_WEB, AOS, IOS)^|PC"
@@ -2915,9 +3087,37 @@ paths:
               put-profile-password-sending-email-with-url:
                 value: "{\"memberId\":\"memberId\",\"url\":\"https://www.shoppingmall.com/member/resetPassword\"\
                   ,\"content\":\"\"}"
+              put-profile-password-sending-email-with-url-cooldown:
+                value: "{\"memberId\":\"memberId\",\"url\":\"https://www.shoppingmall.com/member/resetPassword\"\
+                  ,\"content\":\"\"}"
+              put-profile-password-sending-email-with-url-locked:
+                value: "{\"memberId\":\"memberId\",\"url\":\"https://www.shoppingmall.com/member/resetPassword\"\
+                  ,\"content\":\"\"}"
+              put-profile-password-sending-email-with-url-over-sending:
+                value: "{\"memberId\":\"memberId\",\"url\":\"https://www.shoppingmall.com/member/resetPassword\"\
+                  ,\"content\":\"\"}"
       responses:
         "204":
           description: "204"
+        "400":
+          description: "400"
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/profile-id-email1902779622'
+              examples:
+                put-profile-password-sending-email-with-url-cooldown:
+                  value: "{\"timestamp\":\"2026-12-09 10:15:09\",\"path\":\"PUT /shop/profile/password/sending-email-with-url\"\
+                    ,\"status\":400,\"error\":\"Bad Request\",\"code\":\"M0135\",\"\
+                    message\":\"인증번호 발송 중 입니다. 잠시만 기다려주세요.\"}"
+                put-profile-password-sending-email-with-url-locked:
+                  value: "{\"timestamp\":\"2026-12-09 10:15:10\",\"path\":\"PUT /shop/profile/password/sending-email-with-url\"\
+                    ,\"status\":400,\"error\":\"Bad Request\",\"code\":\"M0136\",\"\
+                    message\":\"인증 실패 횟수를 초과하여 1시간 동안 인증 요청이 제한됩니다.\"}"
+                put-profile-password-sending-email-with-url-over-sending:
+                  value: "{\"timestamp\":\"2026-12-09 10:15:10\",\"path\":\"PUT /shop/profile/password/sending-email-with-url\"\
+                    ,\"status\":400,\"error\":\"Bad Request\",\"code\":\"M0308\",\"\
+                    message\":\"인증번호 발송을 연속으로 요청할 수 없습니다. 10분 뒤 재시도 해주세요.\"}"
   /profile/member/equals/with-email:
     get:
       tags:
@@ -3118,11 +3318,10 @@ paths:
       tags:
       - Profile
       summary: 이메일 인증 후 패스워드 변경하기.
-      description: |2
+      description: |2-
 
-        ## 부가설명 및 특이사항
-         로그인하지 않음 사용자의 비밀번호를 변경합니다.
-         본인인증 후의 단계 이므로 이전단계인 본인인증 관련 API는 본인인증 API링크 참고 바랍니다. [본인인증](https://docs.shopby.co.kr/?urls.primaryName=auth#/%5BProfile%5D%20%3E%20KCPCertification/render_kcp_form)
+        ## 에러 응답
+         오입력 10회 누적 시 60분 잠금(M0136)
       operationId: put-profile-password-no-authentication-certificated-by-email
       parameters:
       - name: Version
@@ -3158,10 +3357,24 @@ paths:
             schema:
               $ref: '#/components/schemas/profile-password-no-authentication-certificated-by-email-645209750'
             examples:
+              put-profile-password-no-authentication-certificated-by-email-locked:
+                value: "{\"certificationNumber\":\"123456\",\"memberId\":\"Upz1Vx7EFkcVrt6LzTNO+g==\"\
+                  ,\"newPassword\":\"newPassword\"}"
               put-profile-password-no-authentication-certificated-by-email:
                 value: "{\"certificationNumber\":\"123456\",\"memberId\":\"Upz1Vx7EFkcVrt6LzTNO+g==\"\
                   ,\"newPassword\":\"newPassword\"}"
       responses:
+        "400":
+          description: "400"
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/profile-find-id-874037102'
+              examples:
+                put-profile-password-no-authentication-certificated-by-email-locked:
+                  value: "{\"timestamp\":\"2026-12-09 10:15:07\",\"path\":\"PUT /shop/profile/password/no-authentication/certificated-by-email\"\
+                    ,\"status\":400,\"error\":\"Bad Request\",\"code\":\"M0136\",\"\
+                    message\":\"인증 실패 횟수를 초과하여 1시간 동안 인증 요청이 제한됩니다.\"}"
         "204":
           description: "204"
   /profile/password/no-authentication/certificated-by-sms:
@@ -3169,10 +3382,10 @@ paths:
       tags:
       - Profile
       summary: SMS 인증 후 패스워드 변경하기
-      description: |2
+      description: |2-
 
-        ## 부가설명 및 특이사항
-         로그인하지않은 사용자의 비밀번호를 변경합니다. (SMS 인증 사용)
+        ## 에러 응답
+         오입력 10회 누적 시 60분 잠금(M0136)
       operationId: put-profile-password-no-authentication-certificated-by-sms
       parameters:
       - name: Version
@@ -3208,305 +3421,64 @@ paths:
             schema:
               $ref: '#/components/schemas/profile-password-no-authentication-certificated-by-email-645209750'
             examples:
+              put-profile-password-no-authentication-certificated-by-sms-locked:
+                value: "{\"certificationNumber\":\"123456\",\"memberId\":\"memberId\"\
+                  ,\"newPassword\":\"newPassword\"}"
               put-profile-password-no-authentication-certificated-by-sms:
                 value: "{\"certificationNumber\":\"123456\",\"memberId\":\"memberId\"\
                   ,\"newPassword\":\"newPassword\"}"
       responses:
+        "400":
+          description: "400"
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/profile-find-id-874037102'
+              examples:
+                put-profile-password-no-authentication-certificated-by-sms-locked:
+                  value: "{\"timestamp\":\"2026-12-09 10:15:06\",\"path\":\"PUT /shop/profile/password/no-authentication/certificated-by-sms\"\
+                    ,\"status\":400,\"error\":\"Bad Request\",\"code\":\"M0136\",\"\
+                    message\":\"인증 실패 횟수를 초과하여 1시간 동안 인증 요청이 제한됩니다.\"}"
         "204":
           description: "204"
 components:
   schemas:
-    profile-address-1789523818:
-      type: object
-      properties:
-        city:
-          type: string
-          description: "(국내, 해외 겸용) 도시 (nullable)^|null"
-          nullable: true
-        streetAddress:
-          type: string
-          description: 도로명 주소 (nullable)^|경기도 성남시 대왕판교로645번길 16
-          nullable: true
-        countryCode:
-          type: string
-          description: 거주 국가 (nullable)^|KR
-          nullable: true
-        jibunAddress:
-          type: string
-          description: 지번 주소 (nullable)^|경기도 성남시 분당구 삼평동 629
-          nullable: true
-        zipCd:
-          type: string
-          description: 우편번호 (nullable)^|13487
-          nullable: true
-        state:
-          type: string
-          description: "(국내, 해외 겸용) 국내: 군/구, 해외: 주 (nullable)^|null"
-          nullable: true
-        jibunAddressDetail:
-          type: string
-          description: 지번 상세 주소 (nullable)^|NHN
-          nullable: true
-        streetAddressDetail:
-          type: string
-          description: "도로명 상세 주소 (nullable)^|삼평동, NHN 플레이뮤지엄"
-          nullable: true
-    profile-next-grade-1592249192:
-      required:
-      - currentGradeNo
-      - nextGradeNo
-      type: object
-      properties:
-        gradeEvaluationConfig:
-          type: object
-          properties:
-            evaluationCondition:
-              type: string
-              description: "회원 등급 평가 상세 조건 (BUY_CONFIRM : 구매 확정 상태 기준 (default), PAY_DONE\
-                \ : 결제 완료 상태 기준, DELIVERY_ING : 배송중 상태 기준, DELIVERY_DONE : 배송 완료 상\
-                태 기준) (nullable)^|AMT_OR_CNT"
-              nullable: true
-            evaluationPeriod:
-              type: number
-              description: "회원 등급 평가 기간 (0 : 전체) (nullable)^|0"
-              nullable: true
-            dayOfAdjustment:
-              type: number
-              description: 회원 등급 조정일 (nullable)^|1
-              nullable: true
-            validPeriod:
-              type: number
-              description: 회원 등급 유지 기간 (nullable)^|1
-              nullable: true
-            evaluationDetailCondition:
-              type: string
-              description: 회원 등급 평가 상세 조건 (nullable)^|BUY_CONFIRM
-              nullable: true
-          description: "회원 등급 평가 조건 (PAY_AMT : 구매금액, PAY_CNT : 구매횟수, AMT_AND_CNT :\
-            \ 구매금액 and 구매횟수, AMT_OR_CNT : 구매금액 or 구매횟수) (nullable)^|null"
-        currentGradeNo:
-          type: number
-          description: 현재 등급 번호^|10
-        nextGradeNo:
-          type: number
-          description: 다음 등급 번호^|11
-        currentPerformance:
-          required:
-          - orderAmount
-          - orderCount
-          type: object
-          properties:
-            orderAmount:
-              type: number
-              description: 총 주문금액
-            orderCount:
-              type: number
-              description: 총 주문수^|1
-          description: 현재 실적 (nullable)^|null
-        nextGradeEvaluationDate:
-          type: string
-          description: 다음 예상 등급 평가일 (nullable)^|2026-06-16
-          nullable: true
-    profile-ci-exists768970653:
-      required:
-      - exist
-      type: object
-      properties:
-        exist:
-          type: boolean
-          description: 존재 여부^|false
-        status:
-          type: string
-          description: "회원 상태 (대기: WAITING, 가입완료: ACTIVE, 휴면: FREEZE or DORMANT, 이\
-            용정지: PAUSED, 탈퇴 : WITHDRAWN) (nullable)^|null"
-          nullable: true
-    profile-check-password-1287854604:
-      required:
-      - key
-      - message
-      type: object
-      properties:
-        message:
-          type: string
-          description: message^|로그인을 10회 이상 실패하였습니다. 자동등록방지 문자 입력 후 다시 시도해주세요.
-        key:
-          type: string
-          description: key^|member:PasswordCheck:mallNo:id
-    profile-1325995201:
+    profile-openid667111498:
       required:
       - adultCertificated
       - agreedTerms
       - agreedTermsInfos
       - directMailAgreed
-      - extraInfo
-      - hasCi
       - joinYmdt
-      - memberGradeNo
+      - loginCount
+      - mallName
+      - memberGradeName
+      - memberGroupNames
       - memberGroups
-      - memberId
       - memberNo
       - memberStatus
       - memberType
       - principalCertificated
+      - providerTypes
+      - pushNotificationAgreed
       - smsAgreed
       type: object
       properties:
-        directMailDisagreeYmdt:
+        birthday:
           type: string
-          description: 광고 우편물(DM) 수신 거부 일시 (nullable)^|2026-06-16 15:20
+          description: 생년월일 (nullable)^|19900101
           nullable: true
-        businessName:
+        mallName:
           type: string
-          description: 회사명 (nullable)^|null
+          description: 쇼핑몰 이름^|테스트몰
+        city:
+          type: string
+          description: "(국내, 해외 겸용) 도시 (nullable)^|null"
           nullable: true
         countryCd:
           type: string
           description: 거주 국가 (nullable)^|null
           nullable: true
-        zipCd:
-          type: string
-          description: 우편번호 (nullable)^|null
-          nullable: true
-        memberGradeImageUrl:
-          type: string
-          description: 회원 등급 이미지 (nullable)^|uploadedFileName.jpg
-          nullable: true
-        directMailAgreeYmdt:
-          type: string
-          description: 광고 우편물(DM) 수신 동의 일시 (nullable)^|2026-06-16 15:20
-          nullable: true
-        directMailAgreed:
-          type: boolean
-          description: 광고 우편물(DM) 수신 동의 여부^|false
-        additionalInfo:
-          type: string
-          description: "추가 정보 - jsonString 형태, server api 조회 시 additionalInfo 로 바이\
-            \ 패스 해줍니다. (nullable)^|{\"hello\":\"value\"}"
-          nullable: true
-        joinYmdt:
-          type: string
-          description: 가입 일시^|2026-06-16 15:20
-        state:
-          type: string
-          description: "(국내, 해외 겸용) 국내: 군/구, 해외: 주 (nullable)^|null"
-          nullable: true
-        memberId:
-          type: string
-          description: 회원 아이디^|gildong
-        lastLoginYmdt:
-          type: string
-          description: 최근 접속 시간 (nullable)^|2026-06-16T15:20:27.444733781
-          nullable: true
-        certificationType:
-          type: string
-          description: 인증 타입 (nullable)^|MOBILE/SMS/EMAIL
-          nullable: true
-        providerTypes:
-          type: array
-          description: "연동된 SNS 리스트 (nullable)^|[\"NAVER\"]"
-          nullable: true
-          items:
-            type: string
-        smsAgreed:
-          type: boolean
-          description: 단문메시지서비스(SMS) 동의 여부^|false
-        jibunAddress:
-          type: string
-          description: 도로명 주소 (지번 주소) (nullable)^|null
-          nullable: true
-        smsAgreeYmdt:
-          type: string
-          description: 단문메시지서비스(SNS) 동의 일시 (nullable)^|2026-06-16 15:20
-          nullable: true
-        refundBank:
-          type: string
-          description: 환불 계좌 은행 (nullable)^|null
-          nullable: true
-        firstName:
-          type: string
-          description: 이름 (nullable)^|홍길동
-          nullable: true
-        memberNo:
-          type: number
-          description: 회원 번호^|1
-        refundBankDepositorName:
-          type: string
-          description: 환불 계좌 예금주명 (nullable)^|null
-          nullable: true
-        telephoneNo:
-          type: string
-          description: 일반 전화 번호 (nullable)^|03111111111
-          nullable: true
-        customTermsAgreement:
-          type: array
-          items:
-            required:
-            - updateYmdt
-            type: object
-            properties:
-              isAgree:
-                type: boolean
-                description: 동의 여부 (nullable)^|true
-                nullable: true
-              updateYmdt:
-                type: string
-                description: 동의 일시^|2026-06-16T15:20:27.459127411
-              customTermsNo:
-                type: number
-                description: 추가 동의 항목 번호 (nullable)^|1
-                nullable: true
-        refundBankAccount:
-          type: string
-          description: 환불 계좌 번호
-          nullable: true
-        extraInfo:
-          type: array
-          description: 회원 추가항목 정보
-          items:
-            required:
-            - extraInfoNo
-            - extraInfoOptionNos
-            type: object
-            properties:
-              extraInfoOptionNos:
-                type: array
-                description: "추가항목 옵션 번호 목록^|[10, 11, 12]"
-                items:
-                  oneOf:
-                  - type: object
-                  - type: boolean
-                  - type: string
-                  - type: number
-              extraInfoOptionTextContent:
-                type: string
-                description: 추가항목 옵션 텍스트 답변 내용 (nullable)^|null
-                nullable: true
-              extraInfoNo:
-                type: number
-                description: 추가항목 번호^|1
-        memberGroupNames:
-          type: string
-          description: 회원 그룹 이름 (nullable)^|테스트그룹
-          nullable: true
-        birthday:
-          type: string
-          description: 생년월일. yyyyMMdd (nullable)^|null
-          nullable: true
-        mallName:
-          type: string
-          description: 쇼핑몰 이름 (nullable)^|길동몰
-          nullable: true
-        lastName:
-          type: string
-          description: 성 (nullable)^|홍길동
-          nullable: true
-        city:
-          type: string
-          description: "(국내, 해외 겸용) 도시 (nullable)^|null"
-          nullable: true
-        hasCi:
-          type: boolean
-          description: CI 보유 여부^|false
         memberStatus:
           type: string
           description: 회원 상태^|ACTIVE
@@ -3514,16 +3486,34 @@ components:
           type: string
           description: 회원 이름 (nullable)^|홍길동
           nullable: true
-        providerType:
+        zipCd:
           type: string
-          description: 마지막 연동 SNS (nullable)^|NAVER
+          description: 우편번호 (nullable)^|null
           nullable: true
+        pushNotificationAgreed:
+          type: boolean
+          description: 푸시 알림 동의 여부^|false
         principalCertificated:
           type: boolean
-          description: 인증 여부^|false
+          description: 본인인증 여부^|false
+        providerType:
+          type: string
+          description: 마지막으로 연동된 외부 IDP (nullable)^|null
+          nullable: true
         lastLoginIp:
           type: string
-          description: 마지막 접속 IP (nullable)^|127.0.0.1
+          description: 최근 접속 IP (nullable)^|127.0.0.1
+          nullable: true
+        directMailAgreeYmdt:
+          type: string
+          description: 이메일 알림 동의 일시^|2026-12-09 10:15
+          nullable: true
+        directMailAgreed:
+          type: boolean
+          description: 이메일 알림 동의 여부^|false
+        additionalInfo:
+          type: string
+          description: 추가정보 (nullable)^|null
           nullable: true
         nickname:
           type: string
@@ -3531,7 +3521,7 @@ components:
           nullable: true
         memberGroups:
           type: array
-          description: 회원 그룹
+          description: 그룹 목록
           items:
             required:
             - memberGroupDescription
@@ -3541,114 +3531,166 @@ components:
             properties:
               memberGroupName:
                 type: string
-                description: 그룹 이름^|테스트그룹
+                description: 그룹 이름^|신규회원
               memberGroupDescription:
                 type: string
-                description: 그룹 설명^|설명
+                description: 그룹 설명^|신규
               memberGroupNo:
                 type: number
-                description: 그룹 번호^|0
-        recommender:
+                description: 그룹 번호^|201
+        joinYmdt:
           type: string
-          description: 추천한 회원 아이디 (nullable)^|null
+          description: 가입일시^|2026-12-09 10:15
+        state:
+          type: string
+          description: "(국내, 해외 겸용) 국내: 군/구, 해외: 주 (nullable)^|null"
           nullable: true
         email:
           type: string
-          description: 이메일 주소 (nullable)^|gildong2@nhn.com
+          description: 이메일 (nullable)^|01012345678
           nullable: true
         agreedTermsInfos:
           type: array
-          description: 선택 동의 항목 상세
+          description: 선택 동의 항목 정보
           items:
             required:
             - agreementYmdt
+            - termsType
             type: object
             properties:
               agreementYmdt:
                 type: string
-                description: 동의 일시^|2026-06-16 15:20
+                description: 동의일시^|2026-12-09 10:15
               customTermsNo:
-                type: number
+                type: string
                 description: 추가 동의 항목 번호 (nullable)^|null
                 nullable: true
               termsType:
                 type: string
-                description: "동의 타입 (MALL_INTRODUCTION, USE, E_COMMERCE, PI_PROCESS,\
-                  \ PI_COLLECTION_AND_USE_REQUIRED, PI_COLLECTION_AND_USE_OPTIONAL,\
-                  \ PI_PROCESS_CONSIGNMENT, PI_THIRD_PARTY_PROVISION, PI_COLLECTION_AND_USE_FOR_GUEST_ON_ARTICLE,\
-                  \ ACCESS_GUIDE, WITHDRAWAL_GUIDE, PI_SELLER_PROVISION, PI_COLLECTION_AND_USE_ON_ORDER,\
-                  \ ORDER_INFO_AGREE, CLEARANCE_INFO_COLLECTION_AND_USE, TRANSFER_AGREE)^|null"
-                nullable: true
+                description: 선택 동의 유형^|PI_PROCESS_CONSIGNMENT
         jibunDetailAddress:
           type: string
-          description: 도로명 주소 상세 (지번 주소) (nullable)^|null
+          description: 지번주소 상세 (nullable)^|null
+          nullable: true
+        memberId:
+          type: string
+          description: 회원 아이디 (nullable)^|
           nullable: true
         agreedTerms:
-          type: array
-          description: 선택 동의 항목^|ACCESS_GUIDE
-          items:
-            type: string
+          type: string
+          description: 선택 동의 항목 정보(deprecated)
+          enum:
+          - "MALL_INTRODUCTION: 쇼핑몰/회사 소개"
+          - "USE: 이용약관"
+          - "E_COMMERCE: 전자금융거래 이용약관"
+          - "PI_PROCESS: 개인정보처리방침"
+          - "PI_COLLECTION_AND_USE_REQUIRED: 회원가입시 개인정보 수집/이용(필수)"
+          - "PI_COLLECTION_AND_USE_OPTIONAL: 회원가입시 개인정보 수집/이용(선택)"
+          - "PI_PROCESS_CONSIGNMENT: 개인정보 처리/위탁"
+          - "PI_THIRD_PARTY_PROVISION: 개인정보 제3자 제공"
+          - "PI_COLLECTION_AND_USE_FOR_GUEST_ON_ARTICLE: 비회원 게시글/문의글 작성 시 개인정보 수집\
+            /이용"
+          - "ACCESS_GUIDE: 이용 안내"
+          - "WITHDRAWAL_GUIDE: 탈퇴 안내"
+          - "PI_SELLER_PROVISION: 개인정보 판매자 제공"
+          - "PI_COLLECTION_AND_USE_ON_ORDER: 회원 주문 시 개인정보 수집/이용"
+          - "ORDER_INFO_AGREE: 주문정보 동의"
+          - "CLEARANCE_INFO_COLLECTION_AND_USE: 통관정보 수집/이용"
+          - "TRANSFER_AGREE: 개인정보 국외이전 동의"
+        lastLoginYmdt:
+          type: string
+          description: 최근 접속시각
+          nullable: true
         address:
           type: string
-          description: 도로명 주소 (nullable)^|null
+          description: 도로명주소 (nullable)^|null
           nullable: true
         adultCertificated:
           type: boolean
-          description: 성인 인증 여부^|false
+          description: 성인인증 여부^|false
         mobileCountryCode:
           type: string
           description: 국제전화번호 코드 (nullable)^|null
           nullable: true
+        smsAgreed:
+          type: boolean
+          description: SMS 알림 동의 여부^|false
         adultCertificatedYmdt:
           type: string
-          description: 성인 인증 일시 (nullable)^|2026-06-16 15:20
+          description: 성인인증 일시^|2026-12-09 10:15
           nullable: true
         sex:
           type: string
-          description: "성별 (F, M) (nullable)^|M"
+          description: 성별 (nullable)^|X
           nullable: true
+        providerTypes:
+          type: array
+          description: "연동된 간편로그인 서비스 목록^|[]"
+          items:
+            oneOf:
+            - type: object
+            - type: boolean
+            - type: string
+            - type: number
         joinTypeName:
           type: string
-          description: 가입 경로 (nullable)^|PC_WEB
+          description: 가입 경로 (nullable)^|PC
+          nullable: true
+        jibunAddress:
+          type: string
+          description: 지번주소 (nullable)^|null
+          nullable: true
+        smsAgreeYmdt:
+          type: string
+          description: SMS 알림 동의 일시^|2026-12-09 10:15
           nullable: true
         mobileNo:
           type: string
-          description: 핸드폰 번호 (nullable)^|01011112222
-          nullable: true
-        smsDisagreeYmdt:
-          type: string
-          description: 단문메시지서비스(SNS) 거부 일시 (nullable)^|2026-06-16 15:20
+          description: 휴대폰번호 (nullable)^|null
           nullable: true
         loginCount:
           type: number
-          description: 로그인 횟수 (nullable)^|1
+          description: 로그인 횟수^|1
+        refundBank:
+          type: string
+          description: 환불 계좌 은행 (nullable)^|null
+          nullable: true
+        memberNo:
+          type: number
+          description: 회원번호^|1000
+        refundBankDepositorName:
+          type: string
+          description: 환불 계좌 예금주명 (nullable)^|null
           nullable: true
         memberGradeName:
           type: string
-          description: 회원 등급 이름 (nullable)^|VVIP
-          nullable: true
-        memberGradeNo:
-          type: number
-          description: 회원 등급 번호^|1
-        registrationNo:
+          description: 등급 이름^|기본등급
+        telephoneNo:
           type: string
-          description: 사업자 등록번호 (nullable)^|null
+          description: 전화번호 (nullable)^|null
           nullable: true
         oauthIdNo:
           type: string
-          description: Open Id Key (nullable)^|123456
+          description: IDP 아이디 (nullable)^|12345678
           nullable: true
         detailAddress:
           type: string
-          description: 도로명 주소 상세 (nullable)^|null
+          description: 도로명주소 상세 (nullable)^|null
+          nullable: true
+        pushNotificationAgreeYmdt:
+          type: string
+          description: 푸시 알림 동의 일시^|2026-12-09 10:15
           nullable: true
         memberType:
           type: string
-          description: 회원 구분
-          enum:
-          - "MALL: 일반 회원"
-          - "SYNC_ID: 연동형 회원"
-          - "OPEN_ID: 간편로그인 회원"
+          description: 회원 유형^|OPEN_ID
+        refundBankAccount:
+          type: string
+          description: 환불 계좌번호 (nullable)^|null
+          nullable: true
+        memberGroupNames:
+          type: string
+          description: "전체 그룹 이름(, 로 구분)^|신규회원"
     profile-id-email1770998150:
       required:
       - result
@@ -3657,34 +3699,18 @@ components:
         result:
           type: string
           description: 메일 발송 대상 이메일^|email@nhn.com
-    profile-dormancy48509162:
+    profile-id-email1902779622:
       required:
-      - dormantDate
-      - dormantDateTime
-      - joinDate
-      - lastLoginDateTime
-      - signUpDateTime
+      - code
+      - message
       type: object
       properties:
-        lastLoginDateTime:
+        code:
           type: string
-          description: 최근 접속 일시(nullable)^|2026-06-16 15:20
-        joinDate:
+          description: code^|M0308
+        message:
           type: string
-          description: joinDateTime으로 대체됨. 가입 일시^|2026-06-16 15:20
-        dormantDate:
-          type: string
-          description: dormantDateTime으로 대체됨. 휴면 전환 일시^|2026-06-16 15:20
-        signUpDateTime:
-          type: string
-          description: 가입 일시^|2026-06-16 15:20
-        dormantDateTime:
-          type: string
-          description: 휴면 전환 일시^|2026-06-16 15:20
-        memberName:
-          type: string
-          description: 이름 (nullable)^|홍길동
-          nullable: true
+          description: message^|인증번호 발송을 연속으로 요청할 수 없습니다. 10분 뒤 재시도 해주세요.
     profile-grade-1017060239:
       required:
       - accumulationRate
@@ -3821,42 +3847,6 @@ components:
         matched:
           type: boolean
           description: 일치 여부^|true
-    profile-change-password-after-cert-1055517755:
-      required:
-      - certificationNumber
-      - findMethod
-      - key
-      - memberId
-      - newPassword
-      type: object
-      properties:
-        findMethod:
-          type: string
-          description: 비밀번호 찾기 방법^|MOBILE
-          enum:
-          - "문자: SMS"
-          - "이메일: EMAIL"
-          - "휴대폰: MOBILE"
-        certificationNumber:
-          type: string
-          description: 인증번호^|123456
-        newPassword:
-          type: string
-          description: 변경할 비밀번호^|passowrd
-        key:
-          type: string
-          description: 본인인증 키^|ABCDEFGH
-        memberId:
-          type: string
-          description: 아이디^|nhncommerce
-    profile-non-masking-1321884890:
-      required:
-      - password
-      type: object
-      properties:
-        password:
-          type: string
-          description: 비밀번호^|password
     profile-brand-oauth-355872038:
       type: object
       properties:
@@ -3882,6 +3872,14 @@ components:
           type: boolean
           description: 푸시 알림 수신 동의 여부 (nullable)^|null
           nullable: true
+    profile-check-password-1321884890:
+      required:
+      - password
+      type: object
+      properties:
+        password:
+          type: string
+          description: 비밀번호^|password
     member-grades494184672:
       type: array
       items:
@@ -3979,174 +3977,6 @@ components:
           type: boolean
           description: 마케팅 개인정보 수집/이용 동의 여부
           nullable: true
-    profile-find-id-1405487762:
-      type: array
-      items:
-        required:
-        - email
-        - id
-        - joinYmdt
-        - memberName
-        - mobileNo
-        - providers
-        - status
-        type: object
-        properties:
-          memberName:
-            type: string
-            description: 이름^|홍길동
-          joinYmdt:
-            type: string
-            description: 가입일시^|2026-06-16 15:20
-          mobileNo:
-            type: string
-            description: 휴대폰번호^|010-1234-5678
-          id:
-            type: string
-            description: 아이디 혹은 오픈아이디 타입^|test01
-          providers:
-            type: array
-            description: "소셜 로그인 제공자 (PAYCO, NAVER, KAKAO, KAKAO_SYNC, FACEBOOK, LINE,\
-              \ APPLE, GOOGLE, APP_CARD)^|[]"
-            items:
-              oneOf:
-              - type: object
-              - type: boolean
-              - type: string
-              - type: number
-          email:
-            type: string
-            description: 이메일주소^|test@shopby.com
-          status:
-            type: string
-            description: 회원 상태^|ACTIVE
-            enum:
-            - "WAITING: 가입대기"
-            - "ACTIVE: 가입완료"
-            - "WITHDRAWN: 회원 탈퇴"
-            - "FREEZE: 휴면"
-            - "DORMANT: 휴면"
-            - "PAUSED: 일시 이용정지"
-            - "PENDING: 승인대기"
-    profile-openid-858639222:
-      type: object
-      properties:
-        birthday:
-          type: string
-          description: 생년월일 (nullable)^|null
-          nullable: true
-        lastName:
-          type: string
-          description: 성 (nullable)^|null
-          nullable: true
-        address:
-          type: string
-          description: 도로명주소 (nullable)^|null
-          nullable: true
-        mobileCountryCode:
-          type: string
-          description: 국제전화번호 코드 (nullable)^|null
-          nullable: true
-        certificated:
-          type: boolean
-          description: 인증확인 여부 (nullable)^|null
-          nullable: true
-        city:
-          type: string
-          description: "(국내, 해외 겸용) 도시 (nullable)^|null"
-          nullable: true
-        smsAgreed:
-          type: boolean
-          description: SMS 알림 수신 동의 여부 (nullable)^|null
-          nullable: true
-        sex:
-          type: string
-          description: 성별 (nullable)^|null
-          nullable: true
-        countryCd:
-          type: string
-          description: 거주 국가 (nullable)^|null
-          nullable: true
-        jibunAddress:
-          type: string
-          description: 지번주소 (nullable)^|null
-          nullable: true
-        memberName:
-          type: string
-          description: 이름 (nullable)^|null
-          nullable: true
-        zipCd:
-          type: string
-          description: 우편번호 (nullable)^|null
-          nullable: true
-        mobileNo:
-          type: string
-          description: 휴대폰번호 (nullable)^|null
-          nullable: true
-        pushNotificationAgreed:
-          type: boolean
-          description: 푸시 알림 수신 동의 여부 (nullable)^|null
-          nullable: true
-        firstName:
-          type: string
-          description: 이름) (nullable)^|null
-          nullable: true
-        telephoneNo:
-          type: string
-          description: 전화번호 (nullable)^|null
-          nullable: true
-        joinTermsAgreements:
-          type: array
-          description: "선택 동의 항목 (nullable)^|[PERSONAL_PROCESS_CONSIGNMENT, PERSONAL_THIRD_PARTY_PROVISION]"
-          nullable: true
-          items:
-            oneOf:
-            - type: object
-            - type: boolean
-            - type: string
-            - type: number
-        directMailAgreed:
-          type: boolean
-          description: 이메일 알림 수신 동의 여부 (nullable)^|null
-          nullable: true
-        nickname:
-          type: string
-          description: 닉네임 (nullable)^|null
-          nullable: true
-        detailAddress:
-          type: string
-          description: 도로명주소 상세 (nullable)^|null
-          nullable: true
-        customTermsNos:
-          type: array
-          description: "추가 선택 동의 항목 (nullable)^|[]"
-          nullable: true
-          items:
-            oneOf:
-            - type: object
-            - type: boolean
-            - type: string
-            - type: number
-        state:
-          type: string
-          description: "(국내, 해외 겸용) 국내: 군/구, 해외: 주 (nullable)^|null"
-          nullable: true
-        email:
-          type: string
-          description: 이메일 (nullable)^|null
-          nullable: true
-        jibunDetailAddress:
-          type: string
-          description: 지번주소 상세 (nullable)^|null
-          nullable: true
-    profile-id-email1633415553:
-      required:
-      - url
-      type: object
-      properties:
-        url:
-          type: string
-          description: 아이디 변경 화면 url^|https://www.shoppingmall.com/member/id
     profile-blocked-members1076412467:
       required:
       - totalCount
@@ -4166,38 +3996,6 @@ components:
               blockedMemberNo:
                 type: number
                 description: 차단된 회원 번호^|2
-    member-groups-2025495528:
-      type: array
-      items:
-        required:
-        - description
-        - name
-        - "no"
-        - reserveBenefit
-        type: object
-        properties:
-          "no":
-            type: number
-            description: 그룹번호^|0
-          name:
-            type: string
-            description: 그룹명^|name
-          description:
-            type: string
-            description: 그룹 설명^|description
-          reserveBenefit:
-            required:
-            - reserveRate
-            - used
-            type: object
-            properties:
-              reserveRate:
-                type: number
-                description: 적립금 혜택 적립률^|0
-              used:
-                type: boolean
-                description: 적립금 혜택 사용여부^|false
-            description: 적립금 혜택
     profile-expel1984732883:
       type: object
       properties:
@@ -4209,22 +4007,6 @@ components:
           type: string
           description: 비밀번호 (Mall 회원의 경우만 필수) (nullable)^|password
           nullable: true
-    profile-password-no-authentication-certificated-by-email-645209750:
-      required:
-      - certificationNumber
-      - memberId
-      - newPassword
-      type: object
-      properties:
-        certificationNumber:
-          type: string
-          description: 인증번호^|123456
-        newPassword:
-          type: string
-          description: 변경할 비밀번호^|newPassword
-        memberId:
-          type: string
-          description: 변경 대상 아이디^|memberId
     profile-member-extra-infos-1686285859:
       required:
       - memberSummaryExtraInfos
@@ -4267,18 +4049,6 @@ components:
               memberNo:
                 type: number
                 description: 회원번호^|1000
-    profile-synchronize-1039092624:
-      required:
-      - id
-      - password
-      type: object
-      properties:
-        password:
-          type: string
-          description: 비밀번호^|password
-        id:
-          type: string
-          description: 회원 아이디^|account
     profile800016397:
       required:
       - extraInfo
@@ -4456,47 +4226,757 @@ components:
               extraInfoNo:
                 type: number
                 description: 추가항목 번호^|1
-    profile-find-password1588305481:
+    companies-business-exist-1571895320:
       required:
-      - memberId
-      - uri
+      - exist
       type: object
       properties:
-        uri:
-          type: string
-          description: 비밀번호 변경 화면 uri^|https://www.shoppingmall.com/member/resetPassword
+        exist:
+          type: boolean
+          description: 존재 여부
+    profile-password-sending-email-with-url-1261280262:
+      required:
+      - memberId
+      - url
+      type: object
+      properties:
         content:
           type: string
-          description: 추가로 전달할 내용 (nullable)^|null
+          description: 추가로 전달할 내용 (nullable)^|
           nullable: true
+        url:
+          type: string
+          description: 비밀번호 변경 화면 uri^|https://www.shoppingmall.com/member/resetPassword
         memberId:
           type: string
           description: 회원 ID^|memberId
-    profile-dormancy1343096684:
+    config-member-extra-info495587874:
       required:
-      - authType
-      - certificationNumber
-      - email
-      - mobileNo
+      - extraInfoContents
       type: object
       properties:
-        certificationNumber:
+        extraInfoContents:
+          type: array
+          description: "회원정보 추가항목 목록^|[ExtraInfoSummaryContent(extraInfoNo=1, extraInfoName=항\
+            목명, status=USED, extraInfoType=DROPDOWN, extraInfoOptions=[ExtraInfoOptionSummary(extraInfoOptionNo=10,\
+            \ extraInfoOptionName=옵션값-1), ExtraInfoOptionSummary(extraInfoOptionNo=11,\
+            \ extraInfoOptionName=옵션값-2)])]"
+          items:
+            required:
+            - extraInfoName
+            - extraInfoNo
+            - extraInfoOptions
+            - extraInfoType
+            - status
+            type: object
+            properties:
+              extraInfoNo:
+                type: number
+                description: 항목 번호^|1
+              extraInfoName:
+                type: string
+                description: 항목 명^|항목명
+              extraInfoType:
+                type: string
+                description: 항목 타입^|DROPDOWN
+              extraInfoOptions:
+                type: array
+                description: "옵션 목록^|[ExtraInfoOptionSummary(extraInfoOptionNo=10,\
+                  \ extraInfoOptionName=옵션값-1), ExtraInfoOptionSummary(extraInfoOptionNo=11,\
+                  \ extraInfoOptionName=옵션값-2)]"
+                items:
+                  required:
+                  - extraInfoOptionName
+                  - extraInfoOptionNo
+                  type: object
+                  properties:
+                    extraInfoOptionName:
+                      type: string
+                      description: 옵션 명^|옵션값-1
+                    extraInfoOptionNo:
+                      type: number
+                      description: 옵션 번호^|10
+              status:
+                type: string
+                description: 사용 상태^|USED
+    profile-mobile-exist578354644:
+      required:
+      - memberId
+      - mobileNoExist
+      - status
+      type: object
+      properties:
+        mobileNoExist:
+          type: boolean
+          description: 번호 존재 여부^|true
+        status:
           type: string
-          description: 인증 번호^|
-        mobileNo:
+          description: 회원 상태^|ACTIVE
+        memberId:
           type: string
-          description: 휴대폰 번호^|
-        authType:
+          description: 해당 휴대폰 번호로 등록되어있는 마스킹된 회원 ID^|membe***
+    profile-blocked-members-605522724:
+      required:
+      - blockedMemberNo
+      type: object
+      properties:
+        blockedMemberNo:
+          type: number
+          description: 차단 대상 회원 번호^|123
+    profile-find-id-927322110:
+      type: array
+      items:
+        required:
+        - email
+        - id
+        - joinYmdt
+        - memberName
+        - mobileNo
+        - providers
+        - status
+        type: object
+        properties:
+          memberName:
+            type: string
+            description: 이름^|홍길동
+          joinYmdt:
+            type: string
+            description: 가입일시^|2026-12-09 10:15
+          mobileNo:
+            type: string
+            description: 휴대폰번호^|010-1234-5678
+          id:
+            type: string
+            description: 아이디 혹은 오픈아이디 타입^|test01
+          providers:
+            type: array
+            description: "소셜 로그인 제공자 (PAYCO, NAVER, KAKAO, KAKAO_SYNC, FACEBOOK, LINE,\
+              \ APPLE, GOOGLE, APP_CARD)^|[]"
+            items:
+              oneOf:
+              - type: object
+              - type: boolean
+              - type: string
+              - type: number
+          email:
+            type: string
+            description: 이메일주소^|test@shopby.com
+          status:
+            type: string
+            description: 회원 상태^|ACTIVE
+            enum:
+            - "WAITING: 가입대기"
+            - "ACTIVE: 가입완료"
+            - "WITHDRAWN: 회원 탈퇴"
+            - "FREEZE: 휴면"
+            - "DORMANT: 휴면"
+            - "PAUSED: 일시 이용정지"
+            - "PENDING: 승인대기"
+    profile-password-1031112528:
+      required:
+      - currentPassword
+      - willChangeNextTime
+      type: object
+      properties:
+        newPassword:
           type: string
-          description: 인증 타입^|NONE
-          enum:
-          - "인증 사용 안함: NONE"
-          - "SMS 인증: SMS"
-          - "이메일 인증: EMAIL"
+          description: 변경할 비밀번호 (willChangeNextTime true이면 넣지 않아도 됨) (nullable)^|password1
+          nullable: true
+        willChangeNextTime:
+          type: boolean
+          description: 다음에 변경 여부^|false
+        currentPassword:
+          type: string
+          description: 기존 비밀번호^|password
+    profile-address-1789523818:
+      type: object
+      properties:
+        city:
+          type: string
+          description: "(국내, 해외 겸용) 도시 (nullable)^|null"
+          nullable: true
+        streetAddress:
+          type: string
+          description: 도로명 주소 (nullable)^|경기도 성남시 대왕판교로645번길 16
+          nullable: true
+        countryCode:
+          type: string
+          description: 거주 국가 (nullable)^|KR
+          nullable: true
+        jibunAddress:
+          type: string
+          description: 지번 주소 (nullable)^|경기도 성남시 분당구 삼평동 629
+          nullable: true
+        zipCd:
+          type: string
+          description: 우편번호 (nullable)^|13487
+          nullable: true
+        state:
+          type: string
+          description: "(국내, 해외 겸용) 국내: 군/구, 해외: 주 (nullable)^|null"
+          nullable: true
+        jibunAddressDetail:
+          type: string
+          description: 지번 상세 주소 (nullable)^|NHN
+          nullable: true
+        streetAddressDetail:
+          type: string
+          description: "도로명 상세 주소 (nullable)^|삼평동, NHN 플레이뮤지엄"
+          nullable: true
+    profile-dormancy-148870682:
+      required:
+      - dormantDate
+      - dormantDateTime
+      - joinDate
+      - lastLoginDateTime
+      - signUpDateTime
+      type: object
+      properties:
+        lastLoginDateTime:
+          type: string
+          description: 최근 접속 일시(nullable)^|2026-12-09 10:15
+        joinDate:
+          type: string
+          description: joinDateTime으로 대체됨. 가입 일시^|2026-12-09 10:15
+        dormantDate:
+          type: string
+          description: dormantDateTime으로 대체됨. 휴면 전환 일시^|2026-12-09 10:15
+        signUpDateTime:
+          type: string
+          description: 가입 일시^|2026-12-09 10:15
+        dormantDateTime:
+          type: string
+          description: 휴면 전환 일시^|2026-12-09 10:15
+        memberName:
+          type: string
+          description: 이름 (nullable)^|홍길동
+          nullable: true
+    profile-ci-exists768970653:
+      required:
+      - exist
+      type: object
+      properties:
+        exist:
+          type: boolean
+          description: 존재 여부^|false
+        status:
+          type: string
+          description: "회원 상태 (대기: WAITING, 가입완료: ACTIVE, 휴면: FREEZE or DORMANT, 이\
+            용정지: PAUSED, 탈퇴 : WITHDRAWN) (nullable)^|null"
+          nullable: true
+    profile-check-password-1287854604:
+      required:
+      - key
+      - message
+      type: object
+      properties:
+        message:
+          type: string
+          description: message^|로그인을 10회 이상 실패하였습니다. 자동등록방지 문자 입력 후 다시 시도해주세요.
+        key:
+          type: string
+          description: key^|member:PasswordCheck:mallNo:id
+    profile-openid-273039886:
+      type: object
+      properties:
+        birthday:
+          type: string
+          description: 생년월일 (nullable)^|null
+          nullable: true
+        lastName:
+          type: string
+          description: 성 (nullable)^|null
+          nullable: true
+        city:
+          type: string
+          description: "(국내, 해외 겸용) 도시 (nullable)^|null"
+          nullable: true
+        countryCd:
+          type: string
+          description: 거주 국가 (nullable)^|null
+          nullable: true
+        memberName:
+          type: string
+          description: 이름 (nullable)^|null
+          nullable: true
+        zipCd:
+          type: string
+          description: 우편번호 (nullable)^|null
+          nullable: true
+        pushNotificationAgreed:
+          type: boolean
+          description: 푸시 알림 수신 동의 여부 (nullable)^|null
+          nullable: true
+        recommenderId:
+          type: string
+          description: 추천인 아이디 (nullable)^|recommender01
+          nullable: true
+        directMailAgreed:
+          type: boolean
+          description: 이메일 알림 수신 동의 여부 (nullable)^|null
+          nullable: true
+        nickname:
+          type: string
+          description: 닉네임 (nullable)^|null
+          nullable: true
+        customTermsNos:
+          type: array
+          description: "추가 선택 동의 항목 (nullable)^|[]"
+          nullable: true
+          items:
+            oneOf:
+            - type: object
+            - type: boolean
+            - type: string
+            - type: number
+        state:
+          type: string
+          description: "(국내, 해외 겸용) 국내: 군/구, 해외: 주 (nullable)^|null"
+          nullable: true
         email:
           type: string
-          description: 이메일 주소^|
-    profile1847516858:
+          description: 이메일 (nullable)^|null
+          nullable: true
+        jibunDetailAddress:
+          type: string
+          description: 지번주소 상세 (nullable)^|null
+          nullable: true
+        address:
+          type: string
+          description: 도로명주소 (nullable)^|null
+          nullable: true
+        mobileCountryCode:
+          type: string
+          description: 국제전화번호 코드 (nullable)^|null
+          nullable: true
+        certificated:
+          type: boolean
+          description: 인증확인 여부 (nullable)^|null
+          nullable: true
+        smsAgreed:
+          type: boolean
+          description: SMS 알림 수신 동의 여부 (nullable)^|null
+          nullable: true
+        sex:
+          type: string
+          description: 성별 (nullable)^|null
+          nullable: true
+        jibunAddress:
+          type: string
+          description: 지번주소 (nullable)^|null
+          nullable: true
+        mobileNo:
+          type: string
+          description: 휴대폰번호 (nullable)^|null
+          nullable: true
+        firstName:
+          type: string
+          description: 이름) (nullable)^|null
+          nullable: true
+        telephoneNo:
+          type: string
+          description: 전화번호 (nullable)^|null
+          nullable: true
+        joinTermsAgreements:
+          type: array
+          description: "선택 동의 항목 (nullable)^|[PERSONAL_PROCESS_CONSIGNMENT, PERSONAL_THIRD_PARTY_PROVISION]"
+          nullable: true
+          items:
+            oneOf:
+            - type: object
+            - type: boolean
+            - type: string
+            - type: number
+        detailAddress:
+          type: string
+          description: 도로명주소 상세 (nullable)^|null
+          nullable: true
+    profile-change-password-after-cert-1055517755:
+      required:
+      - certificationNumber
+      - findMethod
+      - key
+      - memberId
+      - newPassword
+      type: object
+      properties:
+        findMethod:
+          type: string
+          description: 비밀번호 찾기 방법^|MOBILE
+          enum:
+          - "문자: SMS"
+          - "이메일: EMAIL"
+          - "휴대폰: MOBILE"
+        certificationNumber:
+          type: string
+          description: 인증번호^|123456
+        newPassword:
+          type: string
+          description: 변경할 비밀번호^|passowrd
+        key:
+          type: string
+          description: 본인인증 키^|ABCDEFGH
+        memberId:
+          type: string
+          description: 아이디^|nhncommerce
+    profile-id-email1633415553:
+      required:
+      - url
+      type: object
+      properties:
+        url:
+          type: string
+          description: 아이디 변경 화면 url^|https://www.shoppingmall.com/member/id
+    profile123728515:
+      required:
+      - adultCertificated
+      - agreedTerms
+      - agreedTermsInfos
+      - directMailAgreed
+      - extraInfo
+      - hasCi
+      - joinYmdt
+      - memberGradeNo
+      - memberGroups
+      - memberId
+      - memberNo
+      - memberStatus
+      - memberType
+      - principalCertificated
+      - smsAgreed
+      type: object
+      properties:
+        directMailDisagreeYmdt:
+          type: string
+          description: 광고 우편물(DM) 수신 거부 일시 (nullable)^|2026-12-09 10:15
+          nullable: true
+        businessName:
+          type: string
+          description: 회사명 (nullable)^|null
+          nullable: true
+        countryCd:
+          type: string
+          description: 거주 국가 (nullable)^|null
+          nullable: true
+        zipCd:
+          type: string
+          description: 우편번호 (nullable)^|null
+          nullable: true
+        memberGradeImageUrl:
+          type: string
+          description: 회원 등급 이미지 (nullable)^|uploadedFileName.jpg
+          nullable: true
+        directMailAgreeYmdt:
+          type: string
+          description: 광고 우편물(DM) 수신 동의 일시 (nullable)^|2026-12-09 10:15
+          nullable: true
+        directMailAgreed:
+          type: boolean
+          description: 광고 우편물(DM) 수신 동의 여부^|false
+        additionalInfo:
+          type: string
+          description: "추가 정보 - jsonString 형태, server api 조회 시 additionalInfo 로 바이\
+            \ 패스 해줍니다. (nullable)^|{\"hello\":\"value\"}"
+          nullable: true
+        joinYmdt:
+          type: string
+          description: 가입 일시^|2026-12-09 10:15
+        state:
+          type: string
+          description: "(국내, 해외 겸용) 국내: 군/구, 해외: 주 (nullable)^|null"
+          nullable: true
+        memberId:
+          type: string
+          description: 회원 아이디^|gildong
+        lastLoginYmdt:
+          type: string
+          description: 최근 접속 시간 (nullable)^|2026-12-09T10:15:09.323580121
+          nullable: true
+        certificationType:
+          type: string
+          description: 인증 타입 (nullable)^|MOBILE/SMS/EMAIL
+          nullable: true
+        providerTypes:
+          type: array
+          description: "연동된 SNS 리스트 (nullable)^|[\"NAVER\"]"
+          nullable: true
+          items:
+            type: string
+        smsAgreed:
+          type: boolean
+          description: 단문메시지서비스(SMS) 동의 여부^|false
+        jibunAddress:
+          type: string
+          description: 도로명 주소 (지번 주소) (nullable)^|null
+          nullable: true
+        smsAgreeYmdt:
+          type: string
+          description: 단문메시지서비스(SNS) 동의 일시 (nullable)^|2026-12-09 10:15
+          nullable: true
+        refundBank:
+          type: string
+          description: 환불 계좌 은행 (nullable)^|null
+          nullable: true
+        firstName:
+          type: string
+          description: 이름 (nullable)^|홍길동
+          nullable: true
+        memberNo:
+          type: number
+          description: 회원 번호^|1
+        refundBankDepositorName:
+          type: string
+          description: 환불 계좌 예금주명 (nullable)^|null
+          nullable: true
+        telephoneNo:
+          type: string
+          description: 일반 전화 번호 (nullable)^|03111111111
+          nullable: true
+        customTermsAgreement:
+          type: array
+          items:
+            required:
+            - updateYmdt
+            type: object
+            properties:
+              isAgree:
+                type: boolean
+                description: 동의 여부 (nullable)^|true
+                nullable: true
+              updateYmdt:
+                type: string
+                description: 동의 일시^|2026-12-09T10:15:09.343087272
+              customTermsNo:
+                type: number
+                description: 추가 동의 항목 번호 (nullable)^|1
+                nullable: true
+        refundBankAccount:
+          type: string
+          description: 환불 계좌 번호
+          nullable: true
+        extraInfo:
+          type: array
+          description: 회원 추가항목 정보
+          items:
+            required:
+            - extraInfoNo
+            - extraInfoOptionNos
+            type: object
+            properties:
+              extraInfoOptionNos:
+                type: array
+                description: "추가항목 옵션 번호 목록^|[10, 11, 12]"
+                items:
+                  oneOf:
+                  - type: object
+                  - type: boolean
+                  - type: string
+                  - type: number
+              extraInfoOptionTextContent:
+                type: string
+                description: 추가항목 옵션 텍스트 답변 내용 (nullable)^|null
+                nullable: true
+              extraInfoNo:
+                type: number
+                description: 추가항목 번호^|1
+        memberGroupNames:
+          type: string
+          description: 회원 그룹 이름 (nullable)^|테스트그룹
+          nullable: true
+        birthday:
+          type: string
+          description: 생년월일. yyyyMMdd (nullable)^|null
+          nullable: true
+        mallName:
+          type: string
+          description: 쇼핑몰 이름 (nullable)^|길동몰
+          nullable: true
+        lastName:
+          type: string
+          description: 성 (nullable)^|홍길동
+          nullable: true
+        city:
+          type: string
+          description: "(국내, 해외 겸용) 도시 (nullable)^|null"
+          nullable: true
+        hasCi:
+          type: boolean
+          description: CI 보유 여부^|false
+        memberStatus:
+          type: string
+          description: 회원 상태^|ACTIVE
+        memberName:
+          type: string
+          description: 회원 이름 (nullable)^|홍길동
+          nullable: true
+        providerType:
+          type: string
+          description: 마지막 연동 SNS (nullable)^|NAVER
+          nullable: true
+        principalCertificated:
+          type: boolean
+          description: 인증 여부^|false
+        lastLoginIp:
+          type: string
+          description: 마지막 접속 IP (nullable)^|127.0.0.1
+          nullable: true
+        nickname:
+          type: string
+          description: 닉네임 (nullable)^|null
+          nullable: true
+        memberGroups:
+          type: array
+          description: 회원 그룹
+          items:
+            required:
+            - memberGroupDescription
+            - memberGroupName
+            - memberGroupNo
+            type: object
+            properties:
+              memberGroupName:
+                type: string
+                description: 그룹 이름^|테스트그룹
+              memberGroupDescription:
+                type: string
+                description: 그룹 설명^|설명
+              memberGroupNo:
+                type: number
+                description: 그룹 번호^|0
+        recommender:
+          type: string
+          description: 추천한 회원 아이디 (nullable)^|null
+          nullable: true
+        email:
+          type: string
+          description: 이메일 주소 (nullable)^|gildong2@nhn.com
+          nullable: true
+        agreedTermsInfos:
+          type: array
+          description: 선택 동의 항목 상세
+          items:
+            required:
+            - agreementYmdt
+            type: object
+            properties:
+              agreementYmdt:
+                type: string
+                description: 동의 일시^|2026-12-09 10:15
+              customTermsNo:
+                type: number
+                description: 추가 동의 항목 번호 (nullable)^|null
+                nullable: true
+              termsType:
+                type: string
+                description: "동의 타입 (MALL_INTRODUCTION, USE, E_COMMERCE, PI_PROCESS,\
+                  \ PI_COLLECTION_AND_USE_REQUIRED, PI_COLLECTION_AND_USE_OPTIONAL,\
+                  \ PI_PROCESS_CONSIGNMENT, PI_THIRD_PARTY_PROVISION, PI_COLLECTION_AND_USE_FOR_GUEST_ON_ARTICLE,\
+                  \ ACCESS_GUIDE, WITHDRAWAL_GUIDE, PI_SELLER_PROVISION, PI_COLLECTION_AND_USE_ON_ORDER,\
+                  \ ORDER_INFO_AGREE, CLEARANCE_INFO_COLLECTION_AND_USE, TRANSFER_AGREE)^|null"
+                nullable: true
+        jibunDetailAddress:
+          type: string
+          description: 도로명 주소 상세 (지번 주소) (nullable)^|null
+          nullable: true
+        agreedTerms:
+          type: array
+          description: 선택 동의 항목^|ACCESS_GUIDE
+          items:
+            type: string
+        address:
+          type: string
+          description: 도로명 주소 (nullable)^|null
+          nullable: true
+        adultCertificated:
+          type: boolean
+          description: 성인 인증 여부^|false
+        mobileCountryCode:
+          type: string
+          description: 국제전화번호 코드 (nullable)^|null
+          nullable: true
+        adultCertificatedYmdt:
+          type: string
+          description: 성인 인증 일시 (nullable)^|2026-12-09 10:15
+          nullable: true
+        sex:
+          type: string
+          description: "성별 (F, M) (nullable)^|M"
+          nullable: true
+        joinTypeName:
+          type: string
+          description: 가입 경로 (nullable)^|PC_WEB
+          nullable: true
+        mobileNo:
+          type: string
+          description: 핸드폰 번호 (nullable)^|01011112222
+          nullable: true
+        smsDisagreeYmdt:
+          type: string
+          description: 단문메시지서비스(SNS) 거부 일시 (nullable)^|2026-12-09 10:15
+          nullable: true
+        loginCount:
+          type: number
+          description: 로그인 횟수 (nullable)^|1
+          nullable: true
+        memberGradeName:
+          type: string
+          description: 회원 등급 이름 (nullable)^|VVIP
+          nullable: true
+        memberGradeNo:
+          type: number
+          description: 회원 등급 번호^|1
+        registrationNo:
+          type: string
+          description: 사업자 등록번호 (nullable)^|null
+          nullable: true
+        oauthIdNo:
+          type: string
+          description: Open Id Key (nullable)^|123456
+          nullable: true
+        detailAddress:
+          type: string
+          description: 도로명 주소 상세 (nullable)^|null
+          nullable: true
+        memberType:
+          type: string
+          description: 회원 구분
+          enum:
+          - "MALL: 일반 회원"
+          - "SYNC_ID: 연동형 회원"
+          - "OPEN_ID: 간편로그인 회원"
+    member-groups-2025495528:
+      type: array
+      items:
+        required:
+        - description
+        - name
+        - "no"
+        - reserveBenefit
+        type: object
+        properties:
+          "no":
+            type: number
+            description: 그룹번호^|0
+          name:
+            type: string
+            description: 그룹명^|name
+          description:
+            type: string
+            description: 그룹 설명^|description
+          reserveBenefit:
+            required:
+            - reserveRate
+            - used
+            type: object
+            properties:
+              reserveRate:
+                type: number
+                description: 적립금 혜택 적립률^|0
+              used:
+                type: boolean
+                description: 적립금 혜택 사용여부^|false
+            description: 적립금 혜택
+    profile1117831038:
       required:
       - email
       - memberId
@@ -4582,7 +5062,8 @@ components:
           description: 이메일^|abcd@abc.com
         memberId:
           type: string
-          description: 회원 아이디^|test01
+          description: "회원 아이디 <br> 기본 규칙: 5~35자, 영문 대소문자·숫자·특수문자(-, _, ., @) 사용 가\
+            능, @는 1개만 허용^|test01"
         jibunDetailAddress:
           type: string
           description: 지번주소 상세 (nullable)^|629 NHN 플레이뮤지엄
@@ -4676,456 +5157,75 @@ components:
               extraInfoNo:
                 type: number
                 description: 추가항목 번호^|1
-    profile-password-no-authentication-after-certification1510601967:
+    profile-password-no-authentication-certificated-by-email-645209750:
       required:
-      - key
+      - certificationNumber
+      - memberId
       - newPassword
       type: object
       properties:
+        certificationNumber:
+          type: string
+          description: 인증번호^|123456
         newPassword:
           type: string
-          description: 변경할 비밀번호^|password
-        key:
-          type: string
-          description: 본인인증 키^|ABCDEFGH
-    profile-brand-oauth1379142226:
-      required:
-      - adultCertificated
-      - agreedTerms
-      - agreedTermsInfos
-      - directMailAgreed
-      - joinYmdt
-      - loginCount
-      - mallName
-      - memberGradeName
-      - memberGroupNames
-      - memberGroups
-      - memberNo
-      - memberStatus
-      - memberType
-      - principalCertificated
-      - providerTypes
-      - pushNotificationAgreed
-      - smsAgreed
-      type: object
-      properties:
-        birthday:
-          type: string
-          description: 생년월일 (nullable)^|19900101
-          nullable: true
-        mallName:
-          type: string
-          description: 쇼핑몰 이름^|테스트몰
-        city:
-          type: string
-          description: "(국내, 해외 겸용) 도시 (nullable)^|null"
-          nullable: true
-        countryCd:
-          type: string
-          description: 거주 국가 (nullable)^|null
-          nullable: true
-        memberStatus:
-          type: string
-          description: 회원 상태^|ACTIVE
-        memberName:
-          type: string
-          description: 회원 이름 (nullable)^|홍길동
-          nullable: true
-        zipCd:
-          type: string
-          description: 우편번호 (nullable)^|null
-          nullable: true
-        pushNotificationAgreed:
-          type: boolean
-          description: 푸시 알림 동의 여부^|false
-        principalCertificated:
-          type: boolean
-          description: 본인인증 여부^|false
-        providerType:
-          type: string
-          description: 마지막으로 연동된 외부 IDP (nullable)^|null
-          nullable: true
-        lastLoginIp:
-          type: string
-          description: 최근 접속 IP (nullable)^|127.0.0.1
-          nullable: true
-        directMailAgreeYmdt:
-          type: string
-          description: 이메일 알림 동의 일시^|2026-06-16 15:20
-          nullable: true
-        directMailAgreed:
-          type: boolean
-          description: 이메일 알림 동의 여부^|false
-        additionalInfo:
-          type: string
-          description: 추가정보 (nullable)^|null
-          nullable: true
-        nickname:
-          type: string
-          description: 닉네임 (nullable)^|null
-          nullable: true
-        memberGroups:
-          type: array
-          description: 그룹 목록
-          items:
-            required:
-            - memberGroupDescription
-            - memberGroupName
-            - memberGroupNo
-            type: object
-            properties:
-              memberGroupName:
-                type: string
-                description: 그룹 이름^|신규회원
-              memberGroupDescription:
-                type: string
-                description: 그룹 설명^|신규
-              memberGroupNo:
-                type: number
-                description: 그룹 번호^|201
-        joinYmdt:
-          type: string
-          description: 가입일시^|2026-06-16 15:20
-        state:
-          type: string
-          description: "(국내, 해외 겸용) 국내: 군/구, 해외: 주 (nullable)^|null"
-          nullable: true
-        email:
-          type: string
-          description: 이메일 (nullable)^|01012345678
-          nullable: true
-        agreedTermsInfos:
-          type: array
-          description: 선택 동의 항목 정보
-          items:
-            required:
-            - agreementYmdt
-            - termsType
-            type: object
-            properties:
-              agreementYmdt:
-                type: string
-                description: 동의일시^|2026-06-16 15:20
-              customTermsNo:
-                type: string
-                description: 추가 동의 항목 번호 (nullable)^|null
-                nullable: true
-              termsType:
-                type: string
-                description: 선택 동의 유형^|PI_PROCESS_CONSIGNMENT
-        jibunDetailAddress:
-          type: string
-          description: 지번주소 상세 (nullable)^|null
-          nullable: true
+          description: 변경할 비밀번호^|newPassword
         memberId:
           type: string
-          description: 회원 아이디 (nullable)^|
-          nullable: true
-        agreedTerms:
-          type: string
-          description: 선택 동의 항목 정보(deprecated)
-          enum:
-          - "MALL_INTRODUCTION: 쇼핑몰/회사 소개"
-          - "USE: 이용약관"
-          - "E_COMMERCE: 전자금융거래 이용약관"
-          - "PI_PROCESS: 개인정보처리방침"
-          - "PI_COLLECTION_AND_USE_REQUIRED: 회원가입시 개인정보 수집/이용(필수)"
-          - "PI_COLLECTION_AND_USE_OPTIONAL: 회원가입시 개인정보 수집/이용(선택)"
-          - "PI_PROCESS_CONSIGNMENT: 개인정보 처리/위탁"
-          - "PI_THIRD_PARTY_PROVISION: 개인정보 제3자 제공"
-          - "PI_COLLECTION_AND_USE_FOR_GUEST_ON_ARTICLE: 비회원 게시글/문의글 작성 시 개인정보 수집\
-            /이용"
-          - "ACCESS_GUIDE: 이용 안내"
-          - "WITHDRAWAL_GUIDE: 탈퇴 안내"
-          - "PI_SELLER_PROVISION: 개인정보 판매자 제공"
-          - "PI_COLLECTION_AND_USE_ON_ORDER: 회원 주문 시 개인정보 수집/이용"
-          - "ORDER_INFO_AGREE: 주문정보 동의"
-          - "CLEARANCE_INFO_COLLECTION_AND_USE: 통관정보 수집/이용"
-          - "TRANSFER_AGREE: 개인정보 국외이전 동의"
-        lastLoginYmdt:
-          type: string
-          description: 최근 접속시각
-          nullable: true
-        address:
-          type: string
-          description: 도로명주소 (nullable)^|null
-          nullable: true
-        adultCertificated:
-          type: boolean
-          description: 성인인증 여부^|false
-        mobileCountryCode:
-          type: string
-          description: 국제전화번호 코드 (nullable)^|null
-          nullable: true
-        smsAgreed:
-          type: boolean
-          description: SMS 알림 동의 여부^|false
-        adultCertificatedYmdt:
-          type: string
-          description: 성인인증 일시^|2026-06-16 15:20
-          nullable: true
-        sex:
-          type: string
-          description: 성별 (nullable)^|X
-          nullable: true
-        providerTypes:
-          type: array
-          description: "연동된 간편로그인 서비스 목록^|[]"
-          items:
-            oneOf:
-            - type: object
-            - type: boolean
-            - type: string
-            - type: number
-        joinTypeName:
-          type: string
-          description: 가입 경로 (nullable)^|PC
-          nullable: true
-        jibunAddress:
-          type: string
-          description: 지번주소 (nullable)^|null
-          nullable: true
-        smsAgreeYmdt:
-          type: string
-          description: SMS 알림 동의 일시^|2026-06-16 15:20
-          nullable: true
-        mobileNo:
-          type: string
-          description: 휴대폰번호 (nullable)^|null
-          nullable: true
-        loginCount:
-          type: number
-          description: 로그인 횟수^|1
-        refundBank:
-          type: string
-          description: 환불 계좌 은행 (nullable)^|null
-          nullable: true
-        memberNo:
-          type: number
-          description: 회원번호^|1000
-        refundBankDepositorName:
-          type: string
-          description: 환불 계좌 예금주명 (nullable)^|null
-          nullable: true
-        memberGradeName:
-          type: string
-          description: 등급 이름^|기본등급
-        telephoneNo:
-          type: string
-          description: 전화번호 (nullable)^|null
-          nullable: true
-        oauthIdNo:
-          type: string
-          description: IDP 아이디 (nullable)^|12345678
-          nullable: true
-        detailAddress:
-          type: string
-          description: 도로명주소 상세 (nullable)^|null
-          nullable: true
-        pushNotificationAgreeYmdt:
-          type: string
-          description: 푸시 알림 동의 일시^|2026-06-16 15:20
-          nullable: true
-        memberType:
-          type: string
-          description: 회원 유형^|OPEN_ID
-        refundBankAccount:
-          type: string
-          description: 환불 계좌번호 (nullable)^|null
-          nullable: true
-        memberGroupNames:
-          type: string
-          description: "전체 그룹 이름(, 로 구분)^|신규회원"
-    profile-find-password-260111847:
+          description: 변경 대상 아이디^|memberId
+    profile-synchronize-1039092624:
       required:
+      - id
+      - password
+      type: object
+      properties:
+        password:
+          type: string
+          description: 비밀번호^|password
+        id:
+          type: string
+          description: 회원 아이디^|account
+    profile-dormancy1343096684:
+      required:
+      - authType
+      - certificationNumber
       - email
       - mobileNo
       type: object
       properties:
+        certificationNumber:
+          type: string
+          description: 인증 번호^|
         mobileNo:
           type: string
-          description: 휴대전화 번호^|
+          description: 휴대폰 번호^|
+        authType:
+          type: string
+          description: 인증 타입^|NONE
+          enum:
+          - "인증 사용 안함: NONE"
+          - "SMS 인증: SMS"
+          - "이메일 인증: EMAIL"
         email:
           type: string
-          description: 패스워드 변경 메일 수신 이메일^|te****@nhn.com
-    companies-business-exist-1571895320:
-      required:
-      - exist
-      type: object
-      properties:
-        exist:
-          type: boolean
-          description: 존재 여부
-    config-member-extra-info495587874:
-      required:
-      - extraInfoContents
-      type: object
-      properties:
-        extraInfoContents:
-          type: array
-          description: "회원정보 추가항목 목록^|[ExtraInfoSummaryContent(extraInfoNo=1, extraInfoName=항\
-            목명, status=USED, extraInfoType=DROPDOWN, extraInfoOptions=[ExtraInfoOptionSummary(extraInfoOptionNo=10,\
-            \ extraInfoOptionName=옵션값-1), ExtraInfoOptionSummary(extraInfoOptionNo=11,\
-            \ extraInfoOptionName=옵션값-2)])]"
-          items:
-            required:
-            - extraInfoName
-            - extraInfoNo
-            - extraInfoOptions
-            - extraInfoType
-            - status
-            type: object
-            properties:
-              extraInfoNo:
-                type: number
-                description: 항목 번호^|1
-              extraInfoName:
-                type: string
-                description: 항목 명^|항목명
-              extraInfoType:
-                type: string
-                description: 항목 타입^|DROPDOWN
-              extraInfoOptions:
-                type: array
-                description: "옵션 목록^|[ExtraInfoOptionSummary(extraInfoOptionNo=10,\
-                  \ extraInfoOptionName=옵션값-1), ExtraInfoOptionSummary(extraInfoOptionNo=11,\
-                  \ extraInfoOptionName=옵션값-2)]"
-                items:
-                  required:
-                  - extraInfoOptionName
-                  - extraInfoOptionNo
-                  type: object
-                  properties:
-                    extraInfoOptionName:
-                      type: string
-                      description: 옵션 명^|옵션값-1
-                    extraInfoOptionNo:
-                      type: number
-                      description: 옵션 번호^|10
-              status:
-                type: string
-                description: 사용 상태^|USED
-    profile-password-sending-email-with-url-1261280262:
+          description: 이메일 주소^|
+    profile-find-password1588305481:
       required:
       - memberId
-      - url
+      - uri
       type: object
       properties:
-        content:
-          type: string
-          description: 추가로 전달할 내용 (nullable)^|
-          nullable: true
-        url:
+        uri:
           type: string
           description: 비밀번호 변경 화면 uri^|https://www.shoppingmall.com/member/resetPassword
+        content:
+          type: string
+          description: 추가로 전달할 내용 (nullable)^|null
+          nullable: true
         memberId:
           type: string
           description: 회원 ID^|memberId
-    profile-synchronize391953204:
-      required:
-      - accessToken
-      - expiresIn
-      type: object
-      properties:
-        expiresIn:
-          type: number
-          description: 액세스 토큰 만료시간^|10000
-        refreshTokenExpiresIn:
-          type: number
-          description: 리프레시 토큰 만료시간 (nullable)^|null
-          nullable: true
-        accessToken:
-          type: string
-          description: 액세스 토큰^|test-access-token
-        tokenType:
-          type: string
-          description: 토큰 타입 (nullable)^|null
-          nullable: true
-        refreshToken:
-          type: string
-          description: 리프레시 토큰 (nullable)^|null
-          nullable: true
-    profile-report724740315:
-      required:
-      - accusedMemberNo
-      - reportReason
-      - reportType
-      type: object
-      properties:
-        reportType:
-          type: string
-          description: 신고 타입^|ETC
-          enum:
-          - "COPYRIGHT: No message for report.type.copyright"
-          - "SLANDER: No message for report.type.slander"
-          - "COMMERCIAL: No message for report.type.commercial"
-          - "PORNO: No message for report.type.porno"
-          - "ABUSE: No message for report.type.abuse"
-          - "VIOLENCE: No message for report.type.violence"
-          - "TERROR: No message for report.type.terror"
-          - "BULLY: No message for report.type.bully"
-          - "SUICIDE: No message for report.type.suicide"
-          - "WRONG: No message for report.type.wrong"
-          - "ETC: 기타"
-        accusedMemberNo:
-          type: number
-          description: 신고 대상 번호^|1001
-        reportReason:
-          type: string
-          description: 신고 내용^|신고 이유
-    profile-find-id2068054830:
-      required:
-      - email
-      - findMethod
-      - key
-      - mobileNo
-      type: object
-      properties:
-        lastName:
-          type: string
-          description: 성 (nullable)^|null
-          nullable: true
-        firstName:
-          type: string
-          description: 이름 (nullable)^|null
-          nullable: true
-        findMethod:
-          type: string
-          description: 아이디 찾기 방법^|MOBILE
-        certificationNo:
-          type: string
-          description: 인증번호 (nullable)^|null
-          nullable: true
-        memberName:
-          type: string
-          description: 성명 (nullable)^|이쇼핑
-          nullable: true
-        mobileNo:
-          type: string
-          description: 휴대폰번호^|01012345678
-        key:
-          type: string
-          description: 본인인증 키^|asdf
-        email:
-          type: string
-          description: 이메일 주소^|commerce@nhn-commerce.com
-    profile-mobile-exist578354644:
-      required:
-      - memberId
-      - mobileNoExist
-      - status
-      type: object
-      properties:
-        mobileNoExist:
-          type: boolean
-          description: 번호 존재 여부^|true
-        status:
-          type: string
-          description: 회원 상태^|ACTIVE
-        memberId:
-          type: string
-          description: 해당 휴대폰 번호로 등록되어있는 마스킹된 회원 ID^|membe***
-    profile-1151877189:
+    profile-non-masking-1217545841:
       required:
       - adultCertificated
       - agreedTerms
@@ -5146,7 +5246,7 @@ components:
       properties:
         directMailDisagreeYmdt:
           type: string
-          description: 광고 우편물(DM) 수신 거부 일시 (nullable)^|2026-06-16 15:20
+          description: 광고 우편물(DM) 수신 거부 일시 (nullable)^|2026-12-09 10:15
           nullable: true
         businessName:
           type: string
@@ -5166,7 +5266,7 @@ components:
           nullable: true
         directMailAgreeYmdt:
           type: string
-          description: 광고 우편물(DM) 수신 동의 일시 (nullable)^|2026-06-16 15:20
+          description: 광고 우편물(DM) 수신 동의 일시 (nullable)^|2026-12-09 10:15
           nullable: true
         directMailAgreed:
           type: boolean
@@ -5178,7 +5278,7 @@ components:
           nullable: true
         joinYmdt:
           type: string
-          description: 가입 일시^|2026-06-16 15:20
+          description: 가입 일시^|2026-12-09 10:15
         state:
           type: string
           description: "(국내, 해외 겸용) 국내: 군/구, 해외: 주 (nullable)^|null"
@@ -5188,7 +5288,7 @@ components:
           description: 회원 아이디^|hongman1
         lastLoginYmdt:
           type: string
-          description: 최근 접속 시간 (nullable)^|2026-06-16T15:20:21.689905126
+          description: 최근 접속 시간 (nullable)^|2026-12-09T10:15:03.256887303
           nullable: true
         certificationType:
           type: string
@@ -5209,7 +5309,7 @@ components:
           nullable: true
         smsAgreeYmdt:
           type: string
-          description: 단문메시지서비스(SNS) 동의 일시 (nullable)^|2026-06-16 15:20
+          description: 단문메시지서비스(SNS) 동의 일시 (nullable)^|2026-12-09 10:15
           nullable: true
         refundBank:
           type: string
@@ -5243,360 +5343,7 @@ components:
                 nullable: true
               updateYmdt:
                 type: string
-                description: 동의 일시^|2026-06-16T15:20:21.704312957
-              customTermsNo:
-                type: number
-                description: 추가 동의 항목 번호 (nullable)^|1
-                nullable: true
-        refundBankAccount:
-          type: string
-          description: 환불 계좌 번호
-          nullable: true
-        extraInfo:
-          type: array
-          description: 회원 추가항목 정보
-          items:
-            required:
-            - extraInfoNo
-            - extraInfoOptionNos
-            type: object
-            properties:
-              extraInfoOptionNos:
-                type: array
-                description: "추가항목 옵션 번호 목록^|[10, 11, 12]"
-                items:
-                  oneOf:
-                  - type: object
-                  - type: boolean
-                  - type: string
-                  - type: number
-              extraInfoOptionTextContent:
-                type: string
-                description: 추가항목 옵션 텍스트 답변 내용 (nullable)^|null
-                nullable: true
-              extraInfoNo:
-                type: number
-                description: 추가항목 번호^|1
-        memberGroupNames:
-          type: string
-          description: 회원 그룹 이름 (nullable)^|샘플그룹
-          nullable: true
-        birthday:
-          type: string
-          description: 생년월일. yyyyMMdd (nullable)^|19900406
-          nullable: true
-        mallName:
-          type: string
-          description: 쇼핑몰 이름 (nullable)^|테스트 몰
-          nullable: true
-        lastName:
-          type: string
-          description: 성 (nullable)^|홍길동
-          nullable: true
-        city:
-          type: string
-          description: "(국내, 해외 겸용) 도시 (nullable)^|null"
-          nullable: true
-        hasCi:
-          type: boolean
-          description: CI 보유 여부^|true
-        memberStatus:
-          type: string
-          description: 회원 상태^|ACTIVE
-        memberName:
-          type: string
-          description: 회원 이름 (nullable)^|홍길동
-          nullable: true
-        providerType:
-          type: string
-          description: 마지막 연동 SNS (nullable)^|PAYCO
-          nullable: true
-        principalCertificated:
-          type: boolean
-          description: 인증 여부^|false
-        lastLoginIp:
-          type: string
-          description: 마지막 접속 IP (nullable)^|127.0.0.1
-          nullable: true
-        nickname:
-          type: string
-          description: 닉네임 (nullable)^|hongman
-          nullable: true
-        memberGroups:
-          type: array
-          description: 회원 그룹
-          items:
-            required:
-            - memberGroupDescription
-            - memberGroupName
-            - memberGroupNo
-            type: object
-            properties:
-              memberGroupName:
-                type: string
-                description: 그룹 이름^|샘플그룹
-              memberGroupDescription:
-                type: string
-                description: 그룹 설명^|설명
-              memberGroupNo:
-                type: number
-                description: 그룹 번호^|0
-        recommender:
-          type: string
-          description: 추천한 회원 아이디 (nullable)^|null
-          nullable: true
-        email:
-          type: string
-          description: 이메일 주소 (nullable)^|hong@nhn.com
-          nullable: true
-        agreedTermsInfos:
-          type: array
-          description: 선택 동의 항목 상세
-          items:
-            required:
-            - agreementYmdt
-            type: object
-            properties:
-              agreementYmdt:
-                type: string
-                description: 동의 일시^|2026-06-16 15:20
-              customTermsNo:
-                type: number
-                description: 추가 동의 항목 번호 (nullable)^|null
-                nullable: true
-              termsType:
-                type: string
-                description: "동의 타입 (MALL_INTRODUCTION, USE, E_COMMERCE, PI_PROCESS,\
-                  \ PI_COLLECTION_AND_USE_REQUIRED, PI_COLLECTION_AND_USE_OPTIONAL,\
-                  \ PI_PROCESS_CONSIGNMENT, PI_THIRD_PARTY_PROVISION, PI_COLLECTION_AND_USE_FOR_GUEST_ON_ARTICLE,\
-                  \ ACCESS_GUIDE, WITHDRAWAL_GUIDE, PI_SELLER_PROVISION, PI_COLLECTION_AND_USE_ON_ORDER,\
-                  \ ORDER_INFO_AGREE, CLEARANCE_INFO_COLLECTION_AND_USE, TRANSFER_AGREE)^|ACCESS_GUIDE"
-                nullable: true
-        jibunDetailAddress:
-          type: string
-          description: 도로명 주소 상세 (지번 주소) (nullable)^|지번 상세 주소
-          nullable: true
-        agreedTerms:
-          type: array
-          description: 선택 동의 항목^|ACCESS_GUIDE
-          items:
-            type: string
-        address:
-          type: string
-          description: 도로명 주소 (nullable)^|도로명 주소
-          nullable: true
-        adultCertificated:
-          type: boolean
-          description: 성인 인증 여부^|false
-        mobileCountryCode:
-          type: string
-          description: 국제전화번호 코드 (nullable)^|null
-          nullable: true
-        adultCertificatedYmdt:
-          type: string
-          description: 성인 인증 일시 (nullable)^|2026-06-16 15:20
-          nullable: true
-        sex:
-          type: string
-          description: "성별 (F, M) (nullable)^|M"
-          nullable: true
-        joinTypeName:
-          type: string
-          description: 가입 경로 (nullable)^|PC_WEB
-          nullable: true
-        mobileNo:
-          type: string
-          description: 핸드폰 번호 (nullable)^|01012341234
-          nullable: true
-        smsDisagreeYmdt:
-          type: string
-          description: 단문메시지서비스(SNS) 거부 일시 (nullable)^|2026-06-16 15:20
-          nullable: true
-        loginCount:
-          type: number
-          description: 로그인 횟수 (nullable)^|10
-          nullable: true
-        memberGradeName:
-          type: string
-          description: 회원 등급 이름 (nullable)^|VVIP
-          nullable: true
-        memberGradeNo:
-          type: number
-          description: 회원 등급 번호^|1
-        registrationNo:
-          type: string
-          description: 사업자 등록번호 (nullable)^|1231212345
-          nullable: true
-        oauthIdNo:
-          type: string
-          description: Open Id Key (nullable)^|123456789
-          nullable: true
-        detailAddress:
-          type: string
-          description: 도로명 주소 상세 (nullable)^|도로명 상세 주소
-          nullable: true
-        memberType:
-          type: string
-          description: 회원 구분
-          enum:
-          - "MALL: 일반 회원"
-          - "SYNC_ID: 연동형 회원"
-          - "OPEN_ID: 간편로그인 회원"
-    profile-email-exist1345433695:
-      required:
-      - exist
-      type: object
-      properties:
-        exist:
-          type: boolean
-          description: 존재 여부^|false
-        status:
-          type: string
-          description: 회원 상태 (nullable)^|null
-          nullable: true
-    profile-external-member-exist19885919:
-      required:
-      - result
-      type: object
-      properties:
-        result:
-          type: string
-          description: 메일 발송 대상 이메일^|true
-    profile-blocked-members-605522724:
-      required:
-      - blockedMemberNo
-      type: object
-      properties:
-        blockedMemberNo:
-          type: number
-          description: 차단 대상 회원 번호^|123
-    profile-rename-29683380:
-      required:
-      - key
-      type: object
-      properties:
-        key:
-          type: string
-          description: 본인인증 확인 키^|20210101000000
-    profile-non-masking751760441:
-      required:
-      - adultCertificated
-      - agreedTerms
-      - agreedTermsInfos
-      - directMailAgreed
-      - extraInfo
-      - hasCi
-      - joinYmdt
-      - memberGradeNo
-      - memberGroups
-      - memberId
-      - memberNo
-      - memberStatus
-      - memberType
-      - principalCertificated
-      - smsAgreed
-      type: object
-      properties:
-        directMailDisagreeYmdt:
-          type: string
-          description: 광고 우편물(DM) 수신 거부 일시 (nullable)^|2026-06-16 15:20
-          nullable: true
-        businessName:
-          type: string
-          description: 회사명 (nullable)^|(주)새회사
-          nullable: true
-        countryCd:
-          type: string
-          description: 거주 국가 (nullable)^|KR
-          nullable: true
-        zipCd:
-          type: string
-          description: 우편번호 (nullable)^|우편번호
-          nullable: true
-        memberGradeImageUrl:
-          type: string
-          description: 회원 등급 이미지 (nullable)^|uploadedFileName.jpg
-          nullable: true
-        directMailAgreeYmdt:
-          type: string
-          description: 광고 우편물(DM) 수신 동의 일시 (nullable)^|2026-06-16 15:20
-          nullable: true
-        directMailAgreed:
-          type: boolean
-          description: 광고 우편물(DM) 수신 동의 여부^|false
-        additionalInfo:
-          type: string
-          description: "추가 정보 - jsonString 형태, server api 조회 시 additionalInfo 로 바이\
-            \ 패스 해줍니다. (nullable)^|{\"hello\":\"value\"}"
-          nullable: true
-        joinYmdt:
-          type: string
-          description: 가입 일시^|2026-06-16 15:20
-        state:
-          type: string
-          description: "(국내, 해외 겸용) 국내: 군/구, 해외: 주 (nullable)^|null"
-          nullable: true
-        memberId:
-          type: string
-          description: 회원 아이디^|hongman1
-        lastLoginYmdt:
-          type: string
-          description: 최근 접속 시간 (nullable)^|2026-06-16T15:20:21.689905126
-          nullable: true
-        certificationType:
-          type: string
-          description: 인증 타입 (nullable)^|MOBILE/SMS/EMAIL
-          nullable: true
-        providerTypes:
-          type: array
-          description: "연동된 SNS 리스트 (nullable)^|[\"PAYCO\",\"NAVER\"]"
-          nullable: true
-          items:
-            type: string
-        smsAgreed:
-          type: boolean
-          description: 단문메시지서비스(SMS) 동의 여부^|false
-        jibunAddress:
-          type: string
-          description: 도로명 주소 (지번 주소) (nullable)^|지번 주소
-          nullable: true
-        smsAgreeYmdt:
-          type: string
-          description: 단문메시지서비스(SNS) 동의 일시 (nullable)^|2026-06-16 15:20
-          nullable: true
-        refundBank:
-          type: string
-          description: 환불 계좌 은행 (nullable)^|KB
-          nullable: true
-        firstName:
-          type: string
-          description: 이름 (nullable)^|홍길동
-          nullable: true
-        memberNo:
-          type: number
-          description: 회원 번호^|12345
-        refundBankDepositorName:
-          type: string
-          description: 환불 계좌 예금주명 (nullable)^|홍길동
-          nullable: true
-        telephoneNo:
-          type: string
-          description: 일반 전화 번호 (nullable)^|01012341234
-          nullable: true
-        customTermsAgreement:
-          type: array
-          items:
-            required:
-            - updateYmdt
-            type: object
-            properties:
-              isAgree:
-                type: boolean
-                description: 동의 여부 (nullable)^|null
-                nullable: true
-              updateYmdt:
-                type: string
-                description: 동의 일시^|2026-06-16T15:20:21.704312957
+                description: 동의 일시^|2026-12-09T10:15:03.260621889
               customTermsNo:
                 type: number
                 description: 추가 동의 항목 번호 (nullable)^|1
@@ -5712,7 +5459,7 @@ components:
             properties:
               agreementYmdt:
                 type: string
-                description: 동의 일시^|2026-06-16 15:20
+                description: 동의 일시^|2026-12-09 10:15
               customTermsNo:
                 type: number
                 description: 추가 동의 항목 번호 (nullable)^|null
@@ -5747,7 +5494,7 @@ components:
           nullable: true
         adultCertificatedYmdt:
           type: string
-          description: 성인 인증 일시 (nullable)^|2026-06-16 15:20
+          description: 성인 인증 일시 (nullable)^|2026-12-09 10:15
           nullable: true
         sex:
           type: string
@@ -5763,7 +5510,7 @@ components:
           nullable: true
         smsDisagreeYmdt:
           type: string
-          description: 단문메시지서비스(SNS) 거부 일시 (nullable)^|2026-06-16 15:20
+          description: 단문메시지서비스(SNS) 거부 일시 (nullable)^|2026-12-09 10:15
           nullable: true
         loginCount:
           type: number
@@ -5795,6 +5542,531 @@ components:
           - "MALL: 일반 회원"
           - "SYNC_ID: 연동형 회원"
           - "OPEN_ID: 간편로그인 회원"
+    profile-password-no-authentication-after-certification1510601967:
+      required:
+      - key
+      - newPassword
+      type: object
+      properties:
+        newPassword:
+          type: string
+          description: 변경할 비밀번호^|password
+        key:
+          type: string
+          description: 본인인증 키^|ABCDEFGH
+    profile-find-password-260111847:
+      required:
+      - email
+      - mobileNo
+      type: object
+      properties:
+        mobileNo:
+          type: string
+          description: 휴대전화 번호^|
+        email:
+          type: string
+          description: 패스워드 변경 메일 수신 이메일^|te****@nhn.com
+    profile1173783825:
+      required:
+      - adultCertificated
+      - agreedTerms
+      - agreedTermsInfos
+      - directMailAgreed
+      - extraInfo
+      - hasCi
+      - joinYmdt
+      - memberGradeNo
+      - memberGroups
+      - memberId
+      - memberNo
+      - memberStatus
+      - memberType
+      - principalCertificated
+      - smsAgreed
+      type: object
+      properties:
+        directMailDisagreeYmdt:
+          type: string
+          description: 광고 우편물(DM) 수신 거부 일시 (nullable)^|2026-12-09 10:15
+          nullable: true
+        businessName:
+          type: string
+          description: 회사명 (nullable)^|(주)새회사
+          nullable: true
+        countryCd:
+          type: string
+          description: 거주 국가 (nullable)^|KR
+          nullable: true
+        zipCd:
+          type: string
+          description: 우편번호 (nullable)^|우편번호
+          nullable: true
+        memberGradeImageUrl:
+          type: string
+          description: 회원 등급 이미지 (nullable)^|uploadedFileName.jpg
+          nullable: true
+        directMailAgreeYmdt:
+          type: string
+          description: 광고 우편물(DM) 수신 동의 일시 (nullable)^|2026-12-09 10:15
+          nullable: true
+        directMailAgreed:
+          type: boolean
+          description: 광고 우편물(DM) 수신 동의 여부^|false
+        additionalInfo:
+          type: string
+          description: "추가 정보 - jsonString 형태, server api 조회 시 additionalInfo 로 바이\
+            \ 패스 해줍니다. (nullable)^|{\"hello\":\"value\"}"
+          nullable: true
+        joinYmdt:
+          type: string
+          description: 가입 일시^|2026-12-09 10:15
+        state:
+          type: string
+          description: "(국내, 해외 겸용) 국내: 군/구, 해외: 주 (nullable)^|null"
+          nullable: true
+        memberId:
+          type: string
+          description: 회원 아이디^|hongman1
+        lastLoginYmdt:
+          type: string
+          description: 최근 접속 시간 (nullable)^|2026-12-09T10:15:03.256887303
+          nullable: true
+        certificationType:
+          type: string
+          description: 인증 타입 (nullable)^|MOBILE/SMS/EMAIL
+          nullable: true
+        providerTypes:
+          type: array
+          description: "연동된 SNS 리스트 (nullable)^|[\"PAYCO\",\"NAVER\"]"
+          nullable: true
+          items:
+            type: string
+        smsAgreed:
+          type: boolean
+          description: 단문메시지서비스(SMS) 동의 여부^|false
+        jibunAddress:
+          type: string
+          description: 도로명 주소 (지번 주소) (nullable)^|지번 주소
+          nullable: true
+        smsAgreeYmdt:
+          type: string
+          description: 단문메시지서비스(SNS) 동의 일시 (nullable)^|2026-12-09 10:15
+          nullable: true
+        refundBank:
+          type: string
+          description: 환불 계좌 은행 (nullable)^|KB
+          nullable: true
+        firstName:
+          type: string
+          description: 이름 (nullable)^|홍길동
+          nullable: true
+        memberNo:
+          type: number
+          description: 회원 번호^|12345
+        refundBankDepositorName:
+          type: string
+          description: 환불 계좌 예금주명 (nullable)^|홍길동
+          nullable: true
+        telephoneNo:
+          type: string
+          description: 일반 전화 번호 (nullable)^|01012341234
+          nullable: true
+        customTermsAgreement:
+          type: array
+          items:
+            required:
+            - updateYmdt
+            type: object
+            properties:
+              isAgree:
+                type: boolean
+                description: 동의 여부 (nullable)^|null
+                nullable: true
+              updateYmdt:
+                type: string
+                description: 동의 일시^|2026-12-09T10:15:03.260621889
+              customTermsNo:
+                type: number
+                description: 추가 동의 항목 번호 (nullable)^|1
+                nullable: true
+        refundBankAccount:
+          type: string
+          description: 환불 계좌 번호
+          nullable: true
+        extraInfo:
+          type: array
+          description: 회원 추가항목 정보
+          items:
+            required:
+            - extraInfoNo
+            - extraInfoOptionNos
+            type: object
+            properties:
+              extraInfoOptionNos:
+                type: array
+                description: "추가항목 옵션 번호 목록^|[10, 11, 12]"
+                items:
+                  oneOf:
+                  - type: object
+                  - type: boolean
+                  - type: string
+                  - type: number
+              extraInfoOptionTextContent:
+                type: string
+                description: 추가항목 옵션 텍스트 답변 내용 (nullable)^|null
+                nullable: true
+              extraInfoNo:
+                type: number
+                description: 추가항목 번호^|1
+        memberGroupNames:
+          type: string
+          description: 회원 그룹 이름 (nullable)^|샘플그룹
+          nullable: true
+        birthday:
+          type: string
+          description: 생년월일. yyyyMMdd (nullable)^|19900406
+          nullable: true
+        mallName:
+          type: string
+          description: 쇼핑몰 이름 (nullable)^|테스트 몰
+          nullable: true
+        lastName:
+          type: string
+          description: 성 (nullable)^|홍길동
+          nullable: true
+        city:
+          type: string
+          description: "(국내, 해외 겸용) 도시 (nullable)^|null"
+          nullable: true
+        hasCi:
+          type: boolean
+          description: CI 보유 여부^|true
+        memberStatus:
+          type: string
+          description: 회원 상태^|ACTIVE
+        memberName:
+          type: string
+          description: 회원 이름 (nullable)^|홍길동
+          nullable: true
+        providerType:
+          type: string
+          description: 마지막 연동 SNS (nullable)^|PAYCO
+          nullable: true
+        principalCertificated:
+          type: boolean
+          description: 인증 여부^|false
+        lastLoginIp:
+          type: string
+          description: 마지막 접속 IP (nullable)^|127.0.0.1
+          nullable: true
+        nickname:
+          type: string
+          description: 닉네임 (nullable)^|hongman
+          nullable: true
+        memberGroups:
+          type: array
+          description: 회원 그룹
+          items:
+            required:
+            - memberGroupDescription
+            - memberGroupName
+            - memberGroupNo
+            type: object
+            properties:
+              memberGroupName:
+                type: string
+                description: 그룹 이름^|샘플그룹
+              memberGroupDescription:
+                type: string
+                description: 그룹 설명^|설명
+              memberGroupNo:
+                type: number
+                description: 그룹 번호^|0
+        recommender:
+          type: string
+          description: 추천한 회원 아이디 (nullable)^|null
+          nullable: true
+        email:
+          type: string
+          description: 이메일 주소 (nullable)^|hong@nhn.com
+          nullable: true
+        agreedTermsInfos:
+          type: array
+          description: 선택 동의 항목 상세
+          items:
+            required:
+            - agreementYmdt
+            type: object
+            properties:
+              agreementYmdt:
+                type: string
+                description: 동의 일시^|2026-12-09 10:15
+              customTermsNo:
+                type: number
+                description: 추가 동의 항목 번호 (nullable)^|null
+                nullable: true
+              termsType:
+                type: string
+                description: "동의 타입 (MALL_INTRODUCTION, USE, E_COMMERCE, PI_PROCESS,\
+                  \ PI_COLLECTION_AND_USE_REQUIRED, PI_COLLECTION_AND_USE_OPTIONAL,\
+                  \ PI_PROCESS_CONSIGNMENT, PI_THIRD_PARTY_PROVISION, PI_COLLECTION_AND_USE_FOR_GUEST_ON_ARTICLE,\
+                  \ ACCESS_GUIDE, WITHDRAWAL_GUIDE, PI_SELLER_PROVISION, PI_COLLECTION_AND_USE_ON_ORDER,\
+                  \ ORDER_INFO_AGREE, CLEARANCE_INFO_COLLECTION_AND_USE, TRANSFER_AGREE)^|ACCESS_GUIDE"
+                nullable: true
+        jibunDetailAddress:
+          type: string
+          description: 도로명 주소 상세 (지번 주소) (nullable)^|지번 상세 주소
+          nullable: true
+        agreedTerms:
+          type: array
+          description: 선택 동의 항목^|ACCESS_GUIDE
+          items:
+            type: string
+        address:
+          type: string
+          description: 도로명 주소 (nullable)^|도로명 주소
+          nullable: true
+        adultCertificated:
+          type: boolean
+          description: 성인 인증 여부^|false
+        mobileCountryCode:
+          type: string
+          description: 국제전화번호 코드 (nullable)^|null
+          nullable: true
+        adultCertificatedYmdt:
+          type: string
+          description: 성인 인증 일시 (nullable)^|2026-12-09 10:15
+          nullable: true
+        sex:
+          type: string
+          description: "성별 (F, M) (nullable)^|M"
+          nullable: true
+        joinTypeName:
+          type: string
+          description: 가입 경로 (nullable)^|PC_WEB
+          nullable: true
+        mobileNo:
+          type: string
+          description: 핸드폰 번호 (nullable)^|01012341234
+          nullable: true
+        smsDisagreeYmdt:
+          type: string
+          description: 단문메시지서비스(SNS) 거부 일시 (nullable)^|2026-12-09 10:15
+          nullable: true
+        loginCount:
+          type: number
+          description: 로그인 횟수 (nullable)^|10
+          nullable: true
+        memberGradeName:
+          type: string
+          description: 회원 등급 이름 (nullable)^|VVIP
+          nullable: true
+        memberGradeNo:
+          type: number
+          description: 회원 등급 번호^|1
+        registrationNo:
+          type: string
+          description: 사업자 등록번호 (nullable)^|1231212345
+          nullable: true
+        oauthIdNo:
+          type: string
+          description: Open Id Key (nullable)^|123456789
+          nullable: true
+        detailAddress:
+          type: string
+          description: 도로명 주소 상세 (nullable)^|도로명 상세 주소
+          nullable: true
+        memberType:
+          type: string
+          description: 회원 구분
+          enum:
+          - "MALL: 일반 회원"
+          - "SYNC_ID: 연동형 회원"
+          - "OPEN_ID: 간편로그인 회원"
+    profile-synchronize391953204:
+      required:
+      - accessToken
+      - expiresIn
+      type: object
+      properties:
+        expiresIn:
+          type: number
+          description: 액세스 토큰 만료시간^|10000
+        refreshTokenExpiresIn:
+          type: number
+          description: 리프레시 토큰 만료시간 (nullable)^|null
+          nullable: true
+        accessToken:
+          type: string
+          description: 액세스 토큰^|test-access-token
+        tokenType:
+          type: string
+          description: 토큰 타입 (nullable)^|null
+          nullable: true
+        refreshToken:
+          type: string
+          description: 리프레시 토큰 (nullable)^|null
+          nullable: true
+    profile-report724740315:
+      required:
+      - accusedMemberNo
+      - reportReason
+      - reportType
+      type: object
+      properties:
+        reportType:
+          type: string
+          description: 신고 타입^|ETC
+          enum:
+          - "COPYRIGHT: No message for report.type.copyright"
+          - "SLANDER: No message for report.type.slander"
+          - "COMMERCIAL: No message for report.type.commercial"
+          - "PORNO: No message for report.type.porno"
+          - "ABUSE: No message for report.type.abuse"
+          - "VIOLENCE: No message for report.type.violence"
+          - "TERROR: No message for report.type.terror"
+          - "BULLY: No message for report.type.bully"
+          - "SUICIDE: No message for report.type.suicide"
+          - "WRONG: No message for report.type.wrong"
+          - "ETC: 기타"
+        accusedMemberNo:
+          type: number
+          description: 신고 대상 번호^|1001
+        reportReason:
+          type: string
+          description: 신고 내용^|신고 이유
+    profile-find-id2068054830:
+      required:
+      - email
+      - findMethod
+      - key
+      - mobileNo
+      type: object
+      properties:
+        lastName:
+          type: string
+          description: 성 (nullable)^|null
+          nullable: true
+        firstName:
+          type: string
+          description: 이름 (nullable)^|null
+          nullable: true
+        findMethod:
+          type: string
+          description: 아이디 찾기 방법^|MOBILE
+        certificationNo:
+          type: string
+          description: 인증번호 (nullable)^|null
+          nullable: true
+        memberName:
+          type: string
+          description: 성명 (nullable)^|이쇼핑
+          nullable: true
+        mobileNo:
+          type: string
+          description: 휴대폰번호^|01012345678
+        key:
+          type: string
+          description: 본인인증 키^|asdf
+        email:
+          type: string
+          description: 이메일 주소^|commerce@nhn-commerce.com
+    profile-email-exist1345433695:
+      required:
+      - exist
+      type: object
+      properties:
+        exist:
+          type: boolean
+          description: 존재 여부^|false
+        status:
+          type: string
+          description: 회원 상태 (nullable)^|null
+          nullable: true
+    profile-external-member-exist19885919:
+      required:
+      - result
+      type: object
+      properties:
+        result:
+          type: string
+          description: 메일 발송 대상 이메일^|true
+    profile-find-id-874037102:
+      required:
+      - code
+      - message
+      type: object
+      properties:
+        code:
+          type: string
+          description: code^|M0136
+        message:
+          type: string
+          description: message^|인증 실패 횟수를 초과하여 1시간 동안 인증 요청이 제한됩니다.
+    profile-rename-29683380:
+      required:
+      - key
+      type: object
+      properties:
+        key:
+          type: string
+          description: 본인인증 확인 키^|20210101000000
+    profile-next-grade1560705137:
+      required:
+      - currentGradeNo
+      - nextGradeNo
+      type: object
+      properties:
+        gradeEvaluationConfig:
+          type: object
+          properties:
+            evaluationCondition:
+              type: string
+              description: "회원 등급 평가 상세 조건 (BUY_CONFIRM : 구매 확정 상태 기준 (default), PAY_DONE\
+                \ : 결제 완료 상태 기준, DELIVERY_ING : 배송중 상태 기준, DELIVERY_DONE : 배송 완료 상\
+                태 기준) (nullable)^|AMT_OR_CNT"
+              nullable: true
+            evaluationPeriod:
+              type: number
+              description: "회원 등급 평가 기간 (0 : 전체) (nullable)^|0"
+              nullable: true
+            dayOfAdjustment:
+              type: number
+              description: 회원 등급 조정일 (nullable)^|1
+              nullable: true
+            validPeriod:
+              type: number
+              description: 회원 등급 유지 기간 (nullable)^|1
+              nullable: true
+            evaluationDetailCondition:
+              type: string
+              description: 회원 등급 평가 상세 조건 (nullable)^|BUY_CONFIRM
+              nullable: true
+          description: "회원 등급 평가 조건 (PAY_AMT : 구매금액, PAY_CNT : 구매횟수, AMT_AND_CNT :\
+            \ 구매금액 and 구매횟수, AMT_OR_CNT : 구매금액 or 구매횟수) (nullable)^|null"
+        currentGradeNo:
+          type: number
+          description: 현재 등급 번호^|10
+        nextGradeNo:
+          type: number
+          description: 다음 등급 번호^|11
+        currentPerformance:
+          required:
+          - orderAmount
+          - orderCount
+          type: object
+          properties:
+            orderAmount:
+              type: number
+              description: 총 주문금액
+            orderCount:
+              type: number
+              description: 총 주문수^|1
+          description: 현재 실적 (nullable)^|null
+        nextGradeEvaluationDate:
+          type: string
+          description: 다음 예상 등급 평가일 (nullable)^|2026-12-09
+          nullable: true
     profile-id1516879006:
       required:
       - email
@@ -5882,7 +6154,7 @@ components:
           type: string
           description: "회원 상태 (대기: WAITING, 가입완료: ACTIVE, 휴면: FREEZE or DORMANT, 이\
             용정지: PAUSED)^|ACTIVE"
-    profile-id414893891:
+    profile-id-433684129:
       required:
       - certificationNumber
       - currentMemberId
@@ -5899,26 +6171,11 @@ components:
           description: 회원 ID^|memberId
         newMemberId:
           type: string
-          description: 변경할 회원 ID^|newMemberId
+          description: "변경할 회원 ID <br> 기본 규칙: 5~35자, 영문 대소문자·숫자·특수문자(-, _, ., @) 사\
+            용 가능, @는 1개만 허용^|newMemberId"
         certificationNumber:
           type: string
           description: 인증번호^|123456
-    profile-password-1031112528:
-      required:
-      - currentPassword
-      - willChangeNextTime
-      type: object
-      properties:
-        newPassword:
-          type: string
-          description: 변경할 비밀번호 (willChangeNextTime true이면 넣지 않아도 됨) (nullable)^|password1
-          nullable: true
-        willChangeNextTime:
-          type: boolean
-          description: 다음에 변경 여부^|false
-        currentPassword:
-          type: string
-          description: 기존 비밀번호^|password
     profile-password-search-account784713147:
       required:
       - email

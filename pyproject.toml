@@ -1,6 +1,6 @@
 [project]
 name = "shopby-server-sdk-py"
-version = "1.2.1"
+version = "1.3.0"
 description = "Python SDK for Shopby - Type-safe API clients for Shopby Server & Shop(Client) API domains"
 readme = "README.md"
 requires-python = ">=3.12"
@@ -30,6 +30,7 @@ Issues = "https://github.com/mom-mom/shopby-server-sdk-py/issues"
 dev = [
     "black>=25.11.0",
     "isort>=7.0.0",
+    "pytest>=9.2.0",
     "ruff>=0.14.5",
 ]
 

@@ -4,7 +4,7 @@ info:
   description: ' 쇼핑몰 운영(manage) 관련 server API입니다.'
   version: "1.0"
 servers:
-- url: https://server-api.e-ncp.com
+- url: https://server-api.shopby.co.kr
 tags:
 - name: Accumulations
   description: 적립금
@@ -24,64 +24,56 @@ paths:
       parameters:
       - name: page
         in: query
-        description: 페이지 번호
+        description: 페이지 번호^|1
         required: false
         schema:
           type: number
-        example: "1"
       - name: pageSize
         in: query
-        description: 페이지 사이즈 (최대 10000)
+        description: 페이지 사이즈 (최대 10000)^|10
         required: false
         schema:
           type: number
-        example: "10"
       - name: periodType
         in: query
-        description: "기간 설정 타입 (REGISTER : 등록일 | START : 생성일 | EXPIRE : 만료일)"
+        description: "기간 설정 타입 (REGISTER : 등록일 | START : 생성일 | EXPIRE : 만료일)^|REGISTER"
         required: true
         schema:
           type: string
-        example: REGISTER
       - name: accumulationNos
         in: query
-        description: 적립금 번호 리스트
+        description: "적립금 번호 리스트^|1,2,3"
         required: false
         schema:
           type: string
-        example: "1,2,3"
       - name: startYmd
         in: query
-        description: 검색 시작일
+        description: 검색 시작일^|YYYY-MM-DD
         required: true
         schema:
           type: string
-        example: YYYY-MM-DD
       - name: endYmd
         in: query
-        description: 검색 종료일
+        description: 검색 종료일^|YYYY-MM-DD
         required: true
         schema:
           type: string
-        example: YYYY-MM-DD
       - name: isOnlyAvailable
         in: query
-        description: "사용가능한 적립금만 조회 여부 ( default : false )"
+        description: "사용가능한 적립금만 조회 여부 ( default : false )^|false"
         required: false
         schema:
           type: boolean
-        example: "false"
       - name: externalKey
         in: query
-        description: 외부 키(조회용)
+        description: 외부 키(조회용)^|abraded
         required: false
         schema:
           type: string
-        example: abraded
       - name: systemKey
         in: header
         description: "\n 시스템 키 (외부시스템 연동을 위한 server API 호출 키)\n - 발급경로: 워크스페이스> 셀러\
-          어드민> 신규 앱(App) 등록 시 수정페이지에서 확인가능 \n - 앱 기준으로 systemKey 발급됨\n"
+          어드민> 신규 앱(App) 등록 시 수정페이지에서 확인가능 \n - 앱 기준으로 systemKey 발급됨\n^|test-system-key"
         required: true
         schema:
           type: string
@@ -90,35 +82,36 @@ paths:
         in: header
         description: "\n \n 인증토큰 (Bearer 발급받은 엑세스 토큰)\n \n - 형식: Bearer {access_token}\
           \ (중간에 띄어쓰기 필수입니다.)\n\n - 발급경로: POST /auth/token 또는 POST /auth/token/long-lived\
-          \ 의 응답 값으로 내려온 access_token\n"
+          \ 의 응답 값으로 내려온 access_token\n^|Bearer ABCDERAdjflaskjdfosiaetlkfs"
         required: false
         schema:
           type: string
-        example: Bearer ABCDERAdjflaskjdfosiaetlkfs
       - name: partnerId
         in: header
         description: "\n 파트너 아이디 (파트너사 로그인계정)\n \n ※ server API 호출하는 기존 방식으로, 향후 fade\
           \ out될 수 있습니다.<br>\n\n Authorization을 입력을 통한 serverAPI 호출방식 권장드립니다.<br>\n\
-          \n (Authorization 입력했을 경우, partnerId와 mallKey는 null로 보내시길 바랍니다.)<br>\n\n"
+          \n (Authorization 입력했을 경우, partnerId와 mallKey는 null로 보내시길 바랍니다.)<br>\n\n\
+          ^|pingdamallpartner"
         required: false
         schema:
           type: string
         example: pingdamallpartner
       - name: mallKey
         in: header
-        description: |2
+        description: |2-
            외부 API 연동키 (외부시스템연동 코드) - Authorization 사용 시 안보내도 됩니다.
 
           - 파트너 : 파트너관리 > 파트너 정보 조회 > 거래쇼핑몰 > 외부시스템 연동코드
           - 서비스 : 서비스관리 > 쇼핑몰관리 > 개발 연동 정보 > 외부 연동 키
           - 샵바이 프로 : 설정 > 기본정책 > 외부서비스 설정 > 외부 API 연동 정보 > 외부 API 연동 Key
+          ^|각 어드민에서 복사된 값
         required: false
         schema:
           type: string
-        example: 각 어드민에서 복사된 값
+        example: QUZjUHlHV0JtdUFrSWVyUmhnRUFTcUt1SzR3ckFRSk0
       - name: Version
         in: header
-        description: API 버전
+        description: API 버전^|1.0
         required: true
         schema:
           type: string
@@ -129,13 +122,13 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/accumulations177281248'
+                $ref: "#/components/schemas/accumulations-788757219"
               examples:
                 get-accumulations-by-condition:
                   value: "{\"items\":[{\"memberNo\":90001,\"accumulationNo\":1,\"\
-                    accumulationAmt\":1000,\"registerYmdt\":\"2026-05-20 07:41:43\"\
-                    ,\"startYmdt\":\"2026-05-20 07:41:43\",\"expireYmdt\":\"2026-05-20\
-                    \ 07:41:43\",\"accumulationReserveReason\":\"ADD_MANUAL\",\"reasonDetail\"\
+                    accumulationAmt\":1000,\"registerYmdt\":\"2026-11-04 05:05:29\"\
+                    ,\"startYmdt\":\"2026-11-04 05:05:29\",\"expireYmdt\":\"2026-11-04\
+                    \ 05:05:29\",\"accumulationReserveReason\":\"ADD_MANUAL\",\"reasonDetail\"\
                     :\"상세사유\",\"accumulationStatus\":\"GIVE\",\"orderNo\":\"orderNo\"\
                     ,\"productDisplayName\":\"기저귀\",\"restAmount\":100.0,\"externalKey\"\
                     :\"abcdedd\"}],\"totalCount\":100}"
@@ -180,39 +173,34 @@ paths:
       parameters:
       - name: page
         in: query
-        description: 페이지 번호
+        description: 페이지 번호^|1
         required: false
         schema:
           type: number
-        example: "1"
       - name: pageSize
         in: query
-        description: 페이지 사이즈 (최대 10000)
+        description: 페이지 사이즈 (최대 10000)^|10
         required: false
         schema:
           type: number
-        example: "10"
       - name: searchType
         in: query
-        description: 검색 유형
+        description: 검색 유형^|ALL
         required: false
         schema:
           type: string
-        example: ALL
       - name: keyword
         in: query
-        description: 검색 내용
+        description: 검색 내용^|이벤트A
         required: false
         schema:
           type: string
-        example: 이벤트A
       - name: periodType
         in: query
-        description: 검색 기간 유형
+        description: 검색 기간 유형^|REGISTER
         required: false
         schema:
           type: string
-        example: REGISTER
       - name: startDateTime
         in: query
         description: 시작일
@@ -233,29 +221,26 @@ paths:
           type: boolean
       - name: requestGroupType
         in: query
-        description: 전체/지급/차감
+        description: 전체/지급/차감^|ALL/ADD/SUB
         required: false
         schema:
           type: string
-        example: ALL/ADD/SUB
       - name: requestTypes
         in: query
-        description: 예약지급/즉시지급/즉시차감
+        description: "예약지급/즉시지급/즉시차감^|DIRECT_ADD,DIRECT_SUB "
         required: false
         schema:
           type: string
-        example: "DIRECT_ADD,DIRECT_SUB"
       - name: statuses
         in: query
-        description: 지급요청 유형 리스트
+        description: "지급요청 유형 리스트^|WAITING,COMPLETED"
         required: false
         schema:
           type: string
-        example: "WAITING,COMPLETED"
       - name: systemKey
         in: header
         description: "\n 시스템 키 (외부시스템 연동을 위한 server API 호출 키)\n - 발급경로: 워크스페이스> 셀러\
-          어드민> 신규 앱(App) 등록 시 수정페이지에서 확인가능 \n - 앱 기준으로 systemKey 발급됨\n"
+          어드민> 신규 앱(App) 등록 시 수정페이지에서 확인가능 \n - 앱 기준으로 systemKey 발급됨\n^|test-system-key"
         required: true
         schema:
           type: string
@@ -264,35 +249,36 @@ paths:
         in: header
         description: "\n \n 인증토큰 (Bearer 발급받은 엑세스 토큰)\n \n - 형식: Bearer {access_token}\
           \ (중간에 띄어쓰기 필수입니다.)\n\n - 발급경로: POST /auth/token 또는 POST /auth/token/long-lived\
-          \ 의 응답 값으로 내려온 access_token\n"
+          \ 의 응답 값으로 내려온 access_token\n^|Bearer ABCDERAdjflaskjdfosiaetlkfs"
         required: false
         schema:
           type: string
-        example: Bearer ABCDERAdjflaskjdfosiaetlkfs
       - name: partnerId
         in: header
         description: "\n 파트너 아이디 (파트너사 로그인계정)\n \n ※ server API 호출하는 기존 방식으로, 향후 fade\
           \ out될 수 있습니다.<br>\n\n Authorization을 입력을 통한 serverAPI 호출방식 권장드립니다.<br>\n\
-          \n (Authorization 입력했을 경우, partnerId와 mallKey는 null로 보내시길 바랍니다.)<br>\n\n"
+          \n (Authorization 입력했을 경우, partnerId와 mallKey는 null로 보내시길 바랍니다.)<br>\n\n\
+          ^|pingdamallpartner"
         required: false
         schema:
           type: string
         example: pingdamallpartner
       - name: mallKey
         in: header
-        description: |2
+        description: |2-
            외부 API 연동키 (외부시스템연동 코드) - Authorization 사용 시 안보내도 됩니다.
 
           - 파트너 : 파트너관리 > 파트너 정보 조회 > 거래쇼핑몰 > 외부시스템 연동코드
           - 서비스 : 서비스관리 > 쇼핑몰관리 > 개발 연동 정보 > 외부 연동 키
           - 샵바이 프로 : 설정 > 기본정책 > 외부서비스 설정 > 외부 API 연동 정보 > 외부 API 연동 Key
+          ^|각 어드민에서 복사된 값
         required: false
         schema:
           type: string
-        example: 각 어드민에서 복사된 값
+        example: QUZjUHlHV0JtdUFrSWVyUmhnRUFTcUt1SzR3ckFRSk0
       - name: Version
         in: header
-        description: API 버전
+        description: API 버전^|1.0
         required: true
         schema:
           type: string
@@ -303,7 +289,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/accumulations-assembles-982240398'
+                $ref: "#/components/schemas/accumulations-assembles1994790960"
               examples:
                 get-assembles-search:
                   value: "{\"totalCount\":1,\"contents\":[{\"no\":10,\"mallNo\":2173,\"\
@@ -312,7 +298,7 @@ paths:
                     \ 08:00:00\",\"immediately\":false,\"amount\":2500.0,\"reason\"\
                     :\"ADD_MANUAL\",\"reasonLabel\":\"지급사유 라벨\",\"reasonDetail\":\"\
                     적립금 상세 - 주문 지급 적립금 시 사용\",\"validPeriodType\":\"NO_LIMIT\",\"\
-                    validPeriod\":0,\"expireDateTime\":\"2027-05-20 07:41:42\",\"\
+                    validPeriod\":0,\"expireDateTime\":\"2027-11-04 05:05:27\",\"\
                     targets\":[{\"type\":\"MEMBER_NO\",\"values\":[1,2,3]}],\"excludeMemberNos\"\
                     :[4,5],\"orderRequest\":{\"orderNo\":null,\"orderProductOptionNo\"\
                     :null},\"reviewNo\":null,\"productDisplayName\":null,\"registerAdminNo\"\
@@ -334,78 +320,68 @@ paths:
       parameters:
       - name: page
         in: query
-        description: 페이지 번호
+        description: 페이지 번호^|1
         required: false
         schema:
           type: number
-        example: "1"
       - name: pageSize
         in: query
-        description: 페이지 사이즈 (최대 10000)
+        description: 페이지 사이즈 (최대 10000)^|10
         required: false
         schema:
           type: number
-        example: "10"
       - name: startYmdt
         in: query
-        description: 조회 시작일
+        description: 조회 시작일^|2023-01-10 01:21:00
         required: true
         schema:
           type: string
-        example: 2023-01-10 01:21:00
       - name: endYmdt
         in: query
-        description: 조회 종료일
+        description: 조회 종료일^|2023-01-10 01:21:00
         required: true
         schema:
           type: string
-        example: 2023-01-10 01:21:00
       - name: success
         in: query
-        description: 성공여부
+        description: 성공여부^|true
         required: false
         schema:
           type: boolean
-        example: "true"
       - name: requestType
         in: query
-        description: "요청타입 (ADD, SUB, SUB_ROLLBACK)"
+        description: "요청타입 (ADD, SUB, SUB_ROLLBACK)^|ADD"
         required: false
         schema:
           type: string
-        example: ADD
       - name: mappingKeyType
         in: query
-        description: "매핑키 종류 - mappingKeys 와 같이 보내야 함. (REVIEW, ORDER, ORDER_OPTION)"
+        description: "매핑키 종류 - mappingKeys 와 같이 보내야 함. (REVIEW, ORDER, ORDER_OPTION)^|ORDER"
         required: false
         schema:
           type: string
-        example: ORDER
       - name: mappingKeys
         in: query
-        description: 매핑키 값 - mappingKeyType과 같이 보내야 함. 컴마로 연결
+        description: "매핑키 값 - mappingKeyType과 같이 보내야 함. 컴마로 연결^|1,2,3"
         required: false
         schema:
           type: string
-        example: "1,2,3"
       - name: externalNos
         in: query
-        description: 외부연동키. 컴마로 연결
+        description: "외부연동키. 컴마로 연결^|1,2,3"
         required: false
         schema:
           type: string
-        example: "1,2,3"
       - name: seqs
         in: query
-        description: 트랜잭션 ID 리스트
+        description: "트랜잭션 ID 리스트^|1,2,3"
         required: false
         schema:
           type: string
-        example: "1,2,3"
       - name: systemKey
         in: header
         description: "\n 시스템 키 (외부시스템 연동을 위한 server API 호출 키)\n - 발급경로: 워크스페이스> 셀러\
-          어드민> 신규 앱(App) 등록 시 수정페이지에서 확인가능 \n - 앱 기준으로 systemKey 발급됨\n"
+          어드민> 신규 앱(App) 등록 시 수정페이지에서 확인가능 \n - 앱 기준으로 systemKey 발급됨\n^|test-system-key"
         required: true
         schema:
           type: string
@@ -414,35 +390,36 @@ paths:
         in: header
         description: "\n \n 인증토큰 (Bearer 발급받은 엑세스 토큰)\n \n - 형식: Bearer {access_token}\
           \ (중간에 띄어쓰기 필수입니다.)\n\n - 발급경로: POST /auth/token 또는 POST /auth/token/long-lived\
-          \ 의 응답 값으로 내려온 access_token\n"
+          \ 의 응답 값으로 내려온 access_token\n^|Bearer ABCDERAdjflaskjdfosiaetlkfs"
         required: false
         schema:
           type: string
-        example: Bearer ABCDERAdjflaskjdfosiaetlkfs
       - name: partnerId
         in: header
         description: "\n 파트너 아이디 (파트너사 로그인계정)\n \n ※ server API 호출하는 기존 방식으로, 향후 fade\
           \ out될 수 있습니다.<br>\n\n Authorization을 입력을 통한 serverAPI 호출방식 권장드립니다.<br>\n\
-          \n (Authorization 입력했을 경우, partnerId와 mallKey는 null로 보내시길 바랍니다.)<br>\n\n"
+          \n (Authorization 입력했을 경우, partnerId와 mallKey는 null로 보내시길 바랍니다.)<br>\n\n\
+          ^|pingdamallpartner"
         required: false
         schema:
           type: string
         example: pingdamallpartner
       - name: mallKey
         in: header
-        description: |2
+        description: |2-
            외부 API 연동키 (외부시스템연동 코드) - Authorization 사용 시 안보내도 됩니다.
 
           - 파트너 : 파트너관리 > 파트너 정보 조회 > 거래쇼핑몰 > 외부시스템 연동코드
           - 서비스 : 서비스관리 > 쇼핑몰관리 > 개발 연동 정보 > 외부 연동 키
           - 샵바이 프로 : 설정 > 기본정책 > 외부서비스 설정 > 외부 API 연동 정보 > 외부 API 연동 Key
+          ^|각 어드민에서 복사된 값
         required: false
         schema:
           type: string
-        example: 각 어드민에서 복사된 값
+        example: QUZjUHlHV0JtdUFrSWVyUmhnRUFTcUt1SzR3ckFRSk0
       - name: Version
         in: header
-        description: API 버전
+        description: API 버전^|1.0
         required: true
         schema:
           type: string
@@ -453,13 +430,13 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/accumulations-externals320580630'
+                $ref: "#/components/schemas/accumulations-externals1261335751"
               examples:
                 get-accumulations-externals:
                   value: "{\"items\":[{\"seq\":0,\"requestType\":\"ADD\",\"mappingKeyType\"\
                     :\"ORDER\",\"mappingKey\":\"123\",\"memberKey\":\"hong123\",\"\
-                    requestJson\":\"{}\",\"amount\":1000,\"requestDateTime\":\"2026-05-20\
-                    \ 07:41:44\",\"externalNo\":null,\"success\":false,\"responseJson\"\
+                    requestJson\":\"{}\",\"amount\":1000,\"requestDateTime\":\"2026-11-04\
+                    \ 05:05:31\",\"externalNo\":null,\"success\":false,\"responseJson\"\
                     :null}],\"totalCount\":1}"
   /accumulations/settlement:
     get:
@@ -476,36 +453,32 @@ paths:
       parameters:
       - name: page
         in: query
-        description: 페이지 번호
+        description: 페이지 번호^|1
         required: false
         schema:
           type: number
-        example: "1"
       - name: pageSize
         in: query
-        description: 페이지 사이즈 (최대 10000)
+        description: 페이지 사이즈 (최대 10000)^|10
         required: false
         schema:
           type: number
-        example: "10"
       - name: startYmd
         in: query
-        description: 조회 시작일
+        description: 조회 시작일^|2023-01-10 01:21:00
         required: true
         schema:
           type: string
-        example: 2023-01-10 01:21:00
       - name: endYmd
         in: query
-        description: 조회 종료일
+        description: 조회 종료일^|2023-01-10 01:21:00
         required: true
         schema:
           type: string
-        example: 2023-01-10 01:21:00
       - name: systemKey
         in: header
         description: "\n 시스템 키 (외부시스템 연동을 위한 server API 호출 키)\n - 발급경로: 워크스페이스> 셀러\
-          어드민> 신규 앱(App) 등록 시 수정페이지에서 확인가능 \n - 앱 기준으로 systemKey 발급됨\n"
+          어드민> 신규 앱(App) 등록 시 수정페이지에서 확인가능 \n - 앱 기준으로 systemKey 발급됨\n^|test-system-key"
         required: true
         schema:
           type: string
@@ -514,35 +487,36 @@ paths:
         in: header
         description: "\n \n 인증토큰 (Bearer 발급받은 엑세스 토큰)\n \n - 형식: Bearer {access_token}\
           \ (중간에 띄어쓰기 필수입니다.)\n\n - 발급경로: POST /auth/token 또는 POST /auth/token/long-lived\
-          \ 의 응답 값으로 내려온 access_token\n"
+          \ 의 응답 값으로 내려온 access_token\n^|Bearer ABCDERAdjflaskjdfosiaetlkfs"
         required: false
         schema:
           type: string
-        example: Bearer ABCDERAdjflaskjdfosiaetlkfs
       - name: partnerId
         in: header
         description: "\n 파트너 아이디 (파트너사 로그인계정)\n \n ※ server API 호출하는 기존 방식으로, 향후 fade\
           \ out될 수 있습니다.<br>\n\n Authorization을 입력을 통한 serverAPI 호출방식 권장드립니다.<br>\n\
-          \n (Authorization 입력했을 경우, partnerId와 mallKey는 null로 보내시길 바랍니다.)<br>\n\n"
+          \n (Authorization 입력했을 경우, partnerId와 mallKey는 null로 보내시길 바랍니다.)<br>\n\n\
+          ^|pingdamallpartner"
         required: false
         schema:
           type: string
         example: pingdamallpartner
       - name: mallKey
         in: header
-        description: |2
+        description: |2-
            외부 API 연동키 (외부시스템연동 코드) - Authorization 사용 시 안보내도 됩니다.
 
           - 파트너 : 파트너관리 > 파트너 정보 조회 > 거래쇼핑몰 > 외부시스템 연동코드
           - 서비스 : 서비스관리 > 쇼핑몰관리 > 개발 연동 정보 > 외부 연동 키
           - 샵바이 프로 : 설정 > 기본정책 > 외부서비스 설정 > 외부 API 연동 정보 > 외부 API 연동 Key
+          ^|각 어드민에서 복사된 값
         required: false
         schema:
           type: string
-        example: 각 어드민에서 복사된 값
+        example: QUZjUHlHV0JtdUFrSWVyUmhnRUFTcUt1SzR3ckFRSk0
       - name: Version
         in: header
-        description: API 버전
+        description: API 버전^|1.0
         required: true
         schema:
           type: string
@@ -553,10 +527,10 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/accumulations-settlement146719745'
+                $ref: "#/components/schemas/accumulations-settlement-1258660214"
               examples:
                 get-accumulations-history:
-                  value: "{\"items\":[{\"seq\":1,\"registerYmdt\":\"2026-05-20 07:41:43\"\
+                  value: "{\"items\":[{\"seq\":1,\"registerYmdt\":\"2026-11-04 05:05:29\"\
                     ,\"accumulationStatus\":\"GIVE\",\"reason\":\"운영자 지급\",\"reasonDetail\"\
                     :\"운영자 테스트 지급 (113122)\",\"amount\":1000,\"memberNo\":10001,\"\
                     accumulationNo\":113122,\"relatedAccumulationNo\":112331,\"couponNo\"\
@@ -579,15 +553,14 @@ paths:
       parameters:
       - name: accumulationNos
         in: query
-        description: 적립금 번호 리스트(최대 1000개)
+        description: "적립금 번호 리스트(최대 1000개)^|1,2,3"
         required: true
         schema:
           type: string
-        example: "1,2,3"
       - name: systemKey
         in: header
         description: "\n 시스템 키 (외부시스템 연동을 위한 server API 호출 키)\n - 발급경로: 워크스페이스> 셀러\
-          어드민> 신규 앱(App) 등록 시 수정페이지에서 확인가능 \n - 앱 기준으로 systemKey 발급됨\n"
+          어드민> 신규 앱(App) 등록 시 수정페이지에서 확인가능 \n - 앱 기준으로 systemKey 발급됨\n^|test-system-key"
         required: true
         schema:
           type: string
@@ -596,35 +569,36 @@ paths:
         in: header
         description: "\n \n 인증토큰 (Bearer 발급받은 엑세스 토큰)\n \n - 형식: Bearer {access_token}\
           \ (중간에 띄어쓰기 필수입니다.)\n\n - 발급경로: POST /auth/token 또는 POST /auth/token/long-lived\
-          \ 의 응답 값으로 내려온 access_token\n"
+          \ 의 응답 값으로 내려온 access_token\n^|Bearer ABCDERAdjflaskjdfosiaetlkfs"
         required: false
         schema:
           type: string
-        example: Bearer ABCDERAdjflaskjdfosiaetlkfs
       - name: partnerId
         in: header
         description: "\n 파트너 아이디 (파트너사 로그인계정)\n \n ※ server API 호출하는 기존 방식으로, 향후 fade\
           \ out될 수 있습니다.<br>\n\n Authorization을 입력을 통한 serverAPI 호출방식 권장드립니다.<br>\n\
-          \n (Authorization 입력했을 경우, partnerId와 mallKey는 null로 보내시길 바랍니다.)<br>\n\n"
+          \n (Authorization 입력했을 경우, partnerId와 mallKey는 null로 보내시길 바랍니다.)<br>\n\n\
+          ^|pingdamallpartner"
         required: false
         schema:
           type: string
         example: pingdamallpartner
       - name: mallKey
         in: header
-        description: |2
+        description: |2-
            외부 API 연동키 (외부시스템연동 코드) - Authorization 사용 시 안보내도 됩니다.
 
           - 파트너 : 파트너관리 > 파트너 정보 조회 > 거래쇼핑몰 > 외부시스템 연동코드
           - 서비스 : 서비스관리 > 쇼핑몰관리 > 개발 연동 정보 > 외부 연동 키
           - 샵바이 프로 : 설정 > 기본정책 > 외부서비스 설정 > 외부 API 연동 정보 > 외부 API 연동 Key
+          ^|각 어드민에서 복사된 값
         required: false
         schema:
           type: string
-        example: 각 어드민에서 복사된 값
+        example: QUZjUHlHV0JtdUFrSWVyUmhnRUFTcUt1SzR3ckFRSk0
       - name: Version
         in: header
-        description: API 버전
+        description: API 버전^|1.0
         required: true
         schema:
           type: string
@@ -635,12 +609,12 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/accumulations-usage-1532805667'
+                $ref: "#/components/schemas/accumulations-usage1071729575"
               examples:
                 get-accumulations-usage:
                   value: "[{\"accumulationNo\":1,\"startAmount\":1000,\"restAmount\"\
                     :800,\"usages\":[{\"accumulationNo\":2,\"orderNo\":\"20210101000111000001\"\
-                    ,\"useDateTime\":\"2026-05-20 07:41:43\",\"useAmount\":200}]}]"
+                    ,\"useDateTime\":\"2026-11-04 05:05:29\",\"useAmount\":200}]}]"
   /accumulations/members/available:
     post:
       tags:
@@ -654,7 +628,7 @@ paths:
       - name: systemKey
         in: header
         description: "\n 시스템 키 (외부시스템 연동을 위한 server API 호출 키)\n - 발급경로: 워크스페이스> 셀러\
-          어드민> 신규 앱(App) 등록 시 수정페이지에서 확인가능 \n - 앱 기준으로 systemKey 발급됨\n"
+          어드민> 신규 앱(App) 등록 시 수정페이지에서 확인가능 \n - 앱 기준으로 systemKey 발급됨\n^|test-system-key"
         required: true
         schema:
           type: string
@@ -663,35 +637,36 @@ paths:
         in: header
         description: "\n \n 인증토큰 (Bearer 발급받은 엑세스 토큰)\n \n - 형식: Bearer {access_token}\
           \ (중간에 띄어쓰기 필수입니다.)\n\n - 발급경로: POST /auth/token 또는 POST /auth/token/long-lived\
-          \ 의 응답 값으로 내려온 access_token\n"
+          \ 의 응답 값으로 내려온 access_token\n^|Bearer ABCDERAdjflaskjdfosiaetlkfs"
         required: false
         schema:
           type: string
-        example: Bearer ABCDERAdjflaskjdfosiaetlkfs
       - name: partnerId
         in: header
         description: "\n 파트너 아이디 (파트너사 로그인계정)\n \n ※ server API 호출하는 기존 방식으로, 향후 fade\
           \ out될 수 있습니다.<br>\n\n Authorization을 입력을 통한 serverAPI 호출방식 권장드립니다.<br>\n\
-          \n (Authorization 입력했을 경우, partnerId와 mallKey는 null로 보내시길 바랍니다.)<br>\n\n"
+          \n (Authorization 입력했을 경우, partnerId와 mallKey는 null로 보내시길 바랍니다.)<br>\n\n\
+          ^|pingdamallpartner"
         required: false
         schema:
           type: string
         example: pingdamallpartner
       - name: mallKey
         in: header
-        description: |2
+        description: |2-
            외부 API 연동키 (외부시스템연동 코드) - Authorization 사용 시 안보내도 됩니다.
 
           - 파트너 : 파트너관리 > 파트너 정보 조회 > 거래쇼핑몰 > 외부시스템 연동코드
           - 서비스 : 서비스관리 > 쇼핑몰관리 > 개발 연동 정보 > 외부 연동 키
           - 샵바이 프로 : 설정 > 기본정책 > 외부서비스 설정 > 외부 API 연동 정보 > 외부 API 연동 Key
+          ^|각 어드민에서 복사된 값
         required: false
         schema:
           type: string
-        example: 각 어드민에서 복사된 값
+        example: QUZjUHlHV0JtdUFrSWVyUmhnRUFTcUt1SzR3ckFRSk0
       - name: Version
         in: header
-        description: API 버전
+        description: API 버전^|1.0
         required: true
         schema:
           type: string
@@ -700,7 +675,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/accumulations-members-available-650045292'
+              $ref: "#/components/schemas/accumulations-members-available-715045055"
             examples:
               post-accumulations-member-available:
                 value: "{\"memberIds\":[\"alpha\",\"bravo\"],\"memberNos\":[3,4]}"
@@ -710,7 +685,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/accumulations-members-available-1413144932'
+                $ref: "#/components/schemas/accumulations-members-available2105785111"
               examples:
                 post-accumulations-member-available:
                   value: "{\"items\":[{\"memberId\":\"alpha\",\"memberNo\":1,\"amount\"\
@@ -750,18 +725,16 @@ paths:
       parameters:
       - name: page
         in: query
-        description: 페이지 번호
+        description: 페이지 번호^|1
         required: false
         schema:
           type: number
-        example: "1"
       - name: pageSize
         in: query
-        description: 페이지 사이즈 (최대 10000)
+        description: 페이지 사이즈 (최대 10000)^|10
         required: false
         schema:
           type: number
-        example: "10"
       - name: searchType
         in: query
         description: 검색 유형^|ALL | INQUIRY_NO | TITLE | CONTENT | ISSUER | ASSIGNEE
@@ -770,61 +743,53 @@ paths:
           type: string
       - name: keyword
         in: query
-        description: 키워드
+        description: 키워드^|keyword
         required: false
         schema:
           type: string
-        example: keyword
       - name: inquiryTypeNo
         in: query
-        description: 문의 유형 번호
+        description: 문의 유형 번호^|1
         required: false
         schema:
           type: number
-        example: "1"
       - name: assigneeNo
         in: query
-        description: 담당자 번호
+        description: 담당자 번호^|10
         required: false
         schema:
           type: number
-        example: "10"
       - name: issuerNo
         in: query
-        description: 문의자 번호
+        description: 문의자 번호^|0
         required: false
         schema:
           type: number
-        example: "0"
       - name: inquiryStatuses
         in: query
         description: "문의 상태 (ISSUED(ASKED-이전버전 호환용): 답변대기, IN_PROGRESS: 답변 진행중, ANSWERED:\
-          \ 답변완료)"
+          \ 답변완료)^|[ANSWERED]"
         required: false
         schema:
           type: string
-        example: "[ANSWERED]"
       - name: startDateTime
         in: query
-        description: 검색 기준 시작일 (미입력 시 현재 기준 3달 전)
+        description: 검색 기준 시작일 (미입력 시 현재 기준 3달 전)^|2026-11-04 05:05:34
         required: false
         schema:
           type: string
-        example: 2026-05-20 07:41:47
       - name: endDateTime
         in: query
-        description: 검색 기준 종료일 (미입력 시 현재 시각)
+        description: 검색 기준 종료일 (미입력 시 현재 시각)^|2026-11-04 05:05:34
         required: false
         schema:
           type: string
-        example: 2026-05-20 07:41:47
       - name: isUnspecified
         in: query
-        description: 담당자 미지정 여부 (assigneeNo보다 우선순위이다. 기본값 = false)
+        description: 담당자 미지정 여부 (assigneeNo보다 우선순위이다. 기본값 = false)^|false
         required: false
         schema:
           type: boolean
-        example: "false"
       - name: searchDateType
         in: query
         description: 검색 날짜 유형 (기본값 = REGISTER(등록일))^|REGISTER | ANSWER
@@ -834,7 +799,7 @@ paths:
       - name: systemKey
         in: header
         description: "\n 시스템 키 (외부시스템 연동을 위한 server API 호출 키)\n - 발급경로: 워크스페이스> 셀러\
-          어드민> 신규 앱(App) 등록 시 수정페이지에서 확인가능 \n - 앱 기준으로 systemKey 발급됨\n"
+          어드민> 신규 앱(App) 등록 시 수정페이지에서 확인가능 \n - 앱 기준으로 systemKey 발급됨\n^|test-system-key"
         required: true
         schema:
           type: string
@@ -843,35 +808,36 @@ paths:
         in: header
         description: "\n \n 인증토큰 (Bearer 발급받은 엑세스 토큰)\n \n - 형식: Bearer {access_token}\
           \ (중간에 띄어쓰기 필수입니다.)\n\n - 발급경로: POST /auth/token 또는 POST /auth/token/long-lived\
-          \ 의 응답 값으로 내려온 access_token\n"
+          \ 의 응답 값으로 내려온 access_token\n^|Bearer ABCDERAdjflaskjdfosiaetlkfs"
         required: false
         schema:
           type: string
-        example: Bearer ABCDERAdjflaskjdfosiaetlkfs
       - name: partnerId
         in: header
         description: "\n 파트너 아이디 (파트너사 로그인계정)\n \n ※ server API 호출하는 기존 방식으로, 향후 fade\
           \ out될 수 있습니다.<br>\n\n Authorization을 입력을 통한 serverAPI 호출방식 권장드립니다.<br>\n\
-          \n (Authorization 입력했을 경우, partnerId와 mallKey는 null로 보내시길 바랍니다.)<br>\n\n"
+          \n (Authorization 입력했을 경우, partnerId와 mallKey는 null로 보내시길 바랍니다.)<br>\n\n\
+          ^|pingdamallpartner"
         required: false
         schema:
           type: string
         example: pingdamallpartner
       - name: mallKey
         in: header
-        description: |2
+        description: |2-
            외부 API 연동키 (외부시스템연동 코드) - Authorization 사용 시 안보내도 됩니다.
 
           - 파트너 : 파트너관리 > 파트너 정보 조회 > 거래쇼핑몰 > 외부시스템 연동코드
           - 서비스 : 서비스관리 > 쇼핑몰관리 > 개발 연동 정보 > 외부 연동 키
           - 샵바이 프로 : 설정 > 기본정책 > 외부서비스 설정 > 외부 API 연동 정보 > 외부 API 연동 Key
+          ^|각 어드민에서 복사된 값
         required: false
         schema:
           type: string
-        example: 각 어드민에서 복사된 값
+        example: QUZjUHlHV0JtdUFrSWVyUmhnRUFTcUt1SzR3ckFRSk0
       - name: Version
         in: header
-        description: API 버전
+        description: API 버전^|1.0
         required: true
         schema:
           type: string
@@ -882,7 +848,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/inquiries521925742'
+                $ref: "#/components/schemas/inquiries-46093466"
               examples:
                 search-inquiries:
                   value: "{\"totalCount\":1,\"contents\":[{\"inquiryNo\":1,\"inquiryTypeNo\"\
@@ -915,7 +881,7 @@ paths:
       - name: systemKey
         in: header
         description: "\n 시스템 키 (외부시스템 연동을 위한 server API 호출 키)\n - 발급경로: 워크스페이스> 셀러\
-          어드민> 신규 앱(App) 등록 시 수정페이지에서 확인가능 \n - 앱 기준으로 systemKey 발급됨\n"
+          어드민> 신규 앱(App) 등록 시 수정페이지에서 확인가능 \n - 앱 기준으로 systemKey 발급됨\n^|test-system-key"
         required: true
         schema:
           type: string
@@ -924,35 +890,36 @@ paths:
         in: header
         description: "\n \n 인증토큰 (Bearer 발급받은 엑세스 토큰)\n \n - 형식: Bearer {access_token}\
           \ (중간에 띄어쓰기 필수입니다.)\n\n - 발급경로: POST /auth/token 또는 POST /auth/token/long-lived\
-          \ 의 응답 값으로 내려온 access_token\n"
+          \ 의 응답 값으로 내려온 access_token\n^|Bearer ABCDERAdjflaskjdfosiaetlkfs"
         required: false
         schema:
           type: string
-        example: Bearer ABCDERAdjflaskjdfosiaetlkfs
       - name: partnerId
         in: header
         description: "\n 파트너 아이디 (파트너사 로그인계정)\n \n ※ server API 호출하는 기존 방식으로, 향후 fade\
           \ out될 수 있습니다.<br>\n\n Authorization을 입력을 통한 serverAPI 호출방식 권장드립니다.<br>\n\
-          \n (Authorization 입력했을 경우, partnerId와 mallKey는 null로 보내시길 바랍니다.)<br>\n\n"
+          \n (Authorization 입력했을 경우, partnerId와 mallKey는 null로 보내시길 바랍니다.)<br>\n\n\
+          ^|pingdamallpartner"
         required: false
         schema:
           type: string
         example: pingdamallpartner
       - name: mallKey
         in: header
-        description: |2
+        description: |2-
            외부 API 연동키 (외부시스템연동 코드) - Authorization 사용 시 안보내도 됩니다.
 
           - 파트너 : 파트너관리 > 파트너 정보 조회 > 거래쇼핑몰 > 외부시스템 연동코드
           - 서비스 : 서비스관리 > 쇼핑몰관리 > 개발 연동 정보 > 외부 연동 키
           - 샵바이 프로 : 설정 > 기본정책 > 외부서비스 설정 > 외부 API 연동 정보 > 외부 API 연동 Key
+          ^|각 어드민에서 복사된 값
         required: false
         schema:
           type: string
-        example: 각 어드민에서 복사된 값
+        example: QUZjUHlHV0JtdUFrSWVyUmhnRUFTcUt1SzR3ckFRSk0
       - name: Version
         in: header
-        description: API 버전
+        description: API 버전^|1.0
         required: true
         schema:
           type: string
@@ -963,7 +930,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/inquiries-types15782989'
+                $ref: "#/components/schemas/inquiries-types2011314845"
               examples:
                 search-inquiries-types:
                   value: "[{\"inquiryTypeNo\":2,\"inquiryTypeName\":\"일대일 문의 유형 제목\
@@ -980,7 +947,7 @@ paths:
       - name: systemKey
         in: header
         description: "\n 시스템 키 (외부시스템 연동을 위한 server API 호출 키)\n - 발급경로: 워크스페이스> 셀러\
-          어드민> 신규 앱(App) 등록 시 수정페이지에서 확인가능 \n - 앱 기준으로 systemKey 발급됨\n"
+          어드민> 신규 앱(App) 등록 시 수정페이지에서 확인가능 \n - 앱 기준으로 systemKey 발급됨\n^|test-system-key"
         required: true
         schema:
           type: string
@@ -989,35 +956,36 @@ paths:
         in: header
         description: "\n \n 인증토큰 (Bearer 발급받은 엑세스 토큰)\n \n - 형식: Bearer {access_token}\
           \ (중간에 띄어쓰기 필수입니다.)\n\n - 발급경로: POST /auth/token 또는 POST /auth/token/long-lived\
-          \ 의 응답 값으로 내려온 access_token\n"
+          \ 의 응답 값으로 내려온 access_token\n^|Bearer ABCDERAdjflaskjdfosiaetlkfs"
         required: false
         schema:
           type: string
-        example: Bearer ABCDERAdjflaskjdfosiaetlkfs
       - name: partnerId
         in: header
         description: "\n 파트너 아이디 (파트너사 로그인계정)\n \n ※ server API 호출하는 기존 방식으로, 향후 fade\
           \ out될 수 있습니다.<br>\n\n Authorization을 입력을 통한 serverAPI 호출방식 권장드립니다.<br>\n\
-          \n (Authorization 입력했을 경우, partnerId와 mallKey는 null로 보내시길 바랍니다.)<br>\n\n"
+          \n (Authorization 입력했을 경우, partnerId와 mallKey는 null로 보내시길 바랍니다.)<br>\n\n\
+          ^|pingdamallpartner"
         required: false
         schema:
           type: string
         example: pingdamallpartner
       - name: mallKey
         in: header
-        description: |2
+        description: |2-
            외부 API 연동키 (외부시스템연동 코드) - Authorization 사용 시 안보내도 됩니다.
 
           - 파트너 : 파트너관리 > 파트너 정보 조회 > 거래쇼핑몰 > 외부시스템 연동코드
           - 서비스 : 서비스관리 > 쇼핑몰관리 > 개발 연동 정보 > 외부 연동 키
           - 샵바이 프로 : 설정 > 기본정책 > 외부서비스 설정 > 외부 API 연동 정보 > 외부 API 연동 Key
+          ^|각 어드민에서 복사된 값
         required: false
         schema:
           type: string
-        example: 각 어드민에서 복사된 값
+        example: QUZjUHlHV0JtdUFrSWVyUmhnRUFTcUt1SzR3ckFRSk0
       - name: Version
         in: header
-        description: API 버전
+        description: API 버전^|1.0
         required: true
         schema:
           type: string
@@ -1026,7 +994,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/inquiries-types-1290331578'
+              $ref: "#/components/schemas/inquiries-types-635035462"
             examples:
               create-inquiries-type:
                 value: "{\"inquiryTypeName\":\"1:1문의 유형 제목\",\"inquiryTypeDescription\"\
@@ -1044,15 +1012,14 @@ paths:
       parameters:
       - name: inquiryNo
         in: path
-        description: 문의번호
+        description: 문의번호^|1
         required: true
         schema:
-          type: string
-        example: "1"
+          type: number
       - name: systemKey
         in: header
         description: "\n 시스템 키 (외부시스템 연동을 위한 server API 호출 키)\n - 발급경로: 워크스페이스> 셀러\
-          어드민> 신규 앱(App) 등록 시 수정페이지에서 확인가능 \n - 앱 기준으로 systemKey 발급됨\n"
+          어드민> 신규 앱(App) 등록 시 수정페이지에서 확인가능 \n - 앱 기준으로 systemKey 발급됨\n^|test-system-key"
         required: true
         schema:
           type: string
@@ -1061,35 +1028,35 @@ paths:
         in: header
         description: "\n \n 인증토큰 (Bearer 발급받은 엑세스 토큰)\n \n - 형식: Bearer {access_token}\
           \ (중간에 띄어쓰기 필수입니다.)\n\n - 발급경로: POST /auth/token 또는 POST /auth/token/long-lived\
-          \ 의 응답 값으로 내려온 access_token\n"
+          \ 의 응답 값으로 내려온 access_token\n^|Bearer ABCDERAdjflaskjdfosiaetlkfs"
         required: false
         schema:
           type: string
-        example: Bearer ABCDERAdjflaskjdfosiaetlkfs
       - name: partnerId
         in: header
         description: "\n 파트너 아이디 (파트너사 로그인계정)\n \n ※ server API 호출하는 기존 방식으로, 향후 fade\
           \ out될 수 있습니다.<br>\n\n Authorization을 입력을 통한 serverAPI 호출방식 권장드립니다.<br>\n\
-          \n (Authorization 입력했을 경우, partnerId와 mallKey는 null로 보내시길 바랍니다.)<br>\n\n"
+          \n (Authorization 입력했을 경우, partnerId와 mallKey는 null로 보내시길 바랍니다.)<br>\n\n\
+          ^|pingdamallpartner"
         required: false
         schema:
           type: string
-        example: pingdamallpartner
       - name: mallKey
         in: header
-        description: |2
+        description: |2-
            외부 API 연동키 (외부시스템연동 코드) - Authorization 사용 시 안보내도 됩니다.
 
           - 파트너 : 파트너관리 > 파트너 정보 조회 > 거래쇼핑몰 > 외부시스템 연동코드
           - 서비스 : 서비스관리 > 쇼핑몰관리 > 개발 연동 정보 > 외부 연동 키
           - 샵바이 프로 : 설정 > 기본정책 > 외부서비스 설정 > 외부 API 연동 정보 > 외부 API 연동 Key
+          ^|각 어드민에서 복사된 값
         required: false
         schema:
           type: string
-        example: 각 어드민에서 복사된 값
+        example: QUZjUHlHV0JtdUFrSWVyUmhnRUFTcUt1SzR3ckFRSk0
       - name: Version
         in: header
-        description: API 버전
+        description: API 버전^|1.0
         required: true
         schema:
           type: string
@@ -1098,7 +1065,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/inquiries-inquiryNo-answer-495205860'
+              $ref: "#/components/schemas/inquiries-inquiryNo-answer1107035381"
             examples:
               answer-inquiry:
                 value: "{\"content\":\"답변입니다.\",\"email\":\"test@nhn.com\",\"mobileNo\"\
@@ -1122,7 +1089,7 @@ paths:
       - name: systemKey
         in: header
         description: "\n 시스템 키 (외부시스템 연동을 위한 server API 호출 키)\n - 발급경로: 워크스페이스> 셀러\
-          어드민> 신규 앱(App) 등록 시 수정페이지에서 확인가능 \n - 앱 기준으로 systemKey 발급됨\n"
+          어드민> 신규 앱(App) 등록 시 수정페이지에서 확인가능 \n - 앱 기준으로 systemKey 발급됨\n^|test-system-key"
         required: true
         schema:
           type: string
@@ -1131,35 +1098,36 @@ paths:
         in: header
         description: "\n \n 인증토큰 (Bearer 발급받은 엑세스 토큰)\n \n - 형식: Bearer {access_token}\
           \ (중간에 띄어쓰기 필수입니다.)\n\n - 발급경로: POST /auth/token 또는 POST /auth/token/long-lived\
-          \ 의 응답 값으로 내려온 access_token\n"
+          \ 의 응답 값으로 내려온 access_token\n^|Bearer ABCDERAdjflaskjdfosiaetlkfs"
         required: false
         schema:
           type: string
-        example: Bearer ABCDERAdjflaskjdfosiaetlkfs
       - name: partnerId
         in: header
         description: "\n 파트너 아이디 (파트너사 로그인계정)\n \n ※ server API 호출하는 기존 방식으로, 향후 fade\
           \ out될 수 있습니다.<br>\n\n Authorization을 입력을 통한 serverAPI 호출방식 권장드립니다.<br>\n\
-          \n (Authorization 입력했을 경우, partnerId와 mallKey는 null로 보내시길 바랍니다.)<br>\n\n"
+          \n (Authorization 입력했을 경우, partnerId와 mallKey는 null로 보내시길 바랍니다.)<br>\n\n\
+          ^|pingdamallpartner"
         required: false
         schema:
           type: string
         example: pingdamallpartner
       - name: mallKey
         in: header
-        description: |2
+        description: |2-
            외부 API 연동키 (외부시스템연동 코드) - Authorization 사용 시 안보내도 됩니다.
 
           - 파트너 : 파트너관리 > 파트너 정보 조회 > 거래쇼핑몰 > 외부시스템 연동코드
           - 서비스 : 서비스관리 > 쇼핑몰관리 > 개발 연동 정보 > 외부 연동 키
           - 샵바이 프로 : 설정 > 기본정책 > 외부서비스 설정 > 외부 API 연동 정보 > 외부 API 연동 Key
+          ^|각 어드민에서 복사된 값
         required: false
         schema:
           type: string
-        example: 각 어드민에서 복사된 값
+        example: QUZjUHlHV0JtdUFrSWVyUmhnRUFTcUt1SzR3ckFRSk0
       - name: Version
         in: header
-        description: API 버전
+        description: API 버전^|1.0
         required: true
         schema:
           type: string
@@ -1168,12 +1136,86 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/kakao-send296080162'
+              $ref: "#/components/schemas/kakao-send-1576928642"
             examples:
               send-kakao-message:
                 value: "{\"templateCode\":\"custom_member_1111\",\"replaceMap\":{},\"\
-                  reservedTime\":\"2025-01-01 14:00:00\",\"phoneNum\":\"010-1234-1234\"\
-                  }"
+                  reservedTime\":\"2026-11-05 14:00:00\",\"phoneNum\":\"010-1234-1234\"\
+                  ,\"smsFallback\":true}"
+      responses:
+        "204":
+          description: "204"
+  /kakao/send/bulk:
+    post:
+      tags:
+      - Kakao
+      summary: 카카오 알림톡 메시지 대량 전송
+      description: |2
+
+        ## 부가설명 및 특이사항
+        -동일 템플릿으로 여러 수신자에게 알림톡을 전송하는 API입니다. (수신자 1~1000명)
+        -수신자별로 치환 텍스트(replaceMap)를 지정할 수 있습니다.
+        -전송 전에 보유 포인트(수신자 수 x 알림톡 단가)를 확인하며, 부족하면 한 건도 전송하지 않습니다.
+      operationId: send-kakao-bulk-message
+      parameters:
+      - name: systemKey
+        in: header
+        description: "\n 시스템 키 (외부시스템 연동을 위한 server API 호출 키)\n - 발급경로: 워크스페이스> 셀러\
+          어드민> 신규 앱(App) 등록 시 수정페이지에서 확인가능 \n - 앱 기준으로 systemKey 발급됨\n^|test-system-key"
+        required: true
+        schema:
+          type: string
+        example: test-system-key
+      - name: Authorization
+        in: header
+        description: "\n \n 인증토큰 (Bearer 발급받은 엑세스 토큰)\n \n - 형식: Bearer {access_token}\
+          \ (중간에 띄어쓰기 필수입니다.)\n\n - 발급경로: POST /auth/token 또는 POST /auth/token/long-lived\
+          \ 의 응답 값으로 내려온 access_token\n^|Bearer ABCDERAdjflaskjdfosiaetlkfs"
+        required: false
+        schema:
+          type: string
+      - name: partnerId
+        in: header
+        description: "\n 파트너 아이디 (파트너사 로그인계정)\n \n ※ server API 호출하는 기존 방식으로, 향후 fade\
+          \ out될 수 있습니다.<br>\n\n Authorization을 입력을 통한 serverAPI 호출방식 권장드립니다.<br>\n\
+          \n (Authorization 입력했을 경우, partnerId와 mallKey는 null로 보내시길 바랍니다.)<br>\n\n\
+          ^|pingdamallpartner"
+        required: false
+        schema:
+          type: string
+        example: pingdamallpartner
+      - name: mallKey
+        in: header
+        description: |2-
+           외부 API 연동키 (외부시스템연동 코드) - Authorization 사용 시 안보내도 됩니다.
+
+          - 파트너 : 파트너관리 > 파트너 정보 조회 > 거래쇼핑몰 > 외부시스템 연동코드
+          - 서비스 : 서비스관리 > 쇼핑몰관리 > 개발 연동 정보 > 외부 연동 키
+          - 샵바이 프로 : 설정 > 기본정책 > 외부서비스 설정 > 외부 API 연동 정보 > 외부 API 연동 Key
+          ^|각 어드민에서 복사된 값
+        required: false
+        schema:
+          type: string
+        example: QUZjUHlHV0JtdUFrSWVyUmhnRUFTcUt1SzR3ckFRSk0
+      - name: Version
+        in: header
+        description: API 버전^|1.0
+        required: true
+        schema:
+          type: string
+        example: "1.0"
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/kakao-send-bulk-1683727284"
+            examples:
+              send-kakao-bulk-message:
+                value: "{\"templateCode\":\"custom_member_1111\",\"reservedTime\"\
+                  :\"2026-11-05 14:00:00\",\"smsFallback\":false,\"recipients\":[{\"\
+                  phoneNum\":\"010-1234-1234\",\"replaceMap\":{\"nickName\":\"홍길동\"\
+                  }},{\"phoneNum\":\"010-5678-5678\",\"replaceMap\":{\"nickName\"\
+                  :\"김철수\"}}]}"
       responses:
         "204":
           description: "204"
@@ -1192,50 +1234,44 @@ paths:
       parameters:
       - name: page
         in: query
-        description: 페이지 번호
+        description: 페이지 번호^|1
         required: false
         schema:
           type: number
-        example: "1"
       - name: pageSize
         in: query
-        description: 페이지 사이즈 (최대 10000)
+        description: 페이지 사이즈 (최대 10000)^|10
         required: false
         schema:
           type: number
-        example: "10"
       - name: memberId
         in: query
-        description: 회원 아이디(회원 조회용)
+        description: 회원 아이디(회원 조회용)^|test
         required: false
         schema:
           type: string
-        example: test
       - name: memberNo
         in: query
-        description: 회원 번호(회원 조회용)
+        description: 회원 번호(회원 조회용)^|1004
         required: false
         schema:
           type: number
-        example: "1004"
       - name: startYmd
         in: query
-        description: 검색 시작일
+        description: 검색 시작일^|YYYY-MM-DD
         required: false
         schema:
           type: string
-        example: YYYY-MM-DD
       - name: endYmd
         in: query
-        description: 검색 종료일
+        description: 검색 종료일^|YYYY-MM-DD
         required: false
         schema:
           type: string
-        example: YYYY-MM-DD
       - name: systemKey
         in: header
         description: "\n 시스템 키 (외부시스템 연동을 위한 server API 호출 키)\n - 발급경로: 워크스페이스> 셀러\
-          어드민> 신규 앱(App) 등록 시 수정페이지에서 확인가능 \n - 앱 기준으로 systemKey 발급됨\n"
+          어드민> 신규 앱(App) 등록 시 수정페이지에서 확인가능 \n - 앱 기준으로 systemKey 발급됨\n^|test-system-key"
         required: true
         schema:
           type: string
@@ -1244,35 +1280,36 @@ paths:
         in: header
         description: "\n \n 인증토큰 (Bearer 발급받은 엑세스 토큰)\n \n - 형식: Bearer {access_token}\
           \ (중간에 띄어쓰기 필수입니다.)\n\n - 발급경로: POST /auth/token 또는 POST /auth/token/long-lived\
-          \ 의 응답 값으로 내려온 access_token\n"
+          \ 의 응답 값으로 내려온 access_token\n^|Bearer ABCDERAdjflaskjdfosiaetlkfs"
         required: false
         schema:
           type: string
-        example: Bearer ABCDERAdjflaskjdfosiaetlkfs
       - name: partnerId
         in: header
         description: "\n 파트너 아이디 (파트너사 로그인계정)\n \n ※ server API 호출하는 기존 방식으로, 향후 fade\
           \ out될 수 있습니다.<br>\n\n Authorization을 입력을 통한 serverAPI 호출방식 권장드립니다.<br>\n\
-          \n (Authorization 입력했을 경우, partnerId와 mallKey는 null로 보내시길 바랍니다.)<br>\n\n"
+          \n (Authorization 입력했을 경우, partnerId와 mallKey는 null로 보내시길 바랍니다.)<br>\n\n\
+          ^|pingdamallpartner"
         required: false
         schema:
           type: string
         example: pingdamallpartner
       - name: mallKey
         in: header
-        description: |2
+        description: |2-
            외부 API 연동키 (외부시스템연동 코드) - Authorization 사용 시 안보내도 됩니다.
 
           - 파트너 : 파트너관리 > 파트너 정보 조회 > 거래쇼핑몰 > 외부시스템 연동코드
           - 서비스 : 서비스관리 > 쇼핑몰관리 > 개발 연동 정보 > 외부 연동 키
           - 샵바이 프로 : 설정 > 기본정책 > 외부서비스 설정 > 외부 API 연동 정보 > 외부 API 연동 Key
+          ^|각 어드민에서 복사된 값
         required: false
         schema:
           type: string
-        example: 각 어드민에서 복사된 값
+        example: QUZjUHlHV0JtdUFrSWVyUmhnRUFTcUt1SzR3ckFRSk0
       - name: Version
         in: header
-        description: API 버전
+        description: API 버전^|1.0
         required: true
         schema:
           type: string
@@ -1283,13 +1320,13 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/profile-accumulations-301787378'
+                $ref: "#/components/schemas/profile-accumulations963294615"
               examples:
                 get-accumulations-by-member:
                   value: "{\"totalAmt\":1000.0,\"memberNo\":10004,\"items\":[{\"accumulationNo\"\
                     :123,\"accumulationAmt\":20000,\"restAccumulationAmt\":1000,\"\
-                    registerYmdt\":\"2026-05-20 07:41:43\",\"startYmdt\":\"2026-05-20\
-                    \ 07:41:43\",\"expireYmdt\":\"2026-05-20 07:41:43\",\"accumulationReserveReason\"\
+                    registerYmdt\":\"2026-11-04 05:05:29\",\"startYmdt\":\"2026-11-04\
+                    \ 05:05:29\",\"expireYmdt\":\"2026-11-04 05:05:29\",\"accumulationReserveReason\"\
                     :\"ADD_MANUAL\",\"reasonDetail\":\"상세사유\",\"accumulationStatus\"\
                     :\"GIVE\",\"orderNo\":\"String\",\"productDisplayName\":\"기저귀\"\
                     ,\"externalKey\":null}],\"totalCount\":100,\"itemsTotalRestAmt\"\
@@ -1306,7 +1343,7 @@ paths:
       - name: systemKey
         in: header
         description: "\n 시스템 키 (외부시스템 연동을 위한 server API 호출 키)\n - 발급경로: 워크스페이스> 셀러\
-          어드민> 신규 앱(App) 등록 시 수정페이지에서 확인가능 \n - 앱 기준으로 systemKey 발급됨\n"
+          어드민> 신규 앱(App) 등록 시 수정페이지에서 확인가능 \n - 앱 기준으로 systemKey 발급됨\n^|test-system-key"
         required: true
         schema:
           type: string
@@ -1315,35 +1352,36 @@ paths:
         in: header
         description: "\n \n 인증토큰 (Bearer 발급받은 엑세스 토큰)\n \n - 형식: Bearer {access_token}\
           \ (중간에 띄어쓰기 필수입니다.)\n\n - 발급경로: POST /auth/token 또는 POST /auth/token/long-lived\
-          \ 의 응답 값으로 내려온 access_token\n"
+          \ 의 응답 값으로 내려온 access_token\n^|Bearer ABCDERAdjflaskjdfosiaetlkfs"
         required: false
         schema:
           type: string
-        example: Bearer ABCDERAdjflaskjdfosiaetlkfs
       - name: partnerId
         in: header
         description: "\n 파트너 아이디 (파트너사 로그인계정)\n \n ※ server API 호출하는 기존 방식으로, 향후 fade\
           \ out될 수 있습니다.<br>\n\n Authorization을 입력을 통한 serverAPI 호출방식 권장드립니다.<br>\n\
-          \n (Authorization 입력했을 경우, partnerId와 mallKey는 null로 보내시길 바랍니다.)<br>\n\n"
+          \n (Authorization 입력했을 경우, partnerId와 mallKey는 null로 보내시길 바랍니다.)<br>\n\n\
+          ^|pingdamallpartner"
         required: false
         schema:
           type: string
         example: pingdamallpartner
       - name: mallKey
         in: header
-        description: |2
+        description: |2-
            외부 API 연동키 (외부시스템연동 코드) - Authorization 사용 시 안보내도 됩니다.
 
           - 파트너 : 파트너관리 > 파트너 정보 조회 > 거래쇼핑몰 > 외부시스템 연동코드
           - 서비스 : 서비스관리 > 쇼핑몰관리 > 개발 연동 정보 > 외부 연동 키
           - 샵바이 프로 : 설정 > 기본정책 > 외부서비스 설정 > 외부 API 연동 정보 > 외부 API 연동 Key
+          ^|각 어드민에서 복사된 값
         required: false
         schema:
           type: string
-        example: 각 어드민에서 복사된 값
+        example: QUZjUHlHV0JtdUFrSWVyUmhnRUFTcUt1SzR3ckFRSk0
       - name: Version
         in: header
-        description: API 버전
+        description: API 버전^|1.0
         required: true
         schema:
           type: string
@@ -1352,7 +1390,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/profile-accumulations-750189433'
+              $ref: "#/components/schemas/profile-accumulations-957507566"
             examples:
               create-accumulations-member:
                 value: "{\"memberNo\":1,\"memberId\":\"test\",\"accumulationAmt\"\
@@ -1364,7 +1402,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/profile-accumulations-339742700'
+                $ref: "#/components/schemas/profile-accumulations-109520240"
               examples:
                 create-accumulations-member:
                   value: "{\"memberNo\":0,\"accumulationNo\":0}"
@@ -1381,57 +1419,50 @@ paths:
       parameters:
       - name: accumulationAmt
         in: query
-        description: 적립금 차감 금액
+        description: 적립금 차감 금액^|100.0
         required: false
         schema:
           type: number
-        example: "100.0"
       - name: entireSubtracted
         in: query
-        description: 전체 적립금 차감 여부
+        description: 전체 적립금 차감 여부^|false
         required: false
         schema:
           type: boolean
-        example: "false"
       - name: memberId
         in: query
-        description: 회원 아이디(회원 조회용)
+        description: 회원 아이디(회원 조회용)^|test
         required: false
         schema:
           type: string
-        example: test
       - name: memberNo
         in: query
-        description: 회원 번호(회원 조회용)
+        description: 회원 번호(회원 조회용)^|1
         required: false
         schema:
           type: number
-        example: "1"
       - name: detailReason
         in: query
-        description: 적립금 차감 사유(최대 200자)
+        description: 적립금 차감 사유(최대 200자)^|차감 테스트
         required: false
         schema:
           type: string
-        example: 차감 테스트
       - name: externalKey
         in: query
-        description: 외부 키(조회용)(최대 60자)
+        description: 외부 키(조회용)(최대 60자)^|aaabdcd
         required: false
         schema:
           type: string
-        example: aaabdcd
       - name: isManual
         in: query
-        description: "운영자 수동 지급 여부 (true: 수동 (어드민에서 내역 조회 가능), false: 자동)"
+        description: "운영자 수동 지급 여부 (true: 수동 (어드민에서 내역 조회 가능), false: 자동)^|false"
         required: false
         schema:
           type: boolean
-        example: "false"
       - name: systemKey
         in: header
         description: "\n 시스템 키 (외부시스템 연동을 위한 server API 호출 키)\n - 발급경로: 워크스페이스> 셀러\
-          어드민> 신규 앱(App) 등록 시 수정페이지에서 확인가능 \n - 앱 기준으로 systemKey 발급됨\n"
+          어드민> 신규 앱(App) 등록 시 수정페이지에서 확인가능 \n - 앱 기준으로 systemKey 발급됨\n^|test-system-key"
         required: true
         schema:
           type: string
@@ -1440,35 +1471,36 @@ paths:
         in: header
         description: "\n \n 인증토큰 (Bearer 발급받은 엑세스 토큰)\n \n - 형식: Bearer {access_token}\
           \ (중간에 띄어쓰기 필수입니다.)\n\n - 발급경로: POST /auth/token 또는 POST /auth/token/long-lived\
-          \ 의 응답 값으로 내려온 access_token\n"
+          \ 의 응답 값으로 내려온 access_token\n^|Bearer ABCDERAdjflaskjdfosiaetlkfs"
         required: false
         schema:
           type: string
-        example: Bearer ABCDERAdjflaskjdfosiaetlkfs
       - name: partnerId
         in: header
         description: "\n 파트너 아이디 (파트너사 로그인계정)\n \n ※ server API 호출하는 기존 방식으로, 향후 fade\
           \ out될 수 있습니다.<br>\n\n Authorization을 입력을 통한 serverAPI 호출방식 권장드립니다.<br>\n\
-          \n (Authorization 입력했을 경우, partnerId와 mallKey는 null로 보내시길 바랍니다.)<br>\n\n"
+          \n (Authorization 입력했을 경우, partnerId와 mallKey는 null로 보내시길 바랍니다.)<br>\n\n\
+          ^|pingdamallpartner"
         required: false
         schema:
           type: string
         example: pingdamallpartner
       - name: mallKey
         in: header
-        description: |2
+        description: |2-
            외부 API 연동키 (외부시스템연동 코드) - Authorization 사용 시 안보내도 됩니다.
 
           - 파트너 : 파트너관리 > 파트너 정보 조회 > 거래쇼핑몰 > 외부시스템 연동코드
           - 서비스 : 서비스관리 > 쇼핑몰관리 > 개발 연동 정보 > 외부 연동 키
           - 샵바이 프로 : 설정 > 기본정책 > 외부서비스 설정 > 외부 API 연동 정보 > 외부 API 연동 Key
+          ^|각 어드민에서 복사된 값
         required: false
         schema:
           type: string
-        example: 각 어드민에서 복사된 값
+        example: QUZjUHlHV0JtdUFrSWVyUmhnRUFTcUt1SzR3ckFRSk0
       - name: Version
         in: header
-        description: API 버전
+        description: API 버전^|1.0
         required: true
         schema:
           type: string
@@ -1479,7 +1511,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/profile-accumulations1700228947'
+                $ref: "#/components/schemas/profile-accumulations1411536545"
               examples:
                 delete-accumulations-member:
                   value: "{\"memberNo\":1,\"subtractedAmt\":0,\"subtractionRelatedAccumulations\"\
@@ -1496,15 +1528,14 @@ paths:
       parameters:
       - name: accumulationNo
         in: path
-        description: 적립금 번호
+        description: 적립금 번호^|1234
         required: true
         schema:
-          type: string
-        example: "1234"
+          type: number
       - name: systemKey
         in: header
         description: "\n 시스템 키 (외부시스템 연동을 위한 server API 호출 키)\n - 발급경로: 워크스페이스> 셀러\
-          어드민> 신규 앱(App) 등록 시 수정페이지에서 확인가능 \n - 앱 기준으로 systemKey 발급됨\n"
+          어드민> 신규 앱(App) 등록 시 수정페이지에서 확인가능 \n - 앱 기준으로 systemKey 발급됨\n^|test-system-key"
         required: true
         schema:
           type: string
@@ -1513,35 +1544,36 @@ paths:
         in: header
         description: "\n \n 인증토큰 (Bearer 발급받은 엑세스 토큰)\n \n - 형식: Bearer {access_token}\
           \ (중간에 띄어쓰기 필수입니다.)\n\n - 발급경로: POST /auth/token 또는 POST /auth/token/long-lived\
-          \ 의 응답 값으로 내려온 access_token\n"
+          \ 의 응답 값으로 내려온 access_token\n^|Bearer ABCDERAdjflaskjdfosiaetlkfs"
         required: false
         schema:
           type: string
-        example: Bearer ABCDERAdjflaskjdfosiaetlkfs
       - name: partnerId
         in: header
         description: "\n 파트너 아이디 (파트너사 로그인계정)\n \n ※ server API 호출하는 기존 방식으로, 향후 fade\
           \ out될 수 있습니다.<br>\n\n Authorization을 입력을 통한 serverAPI 호출방식 권장드립니다.<br>\n\
-          \n (Authorization 입력했을 경우, partnerId와 mallKey는 null로 보내시길 바랍니다.)<br>\n\n"
+          \n (Authorization 입력했을 경우, partnerId와 mallKey는 null로 보내시길 바랍니다.)<br>\n\n\
+          ^|pingdamallpartner"
         required: false
         schema:
           type: string
         example: pingdamallpartner
       - name: mallKey
         in: header
-        description: |2
+        description: |2-
            외부 API 연동키 (외부시스템연동 코드) - Authorization 사용 시 안보내도 됩니다.
 
           - 파트너 : 파트너관리 > 파트너 정보 조회 > 거래쇼핑몰 > 외부시스템 연동코드
           - 서비스 : 서비스관리 > 쇼핑몰관리 > 개발 연동 정보 > 외부 연동 키
           - 샵바이 프로 : 설정 > 기본정책 > 외부서비스 설정 > 외부 API 연동 정보 > 외부 API 연동 Key
+          ^|각 어드민에서 복사된 값
         required: false
         schema:
           type: string
-        example: 각 어드민에서 복사된 값
+        example: QUZjUHlHV0JtdUFrSWVyUmhnRUFTcUt1SzR3ckFRSk0
       - name: Version
         in: header
-        description: API 버전
+        description: API 버전^|1.0
         required: true
         schema:
           type: string
@@ -1573,29 +1605,26 @@ paths:
       parameters:
       - name: page
         in: query
-        description: 페이지 번호
+        description: 페이지 번호^|1
         required: false
         schema:
           type: number
-        example: "1"
       - name: pageSize
         in: query
-        description: 페이지 사이즈 (최대 10000)
+        description: 페이지 사이즈 (최대 10000)^|10
         required: false
         schema:
           type: number
-        example: "10"
       - name: keyword
         in: query
-        description: 검색할 전화번호 (하이픈 포함/미포함 모두 가능)
+        description: 검색할 전화번호 (하이픈 포함/미포함 모두 가능)^|01012345678
         required: false
         schema:
           type: string
-        example: "01012345678"
       - name: systemKey
         in: header
         description: "\n 시스템 키 (외부시스템 연동을 위한 server API 호출 키)\n - 발급경로: 워크스페이스> 셀러\
-          어드민> 신규 앱(App) 등록 시 수정페이지에서 확인가능 \n - 앱 기준으로 systemKey 발급됨\n"
+          어드민> 신규 앱(App) 등록 시 수정페이지에서 확인가능 \n - 앱 기준으로 systemKey 발급됨\n^|test-system-key"
         required: true
         schema:
           type: string
@@ -1604,35 +1633,36 @@ paths:
         in: header
         description: "\n \n 인증토큰 (Bearer 발급받은 엑세스 토큰)\n \n - 형식: Bearer {access_token}\
           \ (중간에 띄어쓰기 필수입니다.)\n\n - 발급경로: POST /auth/token 또는 POST /auth/token/long-lived\
-          \ 의 응답 값으로 내려온 access_token\n"
+          \ 의 응답 값으로 내려온 access_token\n^|Bearer ABCDERAdjflaskjdfosiaetlkfs"
         required: false
         schema:
           type: string
-        example: Bearer ABCDERAdjflaskjdfosiaetlkfs
       - name: partnerId
         in: header
         description: "\n 파트너 아이디 (파트너사 로그인계정)\n \n ※ server API 호출하는 기존 방식으로, 향후 fade\
           \ out될 수 있습니다.<br>\n\n Authorization을 입력을 통한 serverAPI 호출방식 권장드립니다.<br>\n\
-          \n (Authorization 입력했을 경우, partnerId와 mallKey는 null로 보내시길 바랍니다.)<br>\n\n"
+          \n (Authorization 입력했을 경우, partnerId와 mallKey는 null로 보내시길 바랍니다.)<br>\n\n\
+          ^|pingdamallpartner"
         required: false
         schema:
           type: string
         example: pingdamallpartner
       - name: mallKey
         in: header
-        description: |2
+        description: |2-
            외부 API 연동키 (외부시스템연동 코드) - Authorization 사용 시 안보내도 됩니다.
 
           - 파트너 : 파트너관리 > 파트너 정보 조회 > 거래쇼핑몰 > 외부시스템 연동코드
           - 서비스 : 서비스관리 > 쇼핑몰관리 > 개발 연동 정보 > 외부 연동 키
           - 샵바이 프로 : 설정 > 기본정책 > 외부서비스 설정 > 외부 API 연동 정보 > 외부 API 연동 Key
+          ^|각 어드민에서 복사된 값
         required: false
         schema:
           type: string
-        example: 각 어드민에서 복사된 값
+        example: QUZjUHlHV0JtdUFrSWVyUmhnRUFTcUt1SzR3ckFRSk0
       - name: Version
         in: header
-        description: API 버전
+        description: API 버전^|1.0
         required: true
         schema:
           type: string
@@ -1643,7 +1673,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/sms-unsubscribe-363361024'
+                $ref: "#/components/schemas/sms-unsubscribe-1878974547"
               examples:
                 get-sms-unsubscribe-list:
                   value: "{\"totalCount\":2,\"contents\":[{\"no\":1,\"mallNo\":1234,\"\
@@ -1690,7 +1720,7 @@ paths:
       - name: systemKey
         in: header
         description: "\n 시스템 키 (외부시스템 연동을 위한 server API 호출 키)\n - 발급경로: 워크스페이스> 셀러\
-          어드민> 신규 앱(App) 등록 시 수정페이지에서 확인가능 \n - 앱 기준으로 systemKey 발급됨\n"
+          어드민> 신규 앱(App) 등록 시 수정페이지에서 확인가능 \n - 앱 기준으로 systemKey 발급됨\n^|test-system-key"
         required: true
         schema:
           type: string
@@ -1699,35 +1729,34 @@ paths:
         in: header
         description: "\n \n 인증토큰 (Bearer 발급받은 엑세스 토큰)\n \n - 형식: Bearer {access_token}\
           \ (중간에 띄어쓰기 필수입니다.)\n\n - 발급경로: POST /auth/token 또는 POST /auth/token/long-lived\
-          \ 의 응답 값으로 내려온 access_token\n"
+          \ 의 응답 값으로 내려온 access_token\n^|Bearer ABCDERAdjflaskjdfosiaetlkfs"
         required: false
         schema:
           type: string
-        example: Bearer ABCDERAdjflaskjdfosiaetlkfs
       - name: partnerId
         in: header
         description: "\n 파트너 아이디 (파트너사 로그인계정)\n \n ※ server API 호출하는 기존 방식으로, 향후 fade\
           \ out될 수 있습니다.<br>\n\n Authorization을 입력을 통한 serverAPI 호출방식 권장드립니다.<br>\n\
-          \n (Authorization 입력했을 경우, partnerId와 mallKey는 null로 보내시길 바랍니다.)<br>\n\n"
+          \n (Authorization 입력했을 경우, partnerId와 mallKey는 null로 보내시길 바랍니다.)<br>\n\n\
+          ^|pingdamallpartner"
         required: false
         schema:
           type: string
-        example: pingdamallpartner
       - name: mallKey
         in: header
-        description: |2
+        description: |2-
            외부 API 연동키 (외부시스템연동 코드) - Authorization 사용 시 안보내도 됩니다.
 
           - 파트너 : 파트너관리 > 파트너 정보 조회 > 거래쇼핑몰 > 외부시스템 연동코드
           - 서비스 : 서비스관리 > 쇼핑몰관리 > 개발 연동 정보 > 외부 연동 키
           - 샵바이 프로 : 설정 > 기본정책 > 외부서비스 설정 > 외부 API 연동 정보 > 외부 API 연동 Key
+          ^|각 어드민에서 복사된 값
         required: false
         schema:
           type: string
-        example: 각 어드민에서 복사된 값
       - name: Version
         in: header
-        description: API 버전
+        description: API 버전^|1.0
         required: true
         schema:
           type: string
@@ -1738,11 +1767,11 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/terms1337711918'
+                $ref: "#/components/schemas/terms-412293607"
               examples:
                 get-terms-by-types:
                   value: "[{\"termsType\":\"MALL_INTRODUCTION\",\"used\":true,\"contents\"\
-                    :\"약관내용\",\"isVisible\":true}]"
+                    :\"약관내용\",\"visible\":true}]"
   /terms/custom/{customTermsNo}/members:
     get:
       tags:
@@ -1772,7 +1801,7 @@ paths:
       - name: systemKey
         in: header
         description: "\n 시스템 키 (외부시스템 연동을 위한 server API 호출 키)\n - 발급경로: 워크스페이스> 셀러\
-          어드민> 신규 앱(App) 등록 시 수정페이지에서 확인가능 \n - 앱 기준으로 systemKey 발급됨\n"
+          어드민> 신규 앱(App) 등록 시 수정페이지에서 확인가능 \n - 앱 기준으로 systemKey 발급됨\n^|test-system-key"
         required: true
         schema:
           type: string
@@ -1781,35 +1810,34 @@ paths:
         in: header
         description: "\n \n 인증토큰 (Bearer 발급받은 엑세스 토큰)\n \n - 형식: Bearer {access_token}\
           \ (중간에 띄어쓰기 필수입니다.)\n\n - 발급경로: POST /auth/token 또는 POST /auth/token/long-lived\
-          \ 의 응답 값으로 내려온 access_token\n"
+          \ 의 응답 값으로 내려온 access_token\n^|Bearer ABCDERAdjflaskjdfosiaetlkfs"
         required: false
         schema:
           type: string
-        example: Bearer ABCDERAdjflaskjdfosiaetlkfs
       - name: partnerId
         in: header
         description: "\n 파트너 아이디 (파트너사 로그인계정)\n \n ※ server API 호출하는 기존 방식으로, 향후 fade\
           \ out될 수 있습니다.<br>\n\n Authorization을 입력을 통한 serverAPI 호출방식 권장드립니다.<br>\n\
-          \n (Authorization 입력했을 경우, partnerId와 mallKey는 null로 보내시길 바랍니다.)<br>\n\n"
+          \n (Authorization 입력했을 경우, partnerId와 mallKey는 null로 보내시길 바랍니다.)<br>\n\n\
+          ^|pingdamallpartner"
         required: false
         schema:
           type: string
-        example: pingdamallpartner
       - name: mallKey
         in: header
-        description: |2
+        description: |2-
            외부 API 연동키 (외부시스템연동 코드) - Authorization 사용 시 안보내도 됩니다.
 
           - 파트너 : 파트너관리 > 파트너 정보 조회 > 거래쇼핑몰 > 외부시스템 연동코드
           - 서비스 : 서비스관리 > 쇼핑몰관리 > 개발 연동 정보 > 외부 연동 키
           - 샵바이 프로 : 설정 > 기본정책 > 외부서비스 설정 > 외부 API 연동 정보 > 외부 API 연동 Key
+          ^|각 어드민에서 복사된 값
         required: false
         schema:
           type: string
-        example: 각 어드민에서 복사된 값
       - name: Version
         in: header
-        description: API 버전
+        description: API 버전^|1.0
         required: true
         schema:
           type: string
@@ -1820,998 +1848,146 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/terms-custom-customTermsNo-members2042102439'
+                $ref: "#/components/schemas/terms-custom-customTermsNo-members1499911781"
               examples:
                 get-custom-terms-agree-members:
                   value: "{\"totalCount\":2,\"contents\":[{\"customTermsNo\":123,\"\
                     memberNo\":1001,\"mallNo\":1,\"agree\":true,\"agreeDateTime\"\
-                    :\"2026-05-20 07:41:52\",\"mobileNo\":\"010-1234-5678\",\"email\"\
+                    :\"2026-11-04 05:05:41\",\"mobileNo\":\"010-1234-5678\",\"email\"\
                     :\"user1@email.com\"},{\"customTermsNo\":123,\"memberNo\":1002,\"\
-                    mallNo\":1,\"agree\":true,\"agreeDateTime\":\"2026-05-20 07:41:52\"\
+                    mallNo\":1,\"agree\":true,\"agreeDateTime\":\"2026-11-04 05:05:41\"\
                     ,\"mobileNo\":\"010-5678-1234\",\"email\":\"user2@email.com\"\
                     }]}"
 components:
   schemas:
-    profile-accumulations1700228947:
-      type: object
-      properties:
-        subtractedAmt:
-          type: number
-          description: 차감금액
-          example: 1000
-        memberNo:
-          type: number
-          description: 회원번호
-          example: 1
-        accumulationNo:
-          type: number
-          description: 생성된 적립금 번호(차감)
-          example: 1
-        subtractionRelatedAccumulations:
-          type: array
-          description: 차감 적립금 관련 적립금정보
-          items:
-            type: object
-            properties:
-              expireDateTime:
-                type: string
-                description: 만료일자
-                example: YYYY-MM-DD HH:mm:ss
-              accumulationNo:
-                type: number
-                description: 적립금 번호
-                example: 1234
-              changeAmt:
-                type: number
-                description: 변동금액(차감)
-                example: 1200
-              registerDateTime:
-                type: string
-                description: 생성일자
-                example: YYYY-MM-DD HH:mm:ss
-      description: ""
-    accumulations-assembles-982240398:
-      type: object
-      properties:
-        contents:
-          type: array
-          description: 조회 결과
-          items:
-            type: object
-            properties:
-              expireDateTime:
-                type: string
-                description: 지정 만료 기간 -validPeriod 0이고 값이 있을 때 넣어줘야 반영 됩니다. validPeriod보다
-                  우선순위가 높기에 0이라도 값이 있다면 지정만료일자로 반영됩니다.
-                example: 2027-05-20T07:41:42.280177922
-              reason:
-                type: string
-                description: 지급 사유 코드
-                example: ADD_MANUAL
-              mallName:
-                type: string
-                description: 쇼핑몰 이름
-                example: 베타 쇼핑몰
-              "no":
-                type: number
-                description: 지급 요청 번호
-                example: 10
-              registerDateTime:
-                type: string
-                description: 등록일
-                example: 2030-12-25 12:00:00
-              immediately:
-                type: boolean
-                description: 즉시 적립 여부
-                example: false
-              targets:
-                type: array
-                description: ""
-                items:
-                  type: object
-                  properties:
-                    values:
-                      type: array
-                      description: "지급 대상 [1,2,3]"
-                      example: "[1,2,3]"
-                      items:
-                        oneOf:
-                        - type: object
-                        - type: boolean
-                        - type: string
-                        - type: number
-                    type:
-                      type: string
-                      description: 지급 대상 유형
-                      example: MEMBER_NO
-              updateAdminNo:
-                type: number
-                description: 수정 어드민 번호
-              updateAdminStatus:
-                type: string
-                description: 수정 어드민 상태
-              requestGroupLabel:
-                type: string
-                description: 적립금 변동 요청 형태 지급 / 차감 라벨
-                example: 지급
-              registerAdminNo:
-                type: number
-                description: 등록 어드민 번호
-                example: 13
-              updateAdminName:
-                type: string
-                description: 수정 어드민 이름
-              reviewNo:
-                type: number
-                description: 상품후기 일련번호
-              validPeriodType:
-                type: string
-                description: 유효 기간 설정 타입
-                example: NO_LIMIT
-              paymentDateTime:
-                type: string
-                description: 실 지급 날짜
-              reasonLabel:
-                type: string
-                description: 지급 사유
-                example: 지급사유 라벨
-              registerAdminName:
-                type: string
-                description: 등록 어드민 이름
-                example: 홍길동
-              amount:
-                type: number
-                description: 적립금 금액
-                example: 2500.0
-              requestType:
-                type: string
-                description: "적립금 변동 요청 타입 - DIRECT_ADD, DIRECT_SUB, RESERVE_ADD,\
-                  \ ORDER_RESERVE_ADD"
-                example: DIRECT_ADD
-              requestDateTime:
-                type: string
-                description: 적립금이 지급될 날짜
-                example: 2030-12-25 12:00:00
-              registerAdminStatus:
-                type: string
-                description: 등록 어드민 상태
-                example: 등록완료
-              requestGroup:
-                type: string
-                description: 적립금 변동 요청 형태 지급 / 차감
-                example: ADD
-              validPeriod:
-                type: number
-                description: 만료 기간 (월)
-                example: 0
-              statusLabel:
-                type: string
-                description: 지급 상태
-                example: 상태 라벨
-              reasonDetail:
-                type: string
-                description: 지급 상세 사유 - 주문 지급 요청 시 사용
-                example: 적립금 상세 - 주문 지급 적립금 시 사용
-              productDisplayName:
-                type: string
-                description: 상품노출명
-                example: "null"
-              tryCount:
-                type: number
-                description: 지급 시도 건수
-                example: 34
-              orderRequest:
-                type: object
-                properties:
-                  orderNo:
-                    type: string
-                    description: 변동 대상 주문번호
-                    example: "null"
-                  orderProductOptionNo:
-                    type: number
-                    description: 변동 대상 주문상품옵션번호
-                description: ""
-              excludeMemberNos:
-                type: array
-                description: 지급 대상 중 제외된 회원 번호
-                example: "[1,2]"
-                items:
-                  oneOf:
-                  - type: object
-                  - type: boolean
-                  - type: string
-                  - type: number
-              updateDateTime:
-                type: string
-                description: 수정일
-              mallNo:
-                type: number
-                description: 쇼핑몰 번호
-                example: 2173
-              paymentCount:
-                type: number
-                description: 지급 성공 건수
-                example: 34
-              status:
-                type: string
-                description: 지급 상태 코드
-                example: COMPLETED
-        totalCount:
-          type: number
-          description: 전체 조회건수
-      description: ""
-    kakao-send296080162:
-      type: object
-      properties:
-        replaceMap:
-          type: object
-          description: 치환 텍스트(1depth만 허용합니다.)
-          example: "{}"
-        phoneNum:
-          type: string
-          description: 수신자 번호
-          example: 010-1234-1234
-        templateCode:
-          type: string
-          description: 템플릿 코드
-          example: custom_member_1111
-        reservedTime:
-          type: string
-          description: 예약전송 시간
-          example: 2025-01-01 14:00:00
-      description: ""
-    inquiries-inquiryNo-answer-495205860:
-      type: object
-      properties:
-        files:
-          type: array
-          description: 파일 목록
-          items:
-            type: object
-            properties:
-              originalFileName:
-                type: string
-                description: 원본 파일명
-                example: 1.png
-              uploadedFileName:
-                type: string
-                description: 업로드된 파일명
-                example: uploaded_1.png
-        completed:
-          type: boolean
-          description: 임시저장 여부
-          example: true
-        mobileNo:
-          type: string
-          description: 답변자 전화번호
-          example: "01012341234"
-        email:
-          type: string
-          description: 답변자 이메일
-          example: test@nhn.com
-        content:
-          type: string
-          description: 답변 내용
-          example: 답변입니다.
-      description: ""
-    profile-accumulations-339742700:
-      type: object
-      properties:
-        memberNo:
-          type: number
-          description: 회원번호
-          example: 1
-        accumulationNo:
-          type: number
-          description: 생성된 적립금 번호
-          example: 1
-      description: ""
-    profile-accumulations-301787378:
-      type: object
-      properties:
-        memberNo:
-          type: number
-          description: 회원 번호
-          example: 10004
-        totalAmt:
-          type: number
-          description: 전체 기간 중 해당 고객이 최종적으로 사용 가능한 적립금 금액
-          example: 1000.0
-        itemsTotalRestAmt:
-          type: number
-          description: 검색조건을 기준으로 조회된 items 목록의 restAccumulationAmt의 합계금액
-          example: 1000.0
-        totalCount:
-          type: number
-          description: 전체 조회건수
-          example: 100
-        items:
-          type: array
-          description: 적립금 내역
-          items:
-            type: object
-            properties:
-              externalKey:
-                type: string
-                description: 외부 키(조회용)
-                example: "null"
-              startYmdt:
-                type: string
-                description: 시작일
-                example: YYYY-MM-DD HH:mm:ss
-              expireYmdt:
-                type: string
-                description: 만료일
-                example: YYYY-MM-DD HH:mm:ss
-              orderNo:
-                type: string
-                description: 주문번호
-                example: String
-              reasonDetail:
-                type: string
-                description: 적립 사유 상세
-                example: 상세사유
-              restAccumulationAmt:
-                type: number
-                description: 적립금액 중 사용 가능 금액
-                example: 1000
-              accumulationNo:
-                type: number
-                description: 적립금 번호
-                example: 123
-              productDisplayName:
-                type: string
-                description: 상품명 표시
-                example: 기저귀
-              accumulationAmt:
-                type: number
-                description: 적립금액
-                example: 20000
-              accumulationStatus:
-                type: string
-                description: 적립 상태
-                example: GIVE
-                enum:
-                - "GIVE: 지급"
-                - "GIVE_BY_CANCELED: 차감롤백"
-                - "SUBTRACTION: 차감"
-                - "SUBTRACTION_BY_CANCELED: 지급롤백"
-              accumulationReserveReason:
-                type: string
-                description: 적립 사유
-                example: ADD_MANUAL
-                enum:
-                - "ADD_AFTER_PAYMENT: 상품 구매확정 적립"
-                - "ADD_AFTER_EVENT_PAYMENT: 이벤트 구매확정 적립"
-                - "ADD_AFTER_REPLACE_PAYMENT: 상품 교환 결제 추가 적립"
-                - "ADD_POSTING: 상품평 작성 적립"
-                - "ADD_CANCEL: 주문취소 재적립"
-                - "ADD_RETURN: 반품 재적립"
-                - "ADD_MANUAL: 운영자 지급"
-                - "ADD_EVENT: 이벤트성 적립"
-                - "ADD_SIGNUP: 회원가입 적립금"
-                - "ADD_BIRTHDAY: 생일축하 적립금"
-                - "ADD_APP_INSTALL: 앱설치 적립금"
-                - "ADD_APP_ORDER: 앱 구매 혜택"
-                - "ADD_APP_NOTIFICATION: 앱 알림 혜택"
-                - "ADD_GRADE: 회원등급 적립금"
-                - "ADD_GRADE_BENEFIT: 등급 혜택 즉시 지급 적립금"
-                - "ADD_COUPON: 쿠폰 혜택 지급"
-                - "SUB_PAYMENT_USED: 상품 결제 사용 차감"
-                - "SUB_EXTRA_PAYMENT_USED: 교환 상품 추가 결제 차감"
-                - "SUB_CANCEL: 사용적립금 주문취소 재적립"
-                - "SUB_RETURN: 상품 구매확정 취소 차감"
-                - "SUB_DELETE_POSTING: 상품평 삭제 차감"
-                - "SUB_EXPIRED: 유효기간 만료"
-                - "SUB_MANUAL: 운영자 차감"
-                - "SUB_DELETE_ACCOUNT: 회원탈퇴 차감"
-                - "EXTERNAL_ACCUMULATION: 외부적립금"
-              registerYmdt:
-                type: string
-                description: 등록일
-                example: YYYY-MM-DD HH:mm:ss
-      description: ""
-    accumulations-externals320580630:
-      type: object
-      properties:
-        totalCount:
-          type: number
-          description: 전체 조회건수
-          example: 1
-        items:
-          type: array
-          description: 적립금 내역
-          items:
-            type: object
-            properties:
-              amount:
-                type: number
-                description: 적립금
-                example: 1000
-              externalNo:
-                type: string
-                description: 외부연동키
-                example: "null"
-              mappingKeyType:
-                type: string
-                description: "매핑키 종류 - mappingKeys 와 같이 보내야 함. (REVIEW, ORDER, ORDER_OPTION)"
-                example: ORDER
-              requestType:
-                type: string
-                description: "요청타입 (ADD, SUB, SUB_ROLLBACK)"
-                example: ADD
-              memberKey:
-                type: string
-                description: 회원 연동 키
-                example: hong123
-              success:
-                type: boolean
-                description: 성공여부
-                example: false
-              requestDateTime:
-                type: string
-                description: 요청일시
-                example: 2023-01-01 03:12:15
-              mappingKey:
-                type: string
-                description: 매핑키
-                example: "123"
-              responseJson:
-                type: string
-                description: request 값
-                example: "null"
-              seq:
-                type: number
-                description: 트랜잭션 아이디
-                example: 0
-              requestJson:
-                type: string
-                description: request 값
-                example: "{}"
-      description: ""
-    profile-accumulations-750189433:
-      type: object
-      properties:
-        externalKey:
-          type: string
-          description: 외부 키(조회용)(최대 60자) (nullable)
-          example: abecedary
-        memberNo:
-          type: number
-          description: 회원 번호(회원 조회용)
-          example: 1
-        reasonDetail:
-          type: string
-          description: 지급 상세사유. 생략하면 '운영자 지급' 으로 저장. 200자까지 입력가능. (nullable)
-          example: 수동 지급
-        isManual:
-          type: boolean
-          description: "운영자 수동 지급 여부 (true: 수동 (어드민에서 내역 조회 가능), false: 자동) (nullable)"
-          example: false
-        accumulationAmt:
-          type: number
-          description: 적립금 지급 금액
-          example: 1000.0
-        expireYmd:
-          type: string
-          description: 적립금 만료일. 생략하면 몰 적립금 기본 설정의 적립금 유효기간 반영
-          example: YYYY-MM-DD
-        notificationChannels:
-          type: array
-          description: "만료 알림 수단 (복수 설정) [EMAIL, SMS]"
-          example: "[EMAIL, SMS]"
-          items:
-            oneOf:
-            - type: object
-            - type: boolean
-            - type: string
-            - type: number
-        memberId:
-          type: string
-          description: 회원 아이디(회원 조회용) (nullable)
-          example: test
-      description: ""
-    accumulations177281248:
-      type: object
-      properties:
-        totalCount:
-          type: number
-          description: 전체 조회건수
-          example: 100
-        items:
-          type: array
-          description: 적립금 내역
-          items:
-            type: object
-            properties:
-              restAmount:
-                type: number
-                description: 남은 적립금
-                example: 100.0
-              expireYmdt:
-                type: string
-                description: 만료일
-                example: YYYY-MM-DD HH:mm:ss
-              orderNo:
-                type: string
-                description: 주문번호
-                example: orderNo
-              accumulationNo:
-                type: number
-                description: 적립금 번호
-                example: 1
-              accumulationReserveReason:
-                type: string
-                description: 적립 사유
-                example: ADD_MANUAL
-                enum:
-                - "ADD_AFTER_PAYMENT: 상품 구매확정 적립"
-                - "ADD_AFTER_EVENT_PAYMENT: 이벤트 구매확정 적립"
-                - "ADD_AFTER_REPLACE_PAYMENT: 상품 교환 결제 추가 적립"
-                - "ADD_POSTING: 상품평 작성 적립"
-                - "ADD_CANCEL: 주문취소 재적립"
-                - "ADD_RETURN: 반품 재적립"
-                - "ADD_MANUAL: 운영자 지급"
-                - "ADD_EVENT: 이벤트성 적립"
-                - "ADD_SIGNUP: 회원가입 적립금"
-                - "ADD_BIRTHDAY: 생일축하 적립금"
-                - "ADD_APP_INSTALL: 앱설치 적립금"
-                - "ADD_APP_ORDER: 앱 구매 혜택"
-                - "ADD_APP_NOTIFICATION: 앱 알림 혜택"
-                - "ADD_GRADE: 회원등급 적립금"
-                - "ADD_GRADE_BENEFIT: 등급 혜택 즉시 지급 적립금"
-                - "ADD_COUPON: 쿠폰 혜택 지급"
-                - "SUB_PAYMENT_USED: 상품 결제 사용 차감"
-                - "SUB_EXTRA_PAYMENT_USED: 교환 상품 추가 결제 차감"
-                - "SUB_CANCEL: 사용적립금 주문취소 재적립"
-                - "SUB_RETURN: 상품 구매확정 취소 차감"
-                - "SUB_DELETE_POSTING: 상품평 삭제 차감"
-                - "SUB_EXPIRED: 유효기간 만료"
-                - "SUB_MANUAL: 운영자 차감"
-                - "SUB_DELETE_ACCOUNT: 회원탈퇴 차감"
-                - "EXTERNAL_ACCUMULATION: 외부적립금"
-              externalKey:
-                type: string
-                description: 외부 키(조회용)
-                example: abcdedd
-              startYmdt:
-                type: string
-                description: 시작일
-                example: YYYY-MM-DD HH:mm:ss
-              memberNo:
-                type: number
-                description: 회원번호
-                example: 90001
-              reasonDetail:
-                type: string
-                description: 적립 사유 상세
-                example: 상세사유
-              productDisplayName:
-                type: string
-                description: 상품명 표시
-                example: 기저귀
-              accumulationAmt:
-                type: number
-                description: 적립/차감 금액
-                example: 1000
-              accumulationStatus:
-                type: string
-                description: 적립 상태
-                example: GIVE
-                enum:
-                - "GIVE: 지급"
-                - "GIVE_BY_CANCELED: 차감롤백"
-                - "SUBTRACTION: 차감"
-                - "SUBTRACTION_BY_CANCELED: 지급롤백"
-              registerYmdt:
-                type: string
-                description: 등록일
-                example: YYYY-MM-DD HH:mm:ss
-      description: ""
-    inquiries-types-1290331578:
-      type: object
-      properties:
-        inquiryTypeDescription:
-          type: string
-          description: 1:1문의 유형 설명
-          example: 1:1문의 유형 설명
-        inquiryTypeName:
-          type: string
-          description: 1:1문의 유형 제목
-          example: 1:1문의 유형 제목
-      description: ""
-    accumulations-members-available-650045292:
+    accumulations-members-available-715045055:
+      required:
+      - memberIds
+      - memberNos
       type: object
       properties:
         memberNos:
           type: number
-          description: 회원 번호 리스트(콤마 구분)(개발중)
+          description: "회원 번호 리스트(콤마 구분)(개발중)^|3,4"
         memberIds:
           type: string
-          description: 회원 아이디 리스트(콤마 구분)
-          example: "alpha,bravo"
-      description: ""
-    terms1337711918:
-      type: array
-      description: ""
-      items:
-        type: object
-        properties:
-          contents:
-            type: string
-            description: 약관 내용
-            example: 약관내용
-          isVisible:
-            type: boolean
-            description: 노출 여부
-            example: true
-          used:
-            type: boolean
-            description: 사용 여부
-            example: true
-          termsType:
-            type: string
-            description: 약관 유형
-            example: MALL_INTRODUCTION
-    inquiries521925742:
+          description: "회원 아이디 리스트(콤마 구분)^|alpha,bravo"
+    accumulations-788757219:
+      required:
+      - items
+      - totalCount
       type: object
       properties:
-        contents:
+        totalCount:
+          type: number
+          description: 전체 조회건수^|100
+        items:
           type: array
-          description: 조회 결과
+          description: 적립금 내역
           items:
+            required:
+            - accumulationAmt
+            - accumulationNo
+            - accumulationReserveReason
+            - accumulationStatus
+            - expireYmdt
+            - memberNo
+            - reasonDetail
+            - registerYmdt
+            - startYmdt
             type: object
             properties:
+              restAmount:
+                type: number
+                description: 남은 적립금^|100.0
+                nullable: true
+              expireYmdt:
+                type: string
+                description: 만료일^|YYYY-MM-DD HH:mm:ss
               orderNo:
                 type: string
-                description: 주문번호
-                example: "202405011927482710"
-              originalImageUrls:
-                type: array
-                description: 원본 이미지 url
-                example: "[imageUrl1, imageUrl2]"
-                items:
-                  oneOf:
-                  - type: object
-                  - type: boolean
-                  - type: string
-                  - type: number
-              delayed:
-                type: boolean
-                description: 답변 지연 여부
-                example: false
-              inquirySendEmail:
-                type: boolean
-                description: 답변 등록 시 email 알림 여부
-                example: true
-              inquiryStatus:
-                type: string
-                description: 문의 상태
-                example: ANSWERED
-              issuer:
-                type: object
-                properties:
-                  issuerMobileNo:
-                    type: string
-                    description: 문의자 전화번호
-                    example: "01012341234"
-                  issuerId:
-                    type: string
-                    description: 문의자 아이디
-                    example: gildong.hong@nhn.com
-                  issuerStatus:
-                    type: string
-                    description: 문의자 상태
-                    example: ACTIVE
-                  issuerType:
-                    type: string
-                    description: 문의자 타입
-                    example: ADMIN
-                  issuerEmail:
-                    type: string
-                    description: 문의자 이메일
-                    example: gildong.hong@nhn.com
-                  issuerTeamName:
-                    type: string
-                    description: 문의자 팀명^|teamName(member인 경우 Null)
-                  issuerNo:
-                    type: number
-                    description: 문의자 번호
-                    example: 1
-                description: ""
-              answerFiles:
-                type: array
-                description: 답변 첨부파일 목록
-                items:
-                  type: object
-                  properties:
-                    originalFileName:
-                      type: string
-                      description: 답변 첨부파일 원본 파일명
-                    uploadedFileName:
-                      type: string
-                      description: 답변 첨부파일 업로드된 파일명
-              inquiryTitle:
-                type: string
-                description: 문의 제목
-                example: 문의제목
-              external:
-                type: object
-                properties:
-                  naverPay:
-                    type: object
-                    properties:
-                      naverId:
-                        type: string
-                        description: 네이버 아이디
-                        example: naverId
-                      writerName:
-                        type: string
-                        description: 작성자명
-                        example: 홍길동
-                    description: 네이버페이 문의 정보
-                description: 외부 문의 정보 (inquiriyTypeChannel이 NCP가 아닐경우 값이 있다.)
-              inquiryTypeChannel:
-                type: string
-                description: 문의 유입 경로^|(NCP|NAVER_PAY|SYSTEM_KEY)
-              answerContent:
-                type: string
-                description: 답변 내용
-                example: 문의 답변 내용
-              answeredDateTime:
-                type: string
-                description: 답변 일시
-                example: 2020-02-27 13:42:57
-              inquiryTypeNo:
-                type: number
-                description: 문의유형 번호
-                example: 1
-              imageUrls:
-                type: array
-                description: 이미지 url
-                example: "[test1, test2]"
-                items:
-                  oneOf:
-                  - type: object
-                  - type: boolean
-                  - type: string
-                  - type: number
-              issuedDateTime:
-                type: string
-                description: 문의 일시
-                example: 2020-02-27 11:39:29
-              inquiryContent:
-                type: string
-                description: 문의 내용
-                example: 문의내용
-              assignee:
-                type: object
-                properties:
-                  assigneeStatus:
-                    type: string
-                    description: 담당자 상태
-                    example: ACTIVE
-                  assigneeName:
-                    type: string
-                    description: 담당자 아이디
-                    example: 성춘향
-                  assigneeNo:
-                    type: number
-                    description: 담당자 번호
-                    example: 1
-                description: ""
-              inquirySendSms:
-                type: boolean
-                description: 답변 등록 시 sms 알림 여부
-                example: true
-              orderOptionNo:
-                type: number
-                description: 주문옵션 번호
-                example: 123444
-              productNo:
-                type: number
-                description: 상품번호
-                example: 12345
-              inquiryTypeName:
-                type: string
-                description: 문의유형 이름
-                example: 개발문의
-              inquiryNo:
-                type: number
-                description: 문의번호
-                example: 1
-        totalCount:
-          type: number
-          description: 전체 조회건수
-      description: ""
-    sms-unsubscribe-363361024:
-      type: object
-      properties:
-        contents:
-          type: array
-          description: 조회 결과
-          items:
-            type: object
-            properties:
-              "no":
-                type: number
-                description: 수신거부 일련번호
-                example: 1
-              unsubscribePhoneNo:
-                type: string
-                description: 수신거부 전화번호
-                example: "01012345678"
-              registerDateTime:
-                type: string
-                description: "수신거부 등록일시 (형식: YYYY-MM-DDTHH:mm:ss)"
-                example: 2026-01-15T10:30:00
-              mallNo:
-                type: number
-                description: 쇼핑몰 번호
-                example: 1234
-        totalCount:
-          type: number
-          description: 전체 조회건수
-      description: ""
-    accumulations-members-available-1413144932:
-      type: object
-      properties:
-        count:
-          type: number
-          description: 조회된 항목 수
-          example: 2
-        items:
-          type: array
-          description: 조회 결과 목록
-          items:
-            type: object
-            properties:
-              memberNo:
-                type: number
-                description: 회원 번호
-                example: 1
-              amount:
-                type: number
-                description: 가용 적립금
-                example: 1500.0
-              memberId:
-                type: string
-                description: 회원 아이디
-                example: alpha
-      description: ""
-    inquiries-types15782989:
-      type: array
-      description: ""
-      items:
-        type: object
-        properties:
-          inquiryTypeDescription:
-            type: string
-            description: 1:1문의 유형 설명
-            example: 일대일 문의 유형 설명
-          inquiryTypeNo:
-            type: number
-            description: 1:1문의 유형 번호
-            example: 2
-          inquiryTypeName:
-            type: string
-            description: 1:1문의 유형 제목
-            example: 일대일 문의 유형 제목
-    accumulations-usage-1532805667:
-      type: array
-      description: ""
-      items:
-        type: object
-        properties:
-          restAmount:
-            type: number
-            description: 남은 적립금
-            example: 1000
-          startAmount:
-            type: number
-            description: 최초 받은 적립금
-            example: 1000
-          accumulationNo:
-            type: number
-            description: 적립금 번호
-            example: 1
-          usages:
-            type: array
-            description: 사용된 곳
-            example: "[]"
-            items:
-              type: object
-              properties:
-                orderNo:
-                  type: string
-                  description: 주문번호
-                  example: "2025010111111"
-                accumulationNo:
-                  type: number
-                  description: 적립금번호
-                  example: 1
-                useDateTime:
-                  type: string
-                  description: 사용일시
-                  example: 2020-01-01 01:01:01
-                useAmount:
-                  type: number
-                  description: 사용금액
-                  example: 10000
-    accumulations-settlement146719745:
-      type: object
-      properties:
-        totalCount:
-          type: number
-          description: 전체 조회건수
-          example: 1
-        items:
-          type: array
-          description: 적립금 지급/차감 내역
-          items:
-            type: object
-            properties:
-              reason:
-                type: string
-                description: "적립/차감 사유 (ADD_AFTER_PAYMENT,ADD_AFTER_EVENT_PAYMENT,ADD_AFTER_REPLACE_PAYMENT,ADD_POSTING,ADD_CANCEL,ADD_RETURN,ADD_MANUAL,ADD_EVENT,ADD_SIGNUP,ADD_BIRTHDAY,ADD_APP_INSTALL,ADD_APP_ORDER,ADD_APP_NOTIFICATION,ADD_GRADE,ADD_GRADE_BENEFIT,ADD_COUPON,SUB_PAYMENT_USED,SUB_EXTRA_PAYMENT_USED,SUB_CANCEL,SUB_RETURN,SUB_DELETE_POSTING,SUB_EXPIRED,SUB_MANUAL,SUB_DELETE_ACCOUNT,EXTERNAL_ACCUMULATION)"
-                example: 운영자 지급
-              couponIssueNo:
-                type: number
-                description: 쿠폰 지급 번호
-              amount:
-                type: number
-                description: 적립금
-                example: 1000
+                description: 주문번호^|orderNo
+                nullable: true
               accumulationNo:
                 type: number
-                description: 적립금 번호
-                example: 113122
-              description:
+                description: 적립금 번호^|1
+              accumulationReserveReason:
                 type: string
-                description: "설명 (지급번호 {relatedAccumulationNo} - 차감 or 차감롤백)"
-                example: 지급번호 112331 - 1000.0 지급
-              couponNo:
-                type: number
-                description: 쿠폰 번호
-              mappingValue:
+                description: 적립 사유^|ADD_MANUAL
+                enum:
+                - "ADD_AFTER_PAYMENT: 상품 구매확정 적립"
+                - "ADD_AFTER_EVENT_PAYMENT: 이벤트 구매확정 적립"
+                - "ADD_AFTER_REPLACE_PAYMENT: 상품 교환 결제 추가 적립"
+                - "ADD_POSTING: 상품평 작성 적립"
+                - "ADD_CANCEL: 주문취소 재적립"
+                - "ADD_RETURN: 반품 재적립"
+                - "ADD_MANUAL: 운영자 지급"
+                - "ADD_EVENT: 이벤트성 적립"
+                - "ADD_SIGNUP: 회원가입 적립금"
+                - "ADD_BIRTHDAY: 생일축하 적립금"
+                - "ADD_APP_INSTALL: 앱설치 적립금"
+                - "ADD_APP_ORDER: 앱 구매 혜택"
+                - "ADD_APP_NOTIFICATION: 앱 알림 혜택"
+                - "ADD_GRADE: 회원등급 적립금"
+                - "ADD_GRADE_BENEFIT: 등급 혜택 즉시 지급 적립금"
+                - "ADD_COUPON: 쿠폰 혜택 지급"
+                - "SUB_PAYMENT_USED: 상품 결제 사용 차감"
+                - "SUB_EXTRA_PAYMENT_USED: 교환 상품 추가 결제 차감"
+                - "SUB_CANCEL: 사용적립금 주문취소 재적립"
+                - "SUB_RETURN: 상품 구매확정 취소 차감"
+                - "SUB_DELETE_POSTING: 상품평 삭제 차감"
+                - "SUB_EXPIRED: 유효기간 만료"
+                - "SUB_MANUAL: 운영자 차감"
+                - "SUB_DELETE_ACCOUNT: 회원탈퇴 차감"
+                - "EXTERNAL_ACCUMULATION: 외부적립금"
+              externalKey:
                 type: string
-                description: "매핑값 (ex. 주문 시, 'orderOptionNo', 상품 적립 시, 'reviewNo')"
-                example: ""
+                description: 외부 키(조회용)^|abcdedd
+                nullable: true
+              startYmdt:
+                type: string
+                description: 시작일^|YYYY-MM-DD HH:mm:ss
               memberNo:
                 type: number
-                description: 회원번호
-                example: 10001
-              relatedAccumulationNo:
-                type: number
-                description: 연관 적립금 번호
-                example: 112331
+                description: 회원번호^|90001
               reasonDetail:
                 type: string
-                description: 적립/차감 상세 사유^|운영자 테스트 지급 (113122)
-              mappingType:
+                description: 적립 사유 상세^|상세사유
+              productDisplayName:
                 type: string
-                description: "매핑키 (ex. 주문 시, 'orderOptionNo', 상품 적립 시, 'reviewNo')"
-                example: ""
+                description: 상품명 표시^|기저귀
+                nullable: true
+              accumulationAmt:
+                type: number
+                description: 적립/차감 금액^|1000
               accumulationStatus:
                 type: string
-                description: "적립/차감 유형 (GIVE,GIVE_BY_CANCELED,SUBTRACTION,SUBTRACTION_BY_CANCELED)"
-                example: GIVE
-              seq:
-                type: number
-                description: 트랜잭션 아이디
-                example: 1
+                description: 적립 상태^|GIVE
+                enum:
+                - "GIVE: 지급"
+                - "GIVE_BY_CANCELED: 차감롤백"
+                - "SUBTRACTION: 차감"
+                - "SUBTRACTION_BY_CANCELED: 지급롤백"
               registerYmdt:
                 type: string
-                description: 적립/차감 시간
-                example: 2026-05-20T07:41:43.598789210
-      description: ""
-    terms-custom-customTermsNo-members2042102439:
+                description: 등록일^|YYYY-MM-DD HH:mm:ss
+    terms-custom-customTermsNo-members1499911781:
+      required:
+      - contents
+      - totalCount
       type: object
       properties:
         contents:
           type: array
           description: 회원 목록
           items:
+            required:
+            - agree
+            - customTermsNo
+            - email
+            - mallNo
+            - memberNo
+            - mobileNo
             type: object
             properties:
               memberNo:
@@ -2820,6 +1996,7 @@ components:
               agreeDateTime:
                 type: string
                 description: 동의 일시
+                nullable: true
               mobileNo:
                 type: string
                 description: 회원 전화번호
@@ -2838,4 +2015,952 @@ components:
         totalCount:
           type: number
           description: 전체 데이터 개수
-      description: ""
+    profile-accumulations1411536545:
+      required:
+      - accumulationNo
+      - memberNo
+      - subtractedAmt
+      - subtractionRelatedAccumulations
+      type: object
+      properties:
+        subtractedAmt:
+          type: number
+          description: 차감금액^|1000
+        memberNo:
+          type: number
+          description: 회원번호^|1
+        accumulationNo:
+          type: number
+          description: 생성된 적립금 번호(차감)^|1
+        subtractionRelatedAccumulations:
+          type: array
+          description: 차감 적립금 관련 적립금정보
+          items:
+            type: object
+            properties:
+              expireDateTime:
+                type: string
+                description: 만료일자^|YYYY-MM-DD HH:mm:ss
+                nullable: true
+              accumulationNo:
+                type: number
+                description: 적립금 번호^|1234
+                nullable: true
+              changeAmt:
+                type: number
+                description: 변동금액(차감)^|1200
+                nullable: true
+              registerDateTime:
+                type: string
+                description: 생성일자^|YYYY-MM-DD HH:mm:ss
+                nullable: true
+    inquiries-46093466:
+      required:
+      - contents
+      - totalCount
+      type: object
+      properties:
+        contents:
+          type: array
+          description: 조회 결과
+          items:
+            required:
+            - answerFiles
+            - delayed
+            - external
+            - imageUrls
+            - inquiryContent
+            - inquiryNo
+            - inquirySendEmail
+            - inquirySendSms
+            - inquiryStatus
+            - inquiryTitle
+            - inquiryTypeName
+            - inquiryTypeNo
+            - issuedDateTime
+            - originalImageUrls
+            type: object
+            properties:
+              orderNo:
+                type: string
+                description: 주문번호^|202405011927482710
+                nullable: true
+              originalImageUrls:
+                type: array
+                description: "원본 이미지 url^|[imageUrl1, imageUrl2]"
+                items:
+                  oneOf:
+                  - type: object
+                  - type: boolean
+                  - type: string
+                  - type: number
+              delayed:
+                type: boolean
+                description: 답변 지연 여부^|false
+              inquirySendEmail:
+                type: boolean
+                description: 답변 등록 시 email 알림 여부^|true
+              inquiryStatus:
+                type: string
+                description: 문의 상태^|ANSWERED
+              issuer:
+                required:
+                - issuerEmail
+                - issuerId
+                - issuerMobileNo
+                - issuerNo
+                - issuerStatus
+                - issuerType
+                type: object
+                properties:
+                  issuerMobileNo:
+                    type: string
+                    description: 문의자 전화번호^|01012341234
+                  issuerId:
+                    type: string
+                    description: 문의자 아이디^|gildong.hong@nhn.com
+                  issuerStatus:
+                    type: string
+                    description: 문의자 상태^|ACTIVE
+                  issuerType:
+                    type: string
+                    description: 문의자 타입^|ADMIN
+                  issuerEmail:
+                    type: string
+                    description: 문의자 이메일^|gildong.hong@nhn.com
+                  issuerTeamName:
+                    type: string
+                    description: 문의자 팀명^|teamName(member인 경우 Null)
+                    nullable: true
+                  issuerNo:
+                    type: number
+                    description: 문의자 번호^|1
+              answerFiles:
+                type: array
+                description: 답변 첨부파일 목록
+                items:
+                  required:
+                  - originalFileName
+                  - uploadedFileName
+                  type: object
+                  properties:
+                    originalFileName:
+                      type: string
+                      description: 답변 첨부파일 원본 파일명
+                    uploadedFileName:
+                      type: string
+                      description: 답변 첨부파일 업로드된 파일명
+              inquiryTitle:
+                type: string
+                description: 문의 제목^|문의제목
+              external:
+                type: object
+                properties:
+                  naverPay:
+                    required:
+                    - naverId
+                    - writerName
+                    type: object
+                    properties:
+                      naverId:
+                        type: string
+                        description: 네이버 아이디^|naverId
+                      writerName:
+                        type: string
+                        description: 작성자명^|홍길동
+                    description: 네이버페이 문의 정보
+                description: 외부 문의 정보 (inquiriyTypeChannel이 NCP가 아닐경우 값이 있다.)
+              inquiryTypeChannel:
+                type: string
+                description: 문의 유입 경로^|(NCP|NAVER_PAY|SYSTEM_KEY)
+                nullable: true
+              answerContent:
+                type: string
+                description: 답변 내용^|문의 답변 내용
+                nullable: true
+              answeredDateTime:
+                type: string
+                description: 답변 일시^|2020-02-27 13:42:57
+                nullable: true
+              inquiryTypeNo:
+                type: number
+                description: 문의유형 번호^|1
+              imageUrls:
+                type: array
+                description: "이미지 url^|[test1, test2]"
+                items:
+                  oneOf:
+                  - type: object
+                  - type: boolean
+                  - type: string
+                  - type: number
+              issuedDateTime:
+                type: string
+                description: 문의 일시^|2020-02-27 11:39:29
+              inquiryContent:
+                type: string
+                description: 문의 내용^|문의내용
+              assignee:
+                required:
+                - assigneeName
+                - assigneeNo
+                - assigneeStatus
+                type: object
+                properties:
+                  assigneeStatus:
+                    type: string
+                    description: 담당자 상태^|ACTIVE
+                  assigneeName:
+                    type: string
+                    description: 담당자 아이디^|성춘향
+                  assigneeNo:
+                    type: number
+                    description: 담당자 번호^|1
+              inquirySendSms:
+                type: boolean
+                description: 답변 등록 시 sms 알림 여부^|true
+              orderOptionNo:
+                type: number
+                description: 주문옵션 번호^|123444
+                nullable: true
+              productNo:
+                type: number
+                description: 상품번호^|12345
+                nullable: true
+              inquiryTypeName:
+                type: string
+                description: 문의유형 이름^|개발문의
+              inquiryNo:
+                type: number
+                description: 문의번호^|1
+        totalCount:
+          type: number
+          description: 전체 조회건수
+    accumulations-usage1071729575:
+      type: array
+      items:
+        required:
+        - accumulationNo
+        - restAmount
+        - startAmount
+        - usages
+        type: object
+        properties:
+          restAmount:
+            type: number
+            description: 남은 적립금^|1000
+          startAmount:
+            type: number
+            description: 최초 받은 적립금^|1000
+          accumulationNo:
+            type: number
+            description: 적립금 번호^|1
+          usages:
+            type: array
+            description: "사용된 곳^|[]"
+            items:
+              required:
+              - accumulationNo
+              - orderNo
+              - useAmount
+              - useDateTime
+              type: object
+              properties:
+                orderNo:
+                  type: string
+                  description: 주문번호^|2025010111111
+                accumulationNo:
+                  type: number
+                  description: 적립금번호^|1
+                useDateTime:
+                  type: string
+                  description: 사용일시^|2020-01-01 01:01:01
+                useAmount:
+                  type: number
+                  description: 사용금액^|10000
+    profile-accumulations-109520240:
+      required:
+      - accumulationNo
+      - memberNo
+      type: object
+      properties:
+        memberNo:
+          type: number
+          description: 회원번호^|1
+        accumulationNo:
+          type: number
+          description: 생성된 적립금 번호^|1
+    kakao-send-bulk-1683727284:
+      required:
+      - recipients
+      - templateCode
+      type: object
+      properties:
+        smsFallback:
+          type: boolean
+          description: "알림톡 발송 실패 시 SMS 대체발송 여부(기본값 true). 샵바이 알림톡 사용 몰에만 적용되며, true\
+            \ 이면 알림톡 발송 실패 시 알림톡 문구 그대로 SMS(LMS)로 대체발송하고, false 이면 대체발송하지 않습니다. 비즈\
+            엠 알림톡 사용 몰은 이 값과 관계없이 알림톡 발송 실패 시 항상 알림톡 문구 그대로 SMS(LMS)로 대체발송됩니다. 대체발\
+            송은 쇼핑몰 SMS 사용 설정 시에만 발송됩니다.^|false"
+          nullable: true
+        recipients:
+          type: array
+          description: 수신자 목록(1~1000명)
+          items:
+            required:
+            - phoneNum
+            - replaceMap
+            type: object
+            properties:
+              replaceMap:
+                type: object
+                description: 수신자별 치환 텍스트(1depth만 허용합니다.)
+              phoneNum:
+                type: string
+                description: "수신자 번호(공백 불가, 한 명이라도 공백이면 전체 400)"
+        templateCode:
+          type: string
+          description: 템플릿 코드^|custom_member_1111
+        reservedTime:
+          type: string
+          description: "예약전송 시간(yyyy-MM-dd HH:mm:ss, 현재 이후). 미입력 시 즉시 전송^|2026-11-05\
+            \ 14:00:00"
+          nullable: true
+    accumulations-externals1261335751:
+      required:
+      - items
+      - totalCount
+      type: object
+      properties:
+        totalCount:
+          type: number
+          description: 전체 조회건수^|1
+        items:
+          type: array
+          description: 적립금 내역
+          items:
+            required:
+            - requestDateTime
+            - requestType
+            - seq
+            - success
+            type: object
+            properties:
+              amount:
+                type: number
+                description: 적립금^|1000
+                nullable: true
+              externalNo:
+                type: string
+                description: 외부연동키^|null
+                nullable: true
+              mappingKeyType:
+                type: string
+                description: "매핑키 종류 - mappingKeys 와 같이 보내야 함. (REVIEW, ORDER, ORDER_OPTION)^|ORDER"
+                nullable: true
+              requestType:
+                type: string
+                description: "요청타입 (ADD, SUB, SUB_ROLLBACK)^|ADD"
+              memberKey:
+                type: string
+                description: 회원 연동 키^|hong123
+                nullable: true
+              success:
+                type: boolean
+                description: 성공여부^|false
+              requestDateTime:
+                type: string
+                description: 요청일시^|2023-01-01 03:12:15
+              mappingKey:
+                type: string
+                description: 매핑키^|123
+                nullable: true
+              responseJson:
+                type: string
+                description: request 값^|null
+                nullable: true
+              seq:
+                type: number
+                description: 트랜잭션 아이디^|0
+              requestJson:
+                type: string
+                description: "request 값^|{}"
+                nullable: true
+    inquiries-inquiryNo-answer1107035381:
+      required:
+      - completed
+      - content
+      - email
+      - files
+      - mobileNo
+      type: object
+      properties:
+        files:
+          type: array
+          description: 파일 목록
+          items:
+            required:
+            - originalFileName
+            - uploadedFileName
+            type: object
+            properties:
+              originalFileName:
+                type: string
+                description: 원본 파일명^|1.png
+              uploadedFileName:
+                type: string
+                description: 업로드된 파일명^|uploaded_1.png
+        completed:
+          type: boolean
+          description: 임시저장 여부^|true
+        mobileNo:
+          type: string
+          description: 답변자 전화번호^|01012341234
+        email:
+          type: string
+          description: 답변자 이메일^|test@nhn.com
+        content:
+          type: string
+          description: 답변 내용^|답변입니다.
+    sms-unsubscribe-1878974547:
+      required:
+      - contents
+      - totalCount
+      type: object
+      properties:
+        contents:
+          type: array
+          description: 조회 결과
+          items:
+            required:
+            - mallNo
+            - "no"
+            - registerDateTime
+            - unsubscribePhoneNo
+            type: object
+            properties:
+              "no":
+                type: number
+                description: 수신거부 일련번호^|1
+              unsubscribePhoneNo:
+                type: string
+                description: 수신거부 전화번호^|01012345678
+              registerDateTime:
+                type: string
+                description: "수신거부 등록일시 (형식: YYYY-MM-DDTHH:mm:ss)^|2026-01-15T10:30:00"
+              mallNo:
+                type: number
+                description: 쇼핑몰 번호^|1234
+        totalCount:
+          type: number
+          description: 전체 조회건수
+    accumulations-settlement-1258660214:
+      required:
+      - items
+      - totalCount
+      type: object
+      properties:
+        totalCount:
+          type: number
+          description: 전체 조회건수^|1
+        items:
+          type: array
+          description: 적립금 지급/차감 내역
+          items:
+            required:
+            - accumulationStatus
+            - amount
+            - memberNo
+            - registerYmdt
+            - seq
+            type: object
+            properties:
+              reason:
+                type: string
+                description: "적립/차감 사유 (ADD_AFTER_PAYMENT,ADD_AFTER_EVENT_PAYMENT,ADD_AFTER_REPLACE_PAYMENT,ADD_POSTING,ADD_CANCEL,ADD_RETURN,ADD_MANUAL,ADD_EVENT,ADD_SIGNUP,ADD_BIRTHDAY,ADD_APP_INSTALL,ADD_APP_ORDER,ADD_APP_NOTIFICATION,ADD_GRADE,ADD_GRADE_BENEFIT,ADD_COUPON,SUB_PAYMENT_USED,SUB_EXTRA_PAYMENT_USED,SUB_CANCEL,SUB_RETURN,SUB_DELETE_POSTING,SUB_EXPIRED,SUB_MANUAL,SUB_DELETE_ACCOUNT,EXTERNAL_ACCUMULATION)^|운\
+                  영자 지급"
+                nullable: true
+              couponIssueNo:
+                type: number
+                description: 쿠폰 지급 번호^|null
+                nullable: true
+              amount:
+                type: number
+                description: 적립금^|1000
+              accumulationNo:
+                type: number
+                description: 적립금 번호^|113122
+                nullable: true
+              description:
+                type: string
+                description: "설명 (지급번호 {relatedAccumulationNo} - 차감 or 차감롤백)^|지급번호\
+                  \ 112331 - 1000.0 지급"
+                nullable: true
+              couponNo:
+                type: number
+                description: 쿠폰 번호^|null
+                nullable: true
+              mappingValue:
+                type: string
+                description: "매핑값 (ex. 주문 시, 'orderOptionNo', 상품 적립 시, 'reviewNo')^|"
+                nullable: true
+              memberNo:
+                type: number
+                description: 회원번호^|10001
+              relatedAccumulationNo:
+                type: number
+                description: 연관 적립금 번호^|112331
+                nullable: true
+              reasonDetail:
+                type: string
+                description: 적립/차감 상세 사유^|운영자 테스트 지급 (113122)
+                nullable: true
+              mappingType:
+                type: string
+                description: "매핑키 (ex. 주문 시, 'orderOptionNo', 상품 적립 시, 'reviewNo')^|"
+                nullable: true
+              accumulationStatus:
+                type: string
+                description: "적립/차감 유형 (GIVE,GIVE_BY_CANCELED,SUBTRACTION,SUBTRACTION_BY_CANCELED)^|GIVE"
+              seq:
+                type: number
+                description: 트랜잭션 아이디^|1
+              registerYmdt:
+                type: string
+                description: 적립/차감 시간^|2026-11-04T05:05:29.420974313
+    accumulations-members-available2105785111:
+      required:
+      - count
+      - items
+      type: object
+      properties:
+        count:
+          type: number
+          description: 조회된 항목 수^|2
+        items:
+          type: array
+          description: 조회 결과 목록
+          items:
+            required:
+            - amount
+            - memberId
+            - memberNo
+            type: object
+            properties:
+              memberNo:
+                type: number
+                description: 회원 번호^|1
+              amount:
+                type: number
+                description: 가용 적립금^|1500.0
+              memberId:
+                type: string
+                description: 회원 아이디^|alpha
+    terms-412293607:
+      type: array
+      items:
+        required:
+        - contents
+        - termsType
+        - used
+        - visible
+        type: object
+        properties:
+          visible:
+            type: boolean
+            description: 노출 여부^|true
+          contents:
+            type: string
+            description: 약관 내용^|약관내용
+          used:
+            type: boolean
+            description: 사용 여부^|true
+          termsType:
+            type: string
+            description: 약관 유형^|MALL_INTRODUCTION
+    accumulations-assembles1994790960:
+      required:
+      - contents
+      - totalCount
+      type: object
+      properties:
+        contents:
+          type: array
+          description: 조회 결과
+          items:
+            required:
+            - amount
+            - excludeMemberNos
+            - expireDateTime
+            - immediately
+            - mallName
+            - mallNo
+            - "no"
+            - reason
+            - reasonLabel
+            - registerAdminName
+            - registerAdminNo
+            - registerAdminStatus
+            - registerDateTime
+            - requestDateTime
+            - requestGroup
+            - requestGroupLabel
+            - requestType
+            - status
+            - statusLabel
+            - validPeriod
+            - validPeriodType
+            type: object
+            properties:
+              expireDateTime:
+                type: string
+                description: 지정 만료 기간 -validPeriod 0이고 값이 있을 때 넣어줘야 반영 됩니다. validPeriod보다
+                  우선순위가 높기에 0이라도 값이 있다면 지정만료일자로 반영됩니다.^|2027-11-04T05:05:27.770541758
+              reason:
+                type: string
+                description: 지급 사유 코드^|ADD_MANUAL
+              mallName:
+                type: string
+                description: 쇼핑몰 이름^|베타 쇼핑몰
+              "no":
+                type: number
+                description: 지급 요청 번호^|10
+              registerDateTime:
+                type: string
+                description: 등록일^|2030-12-25 12:00:00
+              immediately:
+                type: boolean
+                description: 즉시 적립 여부^|false
+              targets:
+                type: array
+                items:
+                  required:
+                  - type
+                  - values
+                  type: object
+                  properties:
+                    values:
+                      type: array
+                      description: "지급 대상 [1,2,3]^|[1,2,3]"
+                      items:
+                        oneOf:
+                        - type: object
+                        - type: boolean
+                        - type: string
+                        - type: number
+                    type:
+                      type: string
+                      description: 지급 대상 유형^|MEMBER_NO
+              updateAdminNo:
+                type: number
+                description: 수정 어드민 번호
+                nullable: true
+              updateAdminStatus:
+                type: string
+                description: 수정 어드민 상태
+                nullable: true
+              requestGroupLabel:
+                type: string
+                description: 적립금 변동 요청 형태 지급 / 차감 라벨^|지급
+              registerAdminNo:
+                type: number
+                description: 등록 어드민 번호^|13
+              updateAdminName:
+                type: string
+                description: 수정 어드민 이름
+                nullable: true
+              reviewNo:
+                type: number
+                description: 상품후기 일련번호^|null
+                nullable: true
+              validPeriodType:
+                type: string
+                description: 유효 기간 설정 타입^|NO_LIMIT
+              paymentDateTime:
+                type: string
+                description: 실 지급 날짜
+                nullable: true
+              reasonLabel:
+                type: string
+                description: 지급 사유^|지급사유 라벨
+              registerAdminName:
+                type: string
+                description: 등록 어드민 이름^|홍길동
+              amount:
+                type: number
+                description: 적립금 금액^|2500.0
+              requestType:
+                type: string
+                description: "적립금 변동 요청 타입 - DIRECT_ADD, DIRECT_SUB, RESERVE_ADD,\
+                  \ ORDER_RESERVE_ADD^|DIRECT_ADD"
+              requestDateTime:
+                type: string
+                description: 적립금이 지급될 날짜^|2030-12-25 12:00:00
+              registerAdminStatus:
+                type: string
+                description: 등록 어드민 상태^|등록완료
+              requestGroup:
+                type: string
+                description: 적립금 변동 요청 형태 지급 / 차감^|ADD
+              validPeriod:
+                type: number
+                description: 만료 기간 (월)^|0
+              statusLabel:
+                type: string
+                description: 지급 상태^|상태 라벨
+              reasonDetail:
+                type: string
+                description: 지급 상세 사유 - 주문 지급 요청 시 사용^|적립금 상세 - 주문 지급 적립금 시 사용
+                nullable: true
+              productDisplayName:
+                type: string
+                description: 상품노출명^|null
+                nullable: true
+              tryCount:
+                type: number
+                description: 지급 시도 건수^|34
+                nullable: true
+              orderRequest:
+                type: object
+                properties:
+                  orderNo:
+                    type: string
+                    description: 변동 대상 주문번호^|null
+                    nullable: true
+                  orderProductOptionNo:
+                    type: number
+                    description: 변동 대상 주문상품옵션번호^|null
+                    nullable: true
+              excludeMemberNos:
+                type: array
+                description: "지급 대상 중 제외된 회원 번호^|[1,2]"
+                items:
+                  oneOf:
+                  - type: object
+                  - type: boolean
+                  - type: string
+                  - type: number
+              updateDateTime:
+                type: string
+                description: 수정일
+                nullable: true
+              mallNo:
+                type: number
+                description: 쇼핑몰 번호^|2173
+              paymentCount:
+                type: number
+                description: 지급 성공 건수^|34
+                nullable: true
+              status:
+                type: string
+                description: 지급 상태 코드^|COMPLETED
+        totalCount:
+          type: number
+          description: 전체 조회건수
+    inquiries-types-635035462:
+      required:
+      - inquiryTypeDescription
+      - inquiryTypeName
+      type: object
+      properties:
+        inquiryTypeDescription:
+          type: string
+          description: 1:1문의 유형 설명^|1:1문의 유형 설명
+        inquiryTypeName:
+          type: string
+          description: 1:1문의 유형 제목^|1:1문의 유형 제목
+    profile-accumulations963294615:
+      required:
+      - items
+      - itemsTotalRestAmt
+      - memberNo
+      - totalAmt
+      - totalCount
+      type: object
+      properties:
+        memberNo:
+          type: number
+          description: 회원 번호^|10004
+        totalAmt:
+          type: number
+          description: 전체 기간 중 해당 고객이 최종적으로 사용 가능한 적립금 금액^|1000.0
+        itemsTotalRestAmt:
+          type: number
+          description: 검색조건을 기준으로 조회된 items 목록의 restAccumulationAmt의 합계금액^|1000.0
+        totalCount:
+          type: number
+          description: 전체 조회건수^|100
+        items:
+          type: array
+          description: 적립금 내역
+          items:
+            required:
+            - accumulationAmt
+            - accumulationNo
+            - accumulationReserveReason
+            - accumulationStatus
+            - expireYmdt
+            - reasonDetail
+            - registerYmdt
+            - restAccumulationAmt
+            - startYmdt
+            type: object
+            properties:
+              externalKey:
+                type: string
+                description: 외부 키(조회용)^|null
+                nullable: true
+              startYmdt:
+                type: string
+                description: 시작일^|YYYY-MM-DD HH:mm:ss
+              expireYmdt:
+                type: string
+                description: 만료일^|YYYY-MM-DD HH:mm:ss
+              orderNo:
+                type: string
+                description: 주문번호^|String
+                nullable: true
+              reasonDetail:
+                type: string
+                description: 적립 사유 상세^|상세사유
+              restAccumulationAmt:
+                type: number
+                description: 적립금액 중 사용 가능 금액^|1000
+              accumulationNo:
+                type: number
+                description: 적립금 번호^|123
+              productDisplayName:
+                type: string
+                description: 상품명 표시^|기저귀
+                nullable: true
+              accumulationAmt:
+                type: number
+                description: 적립금액^|20000
+              accumulationStatus:
+                type: string
+                description: 적립 상태^|GIVE
+                enum:
+                - "GIVE: 지급"
+                - "GIVE_BY_CANCELED: 차감롤백"
+                - "SUBTRACTION: 차감"
+                - "SUBTRACTION_BY_CANCELED: 지급롤백"
+              accumulationReserveReason:
+                type: string
+                description: 적립 사유^|ADD_MANUAL
+                enum:
+                - "ADD_AFTER_PAYMENT: 상품 구매확정 적립"
+                - "ADD_AFTER_EVENT_PAYMENT: 이벤트 구매확정 적립"
+                - "ADD_AFTER_REPLACE_PAYMENT: 상품 교환 결제 추가 적립"
+                - "ADD_POSTING: 상품평 작성 적립"
+                - "ADD_CANCEL: 주문취소 재적립"
+                - "ADD_RETURN: 반품 재적립"
+                - "ADD_MANUAL: 운영자 지급"
+                - "ADD_EVENT: 이벤트성 적립"
+                - "ADD_SIGNUP: 회원가입 적립금"
+                - "ADD_BIRTHDAY: 생일축하 적립금"
+                - "ADD_APP_INSTALL: 앱설치 적립금"
+                - "ADD_APP_ORDER: 앱 구매 혜택"
+                - "ADD_APP_NOTIFICATION: 앱 알림 혜택"
+                - "ADD_GRADE: 회원등급 적립금"
+                - "ADD_GRADE_BENEFIT: 등급 혜택 즉시 지급 적립금"
+                - "ADD_COUPON: 쿠폰 혜택 지급"
+                - "SUB_PAYMENT_USED: 상품 결제 사용 차감"
+                - "SUB_EXTRA_PAYMENT_USED: 교환 상품 추가 결제 차감"
+                - "SUB_CANCEL: 사용적립금 주문취소 재적립"
+                - "SUB_RETURN: 상품 구매확정 취소 차감"
+                - "SUB_DELETE_POSTING: 상품평 삭제 차감"
+                - "SUB_EXPIRED: 유효기간 만료"
+                - "SUB_MANUAL: 운영자 차감"
+                - "SUB_DELETE_ACCOUNT: 회원탈퇴 차감"
+                - "EXTERNAL_ACCUMULATION: 외부적립금"
+              registerYmdt:
+                type: string
+                description: 등록일^|YYYY-MM-DD HH:mm:ss
+    kakao-send-1576928642:
+      required:
+      - phoneNum
+      - replaceMap
+      - templateCode
+      type: object
+      properties:
+        smsFallback:
+          type: boolean
+          description: "알림톡 발송 실패 시 SMS 대체발송 여부(기본값 true). 샵바이 알림톡 사용 몰에만 적용되며, true\
+            \ 이면 알림톡 발송 실패 시 알림톡 문구 그대로 SMS(LMS)로 대체발송하고, false 이면 대체발송하지 않습니다. 비즈\
+            엠 알림톡 사용 몰은 이 값과 관계없이 알림톡 발송 실패 시 항상 알림톡 문구 그대로 SMS(LMS)로 대체발송됩니다. 대체발\
+            송은 쇼핑몰 SMS 사용 설정 시에만 발송됩니다.^|true"
+          nullable: true
+        replaceMap:
+          type: object
+          description: "치환 텍스트(1depth만 허용합니다.)^|{}"
+        phoneNum:
+          type: string
+          description: 수신자 번호(공백 불가)^|010-1234-1234
+        templateCode:
+          type: string
+          description: 템플릿 코드^|custom_member_1111
+        reservedTime:
+          type: string
+          description: "예약전송 시간(yyyy-MM-dd HH:mm:ss, 현재 이후). 미입력 시 즉시 전송^|2026-11-05\
+            \ 14:00:00"
+          nullable: true
+    profile-accumulations-957507566:
+      required:
+      - accumulationAmt
+      - expireYmd
+      - memberNo
+      - notificationChannels
+      type: object
+      properties:
+        externalKey:
+          type: string
+          description: 외부 키(조회용)(최대 60자) (nullable)^|abecedary
+          nullable: true
+        memberNo:
+          type: number
+          description: 회원 번호(회원 조회용)^|1
+        reasonDetail:
+          type: string
+          description: 지급 상세사유. 생략하면 '운영자 지급' 으로 저장. 200자까지 입력가능. (nullable)^|수동 지급
+          nullable: true
+        isManual:
+          type: boolean
+          description: "운영자 수동 지급 여부 (true: 수동 (어드민에서 내역 조회 가능), false: 자동) (nullable)^|false"
+          nullable: true
+        accumulationAmt:
+          type: number
+          description: 적립금 지급 금액^|1000.0
+        expireYmd:
+          type: string
+          description: 적립금 만료일. 생략하면 몰 적립금 기본 설정의 적립금 유효기간 반영^|YYYY-MM-DD
+        notificationChannels:
+          type: array
+          description: "만료 알림 수단 (복수 설정) [EMAIL, SMS]^|[EMAIL, SMS]"
+          items:
+            oneOf:
+            - type: object
+            - type: boolean
+            - type: string
+            - type: number
+        memberId:
+          type: string
+          description: 회원 아이디(회원 조회용) (nullable)^|test
+          nullable: true
+    inquiries-types2011314845:
+      type: array
+      items:
+        required:
+        - inquiryTypeDescription
+        - inquiryTypeName
+        - inquiryTypeNo
+        type: object
+        properties:
+          inquiryTypeDescription:
+            type: string
+            description: 1:1문의 유형 설명^|일대일 문의 유형 설명
+          inquiryTypeNo:
+            type: number
+            description: 1:1문의 유형 번호^|2
+          inquiryTypeName:
+            type: string
+            description: 1:1문의 유형 제목^|일대일 문의 유형 제목

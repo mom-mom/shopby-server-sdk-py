@@ -1,11 +1,12 @@
 """GET /orders (주문 목록 조회) 응답 모델"""
 
-from typing import Any
+from typing import Any, Literal
 
 from pydantic import Field
 
 from shopby_sdk.base.dto import BaseDto
 from shopby_sdk.base.kst import KstDatetime
+from shopby_sdk.base.open_enum import UnknownEnumValue
 from shopby_sdk.clients.order.models.base import (
     BankInfo,
     DeliveryCompanyType,
@@ -118,6 +119,7 @@ class OrderProduct(BaseDto):
     first_product_coupon_discount_amt: float | None = Field(None, description="처음 쿠폰할인금액")
     last_product_coupon_discount_amt: float | None = Field(None, description="최종 쿠폰할인금액")
     product_coupon_issue_no: int | None = Field(None, description="상품 쿠폰 발행 번호")
+    product_coupon_no: int | None = Field(None, description="상품 쿠폰 번호")
     tax_type: str | None = Field(None, description="과세유형")
     order_product_options: list[OrderProductOption] = Field(default_factory=list, description="주문옵션")
 
@@ -149,6 +151,10 @@ class DeliveryGroup(BaseDto):
     country_cd: str | None = Field(None, description="국가코드")
     delivery_memo: str | None = Field(None, description="배송메모")
     customs_id_number: str | None = Field(None, description="개인고유통관부호")
+    customs_id_number_certification_no: str | None = Field(
+        None, description="구매자 일회용 인증번호(해외배송 개인통관 인증용, 평문)"
+    )
+    request_shipping_date: str | None = Field(None, description="배송희망일(출고희망일, YYYY-MM-DD, 미지정 시 null)")
     delivery_yn: str | None = Field(None, description="배송 여부")
     combine_delivery_yn: str | None = Field(None, description="합배송 여부")
     divide_delivery_yn: str | None = Field(None, description="분할배송 여부")
@@ -161,6 +167,17 @@ class DeliveryGroup(BaseDto):
     order_products: list[OrderProduct] = Field(default_factory=list, description="주문 상품")
 
 
+class RecurringPaymentDelivery(BaseDto):
+    """정기결제 배송 주기 (orderSheetInfo.payProducts[].recurringPaymentDelivery)"""
+
+    cycle_type: str | None = Field(None, description="배송주기 유형 (MONTH|WEEK)")
+    cycle: int | None = Field(None, description="배송주기")
+    date: int | None = Field(None, description="배송일")
+    day_of_week: (
+        Literal["MONDAY", "TUESDAY", "WEDNESDAY", "THURSDAY", "FRIDAY", "SATURDAY", "SUNDAY"] | UnknownEnumValue | None
+    ) = Field(None, description="배송요일")
+
+
 class PayProduct(BaseDto):
     """주문서 결제 상품 (orderSheetInfo.payProducts[])"""
 
@@ -171,7 +188,9 @@ class PayProduct(BaseDto):
         default_factory=list, description="옵션 입력값 (운영데이터 전부 빈 배열 → 추론 불가)"
     )
     base_mall_product_no: int | None = Field(None, description="기준 상품번호")
-    recurring_payment_delivery: bool | None = Field(None, description="정기결제 배송여부")
+    recurring_payment_delivery: RecurringPaymentDelivery | None = Field(
+        None, description="정기결제 배송 주기 (스펙상 객체 — 기존 bool 선언은 객체 응답에서 검증 실패)"
+    )
     recurring_payment_last_round: int | None = Field(None, description="정기결제 종료회차")
     recurring_payment_no: int | None = Field(None, description="정기결제 번호")
     rental_infos: list[dict[str, Any]] = Field(
@@ -216,6 +235,7 @@ class OrderSheetInfo(BaseDto):
     order_sheet_id: str | None = Field(None, description="주문서 ID")
     pay_products: list[PayProduct] = Field(default_factory=list, description="결제 상품")
     apply_coupon: ApplyCoupon | None = Field(None, description="적용 쿠폰")
+    cart_nos: list[int] | None = Field(None, description="예약 시 전달받은 삭제 대상 장바구니 번호")
 
 
 class Order(BaseDto):
@@ -262,6 +282,7 @@ class Order(BaseDto):
     last_cart_coupon_discount_amt: float | None = Field(None, description="최종 장바구니쿠폰 할인금액")
     last_total_discount_amt: float | None = Field(None, description="최종 총 할인금액")
     cart_coupon_issue_no: int | None = Field(None, description="장바구니쿠폰 발급번호")
+    cart_coupon_no: int | None = Field(None, description="주문(장바구니) 쿠폰 번호")
     cash_receipt_issue_no: str | None = Field(None, description="현금영수증 발급번호")
     cash_receipt_issue_ymdt: str | None = Field(None, description="현금영수증 발급일시")
     cash_receipt_status: str | None = Field(None, description="현금영수증 상태")

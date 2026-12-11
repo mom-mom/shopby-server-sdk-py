@@ -6,6 +6,9 @@ from pydantic import Field
 
 from shopby_sdk.base.dto import BaseDto
 from shopby_sdk.base.kst import KstDatetime
+from shopby_sdk.base.open_enum import UnknownEnumValue
+
+from .endpoints import DiscountUnitType
 
 
 class DisplayPeriod(BaseDto):
@@ -18,7 +21,8 @@ class DisplayPeriod(BaseDto):
 class StickerInfo(BaseDto):
     """스티커 정보"""
 
-    type: Literal["TEXT", "IMAGE"] = Field(..., description="스티커 타입")
+    sticker_no: int | None = Field(None, description="스티커 번호")
+    type: Literal["TEXT", "IMAGE"] | UnknownEnumValue = Field(..., description="스티커 타입")
     label: str = Field(..., description="스티커 라벨")
     name: str = Field(..., description="스티커 이름")
     display_period: DisplayPeriod | None = Field(None, description="스티커 기간 노출 정보")
@@ -53,7 +57,7 @@ class CertificationData(BaseDto):
 class CertificationInfo(BaseDto):
     """인증정보"""
 
-    type: Literal["TARGET", "NOT_TARGET", "DETAIL_PAGE"] = Field(..., description="인증정보타입")
+    type: Literal["TARGET", "NOT_TARGET", "DETAIL_PAGE"] | UnknownEnumValue = Field(..., description="인증정보타입")
     data: list[CertificationData] = Field(default_factory=list, description="인증정보")
 
 
@@ -101,8 +105,8 @@ class ProductSearchItem(BaseDto):
     product_name: str = Field(..., description="상품명")
     product_name_en: str = Field(..., description="영문 상품명")
     product_type: str | None = Field(None, description="상품타입")
-    product_class_type: Literal["DEFAULT", "EVENT", "OFFLINE", "RENTAL"] = Field(..., description="상품유형")
-    mapping_type: Literal["SINGLE", "MAPPING"] = Field(..., description="상품등록유형")
+    product_class_type: Literal["DEFAULT", "EVENT", "OFFLINE", "RENTAL"] | UnknownEnumValue = Field(..., description="상품유형")
+    mapping_type: Literal["SINGLE", "MAPPING"] | UnknownEnumValue = Field(..., description="상품등록유형")
 
     # 파트너 및 홍보
     partner_name: str = Field(..., description="파트너명")
@@ -111,9 +115,9 @@ class ProductSearchItem(BaseDto):
     # 가격 정보
     sale_price: float = Field(..., description="상품판매가")
     immediate_discount_amt: float = Field(..., description="즉시할인가")
-    immediate_discount_unit_type: Literal["WON", "RATE"] = Field(..., description="즉시할인 타입")
+    immediate_discount_unit_type: Literal["WON", "RATE"] | UnknownEnumValue = Field(..., description="즉시할인 타입")
     addition_discount_amt: float = Field(..., description="추가상품할인가")
-    addition_discount_unit_type: Literal["WON", "RATE"] = Field(..., description="추가상품할인 타입")
+    addition_discount_unit_type: Literal["WON", "RATE"] | UnknownEnumValue = Field(..., description="추가상품할인 타입")
     discounted_price: float = Field(..., description="할인 적용된 상품판매가")
     min_sale_price: float = Field(..., description="추가할인 최소 기준금액")
     max_sale_price: float = Field(..., description="추가할인 최대 기준금액")
@@ -126,8 +130,8 @@ class ProductSearchItem(BaseDto):
     total_review_count: int = Field(..., description="총 리뷰 수")
 
     # 배송 정보
-    delivery_condition_type: Literal["FREE", "CONDITIONAL", "FIXED_FEE"] | None = Field(None, description="배송비 타입")
-    shipping_area: Literal["PARTNER_SHIPPING_AREA", "MALL_SHIPPING_AREA"] = Field(..., description="배송 구분")
+    delivery_condition_type: Literal["FREE", "CONDITIONAL", "FIXED_FEE"] | UnknownEnumValue | None = Field(None, description="배송비 타입")
+    shipping_area: Literal["PARTNER_SHIPPING_AREA", "MALL_SHIPPING_AREA"] | UnknownEnumValue = Field(..., description="배송 구분")
 
     # 판매 및 재고
     sale_cnt: int = Field(..., description="판매 수량")
@@ -139,7 +143,7 @@ class ProductSearchItem(BaseDto):
     brand_name: str | None = Field(None, description="브랜드 명")
     brand_name_ko: str | None = Field(None, description="브랜드 한글명")
     brand_name_en: str | None = Field(None, description="브랜드 영문 명")
-    brand_name_type: Literal["NAME_KO", "NAME_EN", "NONE"] | None = Field(None, description="브랜드명 타입")
+    brand_name_type: Literal["NAME_KO", "NAME_EN", "NONE"] | UnknownEnumValue | None = Field(None, description="브랜드명 타입")
 
     # 스티커
     sticker_infos: list[StickerInfo] = Field(default_factory=list, description="스티커 정보")
@@ -147,10 +151,10 @@ class ProductSearchItem(BaseDto):
 
     # 성인 상품 및 판매 기간
     adult: bool = Field(..., description="성인 상품 여부")
-    product_sale_period_type: Literal["REGULAR", "PERIOD"] = Field(..., description="상품의 상품 노출 타입")
+    product_sale_period_type: Literal["REGULAR", "PERIOD"] | UnknownEnumValue = Field(..., description="상품의 상품 노출 타입")
     sale_start_ymdt: KstDatetime = Field(..., description="판매시작일시")
     sale_end_ymdt: KstDatetime = Field(..., description="판매종료일시")
-    sale_status_type: Literal["READY", "ONSALE", "FINISHED", "STOP", "PROHIBITION"] = Field(..., description="판매상태")
+    sale_status_type: Literal["READY", "ONSALE", "FINISHED", "STOP", "PROHIBITION"] | UnknownEnumValue = Field(..., description="판매상태")
 
     # 예약 판매
     reservation_data: ReservationData | None = Field(None, description="예약판매정보")
@@ -165,10 +169,18 @@ class ProductSearchItem(BaseDto):
         ..., description="해당 상품의 옵션을 여러개 구매할 경우 받을 수 있는 최대한의 쿠폰할인 금액"
     )
     coupon_discount_amt: float = Field(..., description="최대 쿠폰 적용 가격")
+    max_coupon_no: int | None = Field(None, description="최대 쿠폰 할인 금액(maxCouponAmt)에 해당하는 쿠폰번호 (없으면 null)")
+    discount_coupon_no: int | None = Field(None, description="쿠폰 할인 금액(couponDiscountAmt)에 해당하는 쿠폰번호 (없으면 null)")
+    coupon_discount_rate: float | None = Field(
+        None, description="쿠폰 할인율(%) — couponDiscountAmt 에 해당하는 쿠폰이 정률일 때만 값이 있다"
+    )
+    coupon_discount_unit_type: DiscountUnitType | None = Field(None, description="쿠폰 할인 타입 (WON: 정액, RATE: 정률)")
     enable_coupons: bool | None = Field(None, description="사용가능쿠폰 존재 여부")
 
     # 등록일 및 기타
     register_ymdt: KstDatetime = Field(..., description="상품 등록일")
+    update_ymdt: KstDatetime | None = Field(None, description="상품 수정일")
+    apply_status_type: str | None = Field(None, description="승인상태")
     contents_if_pausing: str | None = Field(None, description="가격대체문구")
 
     # 카테고리

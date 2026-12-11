@@ -8,10 +8,11 @@
 from typing import Literal
 
 from shopby_sdk.base.dto import BaseDto
+from shopby_sdk.base.open_enum import UnknownEnumValue
 
 GroupMgmtOptionType = Literal[
     "STANDARD", "COMBINATION", "DEFAULT", "MAPPING", "REQUIRED"
-]
+] | UnknownEnumValue
 
 
 class GroupManagementCodeRequest(BaseDto):

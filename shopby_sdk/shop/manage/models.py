@@ -13,6 +13,7 @@ from pydantic import Field
 
 from shopby_sdk.base.dto import BaseDto
 from shopby_sdk.base.kst import KstDate, KstDatetime
+from shopby_sdk.base.open_enum import UnknownEnumValue
 
 # =====================================================================
 # Address (주소)
@@ -485,7 +486,7 @@ TermsType = Literal[
     "PI_GIFT_ACCEPT_COLLECTION_AND_USE",
     "MARKETING_RECEIVE",
     "MARKETING_INFO_USAGE",
-]
+] | UnknownEnumValue
 """몰 약관 타입."""
 
 CustomTermsCategoryType = Literal["MEMBER", "ORDER"]

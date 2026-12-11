@@ -10,23 +10,24 @@ from pydantic import Field
 
 from shopby_sdk.base.dto import BaseDto
 from shopby_sdk.base.kst import KstDatetime
+from shopby_sdk.base.open_enum import UnknownEnumValue
 
 # ------------------------------------
 #  Literal 타입 별칭 (Enum)
 # ------------------------------------
-CouponType = Literal["PRODUCT", "CART", "CART_DELIVERY", "GIFT"]
+CouponType = Literal["PRODUCT", "CART", "CART_DELIVERY", "GIFT"] | UnknownEnumValue
 """쿠폰 종류 (PRODUCT: 상품적용, CART: 주문적용, CART_DELIVERY: 장바구니 배송비, GIFT: 기프트)"""
 
-CouponSubType = Literal["CART", "DELIVERY_DEFAULT", "DELIVERY_ALL", "NONE"]
+CouponSubType = Literal["CART", "DELIVERY_DEFAULT", "DELIVERY_ALL", "NONE"] | UnknownEnumValue
 """쿠폰 하위 타입"""
 
-CouponTargetType = Literal["ALL_PRODUCT", "PRODUCT", "BRAND", "CATEGORY", "PARTNER"]
+CouponTargetType = Literal["ALL_PRODUCT", "PRODUCT", "BRAND", "CATEGORY", "PARTNER"] | UnknownEnumValue
 """쿠폰 대상 타입"""
 
-PlatformType = Literal["PC", "MOBILE_WEB", "MOBILE_APP"]
+PlatformType = Literal["PC", "MOBILE_WEB", "MOBILE_APP"] | UnknownEnumValue
 """쿠폰 발급/사용 플랫폼 타입"""
 
-IssueLimitType = Literal["PRODUCT_DETAIL"]
+IssueLimitType = Literal["PRODUCT_DETAIL"] | UnknownEnumValue
 """발급위치 제한 타입 (PRODUCT_DETAIL: 상품상세 미노출)"""
 
 PayType = Literal[
@@ -70,8 +71,10 @@ PayType = Literal[
     "PAY_PAY",
     "E_CONTEXT",
     "HAPPY_VOUCHER",
+    "ROCKET_PAY",
+    "EXTERNAL_ORDER",
     "ETC",
-]
+] | UnknownEnumValue
 """쿠폰 사용가능 결제수단 타입"""
 
 

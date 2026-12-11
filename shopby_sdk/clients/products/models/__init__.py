@@ -44,6 +44,8 @@ from .detail_v1 import (
 from .detail_v3 import (
     CertificationDataItem,
     DutyContent,
+    ExtraProductItem,
+    ExtraProductPurchaseType,
     MallProductImage,
     OptionImage,
     OptionMapping,
@@ -300,6 +302,8 @@ __all__ = [
     "OptionImage",
     "OptionMapping",
     "ProductDetailV3Response",
+    "ExtraProductItem",
+    "ExtraProductPurchaseType",
     "ProductOption",
     # List Search
     "AdditionalDiscount",

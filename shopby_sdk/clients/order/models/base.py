@@ -5,6 +5,7 @@ from typing import Literal
 from pydantic import Field
 
 from shopby_sdk.base.dto import BaseDto
+from shopby_sdk.base.open_enum import UnknownEnumValue
 
 
 # ============================================
@@ -44,7 +45,7 @@ SearchDateType = Literal[
 SearchType = Literal["ALL", "ORDER_NO", "MALL_PRODUCT_NO"]
 """검색 유형"""
 
-ShippingAreaType = Literal["PARTNER_SHIPPING_AREA", "MALL_SHIPPING_AREA"]
+ShippingAreaType = Literal["PARTNER_SHIPPING_AREA", "MALL_SHIPPING_AREA"] | UnknownEnumValue
 """배송구분"""
 
 PayType = Literal[
@@ -75,6 +76,7 @@ PayType = Literal[
     "SK_PAY",
     "APPLE_PAY",
     "LPAY",
+    "ROCKET_PAY",
     "ESCROW_REALTIME_ACCOUNT_TRANSFER",
     "ESCROW_VIRTUAL_ACCOUNT",
     "RENTAL",
@@ -90,8 +92,9 @@ PayType = Literal[
     "PAY_PAY",
     "E_CONTEXT",
     "HAPPY_VOUCHER",
+    "EXTERNAL_ORDER",
     "ETC",
-]
+] | UnknownEnumValue
 """결제수단"""
 
 DeliveryCompanyType = Literal[
@@ -148,7 +151,7 @@ DeliveryCompanyType = Literal[
     "EXMATE",
     "WINION_LOGIS",
     "ETC",
-]
+] | UnknownEnumValue
 """택배사 타입"""
 
 OrderStatusType = Literal[
@@ -168,10 +171,10 @@ OrderStatusType = Literal[
     "DELETE",
     "EXCHANGE_WAIT",
     "REFUND_DONE",
-]
+] | UnknownEnumValue
 """주문 옵션 상태"""
 
-PlatformType = Literal["PC", "MOBILE_WEB", "MOBILE_APP"]
+PlatformType = Literal["PC", "MOBILE_WEB", "MOBILE_APP"] | UnknownEnumValue
 """플랫폼 타입"""
 
 ClaimStatusType = Literal[
@@ -199,11 +202,15 @@ ClaimStatusType = Literal[
     "EXCHANGE_PROC_WAITING_REFUND",
     "EXCHANGE_DONE_PAY_DONE",
     "EXCHANGE_DONE_REFUND_DONE",
-]
+] | UnknownEnumValue
 """클레임 상태"""
 
-ClaimType = Literal["CANCEL", "RETURN", "EXCHANGE"]
+ClaimType = Literal["CANCEL", "RETURN", "EXCHANGE"] | UnknownEnumValue
 """클레임 타입"""
+
+CouponSubType = Literal["CART", "DELIVERY_DEFAULT", "DELIVERY_ALL", "NONE"] | UnknownEnumValue
+"""주문쿠폰 종류 (CART: 장바구니 쿠폰, DELIVERY_DEFAULT: 기본 배송비 할인 쿠폰,
+DELIVERY_ALL: 전체(기본+지역별) 배송비 할인 쿠폰, NONE: 쿠폰 미사용 또는 장바구니 쿠폰 외)"""
 
 
 # ============================================
@@ -278,6 +285,18 @@ class MobileInfo(BaseDto):
     mobile_no: str | None = Field(None, description="휴대폰번호")
 
 
+class EasyPayInfo(BaseDto):
+    """간편결제 정보 (paymentInfo.easyPayInfo). KCP · TOSS_PAYMENTS 전용 필드가 대부분이다."""
+
+    easy_pay_point_amt: str | None = Field(None, description="간편결제 포인트/머니 결제금액(KCP 전용)")
+    easy_pay_point_approve_ymdt: str | None = Field(None, description="간편결제 포인트/머니 승인시간(KCP 전용)")
+    service_corp_id: str | None = Field(None, description="제휴간편결제 기관 코드(KCP 전용)")
+    pay_method: str | None = Field(None, description="제휴간편결제 결제수단 코드(KCP, TOSS_PAYMENTS 전용)")
+    cash_receipt_yn: str | None = Field(None, description="간편결제 포인트/머니 현금영수증 발급여부(KCP 전용)")
+    cash_receipt_no: str | None = Field(None, description="간편결제 포인트/머니 현금영수증 거래번호(KCP 전용)")
+    cash_receipt_amt: str | None = Field(None, description="간편결제 포인트/머니 현금영수증 발급 대상 금액(KCP 전용)")
+
+
 class PaymentInfo(BaseDto):
     """결제 정보 (공통)"""
 
@@ -299,6 +318,7 @@ class PaymentInfo(BaseDto):
     point_amt: float | None = Field(None, description="포인트 사용금액")
     tax_type: str | None = Field(None, description="과세유형")
     recurring_payment_date: str | None = Field(None, description="정기결제일")
+    easy_pay_info: EasyPayInfo | None = Field(None, description="간편결제 정보")
 
 
 class UserInput(BaseDto):

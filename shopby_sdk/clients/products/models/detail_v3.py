@@ -6,6 +6,7 @@ from pydantic import Field
 
 from shopby_sdk.base.dto import BaseDto
 from shopby_sdk.base.kst import KstDate, KstDatetime
+from shopby_sdk.base.open_enum import UnknownEnumValue
 
 from .base import (
     CartInfo,
@@ -92,7 +93,7 @@ class MallProductImage(BaseDto):
     display_order: int = Field(..., description="노출 순서")
     image_id: str | None = Field(None, description="사용하지 않음")
     mall_no: int | None = Field(None, description="이미지의 몰번호")
-    image_url_type: Literal["IMAGE_URL", "VIDEO_URL"] = Field(..., description="이미지 URL 타입")
+    image_url_type: Literal["IMAGE_URL", "VIDEO_URL"] | UnknownEnumValue = Field(..., description="이미지 URL 타입")
 
 
 class OptionImage(BaseDto):
@@ -223,6 +224,18 @@ class RelatedProductInfo(BaseDto):
         None, description="관련 상품 설정 (DISPLAY_CATEGORY: 전시 카테고리, SELECTED: 개별상품)"
     )
     products: list[RelatedProductItem] | None = Field(None, description="관련 상품")
+
+
+ExtraProductPurchaseType = Literal["SELECTIVE", "AT_LEAST_ONE", "INDIVIDUAL"] | UnknownEnumValue
+"""추가상품 구매조건 (SELECTIVE: 선택구매, AT_LEAST_ONE: 1개 이상 필수, INDIVIDUAL: 상품별 필수)"""
+
+
+class ExtraProductItem(BaseDto):
+    """추가상품 (extraProducts[])"""
+
+    extra_product_no: int | None = Field(None, description="추가상품 상품번호")
+    display_order: int | None = Field(None, description="추가상품 노출 순서")
+    required: bool | None = Field(None, description="추가상품별 필수 지정 여부")
 
 
 class ProductDetailV3Response(BaseDto):
@@ -422,3 +435,20 @@ class ProductDetailV3Response(BaseDto):
 
     # 총 무게
     total_weight: float = Field(..., description="총 무게")
+
+    # 제조사
+    manufacturer: str | None = Field(None, description="제조사명")
+
+    # 추가상품 구매조건 · 구매제한 (2026-11-17 추가)
+    extra_product_only: bool | None = Field(None, description="추가상품 전용 상품 여부")
+    extra_product_title: str | None = Field(None, description="추가상품 영역 제목")
+    extra_product_purchase_type: ExtraProductPurchaseType | None = Field(None, description="추가상품 구매조건")
+    extra_product_min_quantity: int | None = Field(None, description="본 상품 1개당 필수 추가상품 최소수량")
+    extra_product_max_quantity: int | None = Field(None, description="본 상품 1개당 추가상품 최대수량 (null: 제한없음)")
+    extra_products: list[ExtraProductItem] | None = Field(None, description="추가상품 목록 (추가상품 미설정 시 null)")
+
+    # 등록 · 수정 이력
+    register_admin_no: int | None = Field(None, description="등록자 번호")
+    register_ymdt: KstDatetime | None = Field(None, description="등록일")
+    update_admin_no: int | None = Field(None, description="수정자 번호")
+    update_ymdt: KstDatetime | None = Field(None, description="수정일")

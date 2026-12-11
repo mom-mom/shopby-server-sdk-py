@@ -6,6 +6,7 @@ from pydantic import Field
 
 from shopby_sdk.base.dto import BaseDto
 from shopby_sdk.base.kst import KstDatetime
+from shopby_sdk.base.open_enum import UnknownEnumValue
 
 # ------------------------------------
 #  Request Enum 타입 정의
@@ -29,14 +30,14 @@ MemberStatus = Literal[
     "DORMANT",
     "PAUSED",
     "PENDING",
-]
+] | UnknownEnumValue
 """회원 상태 (WAITING: 가입대기, ACTIVE: 가입완료, WITHDRAWN: 탈퇴, FREEZE/DORMANT: 휴면, PAUSED: 일시정지, PENDING: 승인대기)"""
 
 MemberType = Literal[
     "MALL",
     "SYNC_ID",
     "OPEN_ID",
-]
+] | UnknownEnumValue
 """회원 타입 (MALL: 일반회원, SYNC_ID: 연동형회원, OPEN_ID: 간편로그인회원)"""
 
 ProviderType = Literal[
@@ -52,7 +53,7 @@ ProviderType = Literal[
     "IAMSCHOOL",
     "UNIONE",
     "NCPSTORE",
-]
+] | UnknownEnumValue
 """SNS 프로바이더 타입"""
 
 
@@ -178,7 +179,7 @@ class Member(BaseDto):
     member_provider: str | None = Field(None, description="회원 OpenID")
     open_id_providers: list[OpenIdProvider] = Field(default_factory=list, description="연동된 오픈아이디 리스트")
     linked: bool = Field(..., description="회원 연동여부")
-    linked_yn: Literal["Y", "N"] = Field(..., description="회원 연동여부 (Y/N)")
+    linked_yn: Literal["Y", "N"] | UnknownEnumValue = Field(..., description="회원 연동여부 (Y/N)")
     link_ymdt: KstDatetime | None = Field(None, description="회원 연동일자")
 
     # 일시/로그인 정보
@@ -194,6 +195,7 @@ class Member(BaseDto):
 
     # 기타
     representative_member_no: int | None = Field(None, description="대표몰 회원번호")
+    ci: str | None = Field(None, description="CI (연계정보)")
 
 
 class MembersListResponse(BaseDto):
@@ -212,7 +214,7 @@ class MembersListResponse(BaseDto):
 #  추가 Enum 타입 정의
 # ====================================================================
 
-JoinConfigItemStatus = Literal["USED", "NOT_USED", "REQUIRED"]
+JoinConfigItemStatus = Literal["USED", "NOT_USED", "REQUIRED"] | UnknownEnumValue
 """회원가입 항목 설정 상태 (USED: 사용, NOT_USED: 미사용, REQUIRED: 필수)"""
 
 PendingProviderAction = Literal["ADD", "REMOVE"]

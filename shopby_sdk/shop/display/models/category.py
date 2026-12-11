@@ -7,6 +7,7 @@ from typing import Literal
 from pydantic import Field
 
 from shopby_sdk.base.dto import BaseDto
+from shopby_sdk.base.open_enum import UnknownEnumValue
 
 CategoryViewType = Literal["ALL", "MULTI_LEVEL", "FLAT"]
 
@@ -94,8 +95,8 @@ class SimpleCategory(BaseDto):
 class CategoryDisplaySetting(BaseDto):
     """카테고리 진열 설정 (schema: categories-categoryNo-display-setting)."""
 
-    display_type: Literal["AUTO", "MANUAL"] | str | None = None
-    pin_enabled: Literal["Y", "N"] | str | None = None
+    display_type: Literal["AUTO", "MANUAL"] | UnknownEnumValue | str | None = None
+    pin_enabled: Literal["Y", "N"] | UnknownEnumValue | str | None = None
 
 
 class CategoryNosByCodesRequest(BaseDto):

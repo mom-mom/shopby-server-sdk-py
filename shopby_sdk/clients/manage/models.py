@@ -9,6 +9,7 @@ from pydantic import Field
 
 from shopby_sdk.base.dto import BaseDto
 from shopby_sdk.base.kst import KstDatetime
+from shopby_sdk.base.open_enum import UnknownEnumValue
 
 
 # ------------------------------------
@@ -22,7 +23,7 @@ AccumulationStatus = Literal[
     "GIVE_BY_CANCELED",
     "SUBTRACTION",
     "SUBTRACTION_BY_CANCELED",
-]
+] | UnknownEnumValue
 """적립 상태 (GIVE: 지급, GIVE_BY_CANCELED: 차감롤백, SUBTRACTION: 차감, SUBTRACTION_BY_CANCELED: 지급롤백)"""
 
 AccumulationReserveReason = Literal[
@@ -51,7 +52,7 @@ AccumulationReserveReason = Literal[
     "SUB_MANUAL",
     "SUB_DELETE_ACCOUNT",
     "EXTERNAL_ACCUMULATION",
-]
+] | UnknownEnumValue
 """적립 사유 코드"""
 
 AssembleSearchType = Literal["ALL", "REASON", "REGISTER", "UPDATER", "REQUEST_NO"]
@@ -60,22 +61,22 @@ AssembleSearchType = Literal["ALL", "REASON", "REGISTER", "UPDATER", "REQUEST_NO
 AssemblePeriodType = Literal["REGISTER", "PAYMENT", "REQUEST", "UPDATE"]
 """적립금 변동 요청 검색 기간 유형 (REGISTER: 등록일시, PAYMENT: 지급일시, REQUEST: 예약일시, UPDATE: 최종수정일)"""
 
-RequestGroupType = Literal["ALL", "ADD", "SUB"]
+RequestGroupType = Literal["ALL", "ADD", "SUB"] | UnknownEnumValue
 """적립금 변동 요청 그룹 타입 (ALL: 전체, ADD: 지급, SUB: 차감)"""
 
-AssembleRequestType = Literal["DIRECT_ADD", "DIRECT_SUB", "RESERVE_ADD", "ORDER_RESERVE_ADD"]
+AssembleRequestType = Literal["DIRECT_ADD", "DIRECT_SUB", "RESERVE_ADD", "ORDER_RESERVE_ADD"] | UnknownEnumValue
 """적립금 변동 요청 타입 (DIRECT_ADD: 즉시지급, DIRECT_SUB: 즉시차감, RESERVE_ADD: 예약지급, ORDER_RESERVE_ADD: 주문예약지급)"""
 
-AssembleStatus = Literal["WAITING", "COMPLETED", "CANCELED", "PROCESSING"]
+AssembleStatus = Literal["WAITING", "COMPLETED", "CANCELED", "PROCESSING"] | UnknownEnumValue
 """지급 요청 상태 (WAITING: 지급대기, COMPLETED: 지급완료, CANCELED: 지급취소, PROCESSING: 지급처리중)"""
 
-ValidPeriodType = Literal["NONE", "PERIOD", "DATETIME", "NO_LIMIT"]
+ValidPeriodType = Literal["NONE", "PERIOD", "DATETIME", "NO_LIMIT"] | UnknownEnumValue
 """유효기간 설정 타입 (NONE: 별도 유효기간 지정, PERIOD: 기간지정, DATETIME: 만료일지정, NO_LIMIT: 제한없음)"""
 
-ExternalRequestType = Literal["ADD", "SUB", "SUB_ROLLBACK"]
+ExternalRequestType = Literal["ADD", "SUB", "SUB_ROLLBACK"] | UnknownEnumValue
 """외부적립금 요청 타입 (ADD, SUB, SUB_ROLLBACK)"""
 
-ExternalMappingKeyType = Literal["REVIEW", "ORDER", "ORDER_OPTION"]
+ExternalMappingKeyType = Literal["REVIEW", "ORDER", "ORDER_OPTION"] | UnknownEnumValue
 """외부적립금 매핑키 종류 (REVIEW, ORDER, ORDER_OPTION)"""
 
 InquirySearchType = Literal[
@@ -83,7 +84,7 @@ InquirySearchType = Literal[
 ]
 """1:1문의 검색 유형 (ALL: 전체, INQUIRY_NO: 문의번호, TITLE: 문의제목, CONTENT: 문의내용, ISSUER: 문의자, ASSIGNEE: 담당자명)"""
 
-InquiryStatus = Literal["ISSUED", "ASKED", "IN_PROGRESS", "ANSWERED"]
+InquiryStatus = Literal["ISSUED", "ASKED", "IN_PROGRESS", "ANSWERED"] | UnknownEnumValue
 """1:1문의 상태 (ISSUED/ASKED: 답변대기, IN_PROGRESS: 진행중, ANSWERED: 답변완료)"""
 
 InquirySearchDateType = Literal["REGISTER", "ANSWER"]
@@ -117,7 +118,7 @@ TermsType = Literal[
     "PI_GIFT_ACCEPT_COLLECTION_AND_USE",
     "MARKETING_RECEIVE",
     "MARKETING_INFO_USAGE",
-]
+] | UnknownEnumValue
 """약관 유형"""
 
 

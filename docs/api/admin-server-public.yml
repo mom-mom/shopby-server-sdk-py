@@ -6,7 +6,7 @@ info:
      기본 정보 관리(admin) 관련 server API입니다.
   version: "1.0"
 servers:
-- url: https://server-api.e-ncp.com
+- url: https://server-api.shopby.co.kr
 tags:
 - name: Partner
   description: 파트너
@@ -27,7 +27,7 @@ paths:
       - name: systemKey
         in: header
         description: "\n 시스템 키 (외부시스템 연동을 위한 server API 호출 키)\n - 발급경로: 워크스페이스> 셀러\
-          어드민> 신규 앱(App) 등록 시 수정페이지에서 확인가능 \n - 앱 기준으로 systemKey 발급됨\n"
+          어드민> 신규 앱(App) 등록 시 수정페이지에서 확인가능 \n - 앱 기준으로 systemKey 발급됨\n^|test-system-key"
         required: true
         schema:
           type: string
@@ -36,23 +36,23 @@ paths:
         in: header
         description: "\n \n 인증토큰 (Bearer 발급받은 엑세스 토큰)\n \n - 형식: Bearer {access_token}\
           \ (중간에 띄어쓰기 필수입니다.)\n\n - 발급경로: POST /auth/token 또는 POST /auth/token/long-lived\
-          \ 의 응답 값으로 내려온 access_token\n"
+          \ 의 응답 값으로 내려온 access_token\n^|Bearer ABCDERAdjflaskjdfosiaetlkfs"
         required: false
         schema:
           type: string
-        example: Bearer ABCDERAdjflaskjdfosiaetlkfs
       - name: mallKey
         in: header
         description: " 외부 API 연동키 (외부시스템연동 코드)\n \n ※ server API 호출하는 기존 방식으로, 향후\
           \ fade out될 수 있습니다.<br>\n\n Authorization을 입력을 통한 serverAPI 호출방식 권장드립니다\
-          .<br>\n\n (Authorization 입력했을 경우, mallKey는 null로 보내시길 바랍니다.)<br>\n\n "
+          .<br>\n\n (Authorization 입력했을 경우, mallKey는 null로 보내시길 바랍니다.)<br>\n\n ^|각\
+          \ 어드민에서 복사된 값"
         required: false
         schema:
           type: string
-        example: 각 어드민에서 복사된 값
+        example: QUZjUHlHV0JtdUFrSWVyUmhnRUFTcUt1SzR3ckFRSk0
       - name: Version
         in: header
-        description: API 버전
+        description: API 버전^|1.0
         required: true
         schema:
           type: string
@@ -63,7 +63,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/admins1091512367'
+                $ref: "#/components/schemas/admins-308708340"
               examples:
                 get-admins-authority:
                   value: |-
@@ -83,7 +83,7 @@ paths:
       - name: systemKey
         in: header
         description: "\n 시스템 키 (외부시스템 연동을 위한 server API 호출 키)\n - 발급경로: 워크스페이스> 셀러\
-          어드민> 신규 앱(App) 등록 시 수정페이지에서 확인가능 \n - 앱 기준으로 systemKey 발급됨\n"
+          어드민> 신규 앱(App) 등록 시 수정페이지에서 확인가능 \n - 앱 기준으로 systemKey 발급됨\n^|test-system-key"
         required: true
         schema:
           type: string
@@ -92,23 +92,23 @@ paths:
         in: header
         description: "\n \n 인증토큰 (Bearer 발급받은 엑세스 토큰)\n \n - 형식: Bearer {access_token}\
           \ (중간에 띄어쓰기 필수입니다.)\n\n - 발급경로: POST /auth/token 또는 POST /auth/token/long-lived\
-          \ 의 응답 값으로 내려온 access_token\n"
+          \ 의 응답 값으로 내려온 access_token\n^|Bearer ABCDERAdjflaskjdfosiaetlkfs"
         required: false
         schema:
           type: string
-        example: Bearer ABCDERAdjflaskjdfosiaetlkfs
       - name: mallKey
         in: header
         description: " 외부 API 연동키 (외부시스템연동 코드)\n \n ※ server API 호출하는 기존 방식으로, 향후\
           \ fade out될 수 있습니다.<br>\n\n Authorization을 입력을 통한 serverAPI 호출방식 권장드립니다\
-          .<br>\n\n (Authorization 입력했을 경우, mallKey는 null로 보내시길 바랍니다.)<br>\n\n "
+          .<br>\n\n (Authorization 입력했을 경우, mallKey는 null로 보내시길 바랍니다.)<br>\n\n ^|각\
+          \ 어드민에서 복사된 값"
         required: false
         schema:
           type: string
-        example: 각 어드민에서 복사된 값
+        example: QUZjUHlHV0JtdUFrSWVyUmhnRUFTcUt1SzR3ckFRSk0
       - name: Version
         in: header
-        description: API 버전
+        description: API 버전^|1.0
         required: true
         schema:
           type: string
@@ -119,7 +119,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/admins-merchandisers-1458267913'
+                $ref: "#/components/schemas/admins-merchandisers-2064554256"
               examples:
                 get-md-admins:
                   value: |-
@@ -162,15 +162,14 @@ paths:
       parameters:
       - name: adminNo
         in: path
-        description: 어드민 번호
+        description: 어드민 번호^|1
         required: true
         schema:
-          type: string
-        example: "1"
+          type: number
       - name: systemKey
         in: header
         description: "\n 시스템 키 (외부시스템 연동을 위한 server API 호출 키)\n - 발급경로: 워크스페이스> 셀러\
-          어드민> 신규 앱(App) 등록 시 수정페이지에서 확인가능 \n - 앱 기준으로 systemKey 발급됨\n"
+          어드민> 신규 앱(App) 등록 시 수정페이지에서 확인가능 \n - 앱 기준으로 systemKey 발급됨\n^|test-system-key"
         required: true
         schema:
           type: string
@@ -179,23 +178,23 @@ paths:
         in: header
         description: "\n \n 인증토큰 (Bearer 발급받은 엑세스 토큰)\n \n - 형식: Bearer {access_token}\
           \ (중간에 띄어쓰기 필수입니다.)\n\n - 발급경로: POST /auth/token 또는 POST /auth/token/long-lived\
-          \ 의 응답 값으로 내려온 access_token\n"
+          \ 의 응답 값으로 내려온 access_token\n^|Bearer ABCDERAdjflaskjdfosiaetlkfs"
         required: false
         schema:
           type: string
-        example: Bearer ABCDERAdjflaskjdfosiaetlkfs
       - name: mallKey
         in: header
         description: " 외부 API 연동키 (외부시스템연동 코드)\n \n ※ server API 호출하는 기존 방식으로, 향후\
           \ fade out될 수 있습니다.<br>\n\n Authorization을 입력을 통한 serverAPI 호출방식 권장드립니다\
-          .<br>\n\n (Authorization 입력했을 경우, mallKey는 null로 보내시길 바랍니다.)<br>\n\n "
+          .<br>\n\n (Authorization 입력했을 경우, mallKey는 null로 보내시길 바랍니다.)<br>\n\n ^|각\
+          \ 어드민에서 복사된 값"
         required: false
         schema:
           type: string
-        example: 각 어드민에서 복사된 값
+        example: QUZjUHlHV0JtdUFrSWVyUmhnRUFTcUt1SzR3ckFRSk0
       - name: Version
         in: header
-        description: API 버전
+        description: API 버전^|1.0
         required: true
         schema:
           type: string
@@ -206,7 +205,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/admins-adminNo933950945'
+                $ref: "#/components/schemas/admins-adminNo937821276"
               examples:
                 get-admins:
                   value: |-
@@ -241,15 +240,14 @@ paths:
       parameters:
       - name: deviceType
         in: query
-        description: 디바이스 타입. 없으면 전체검색 (PC / MOBILE)
+        description: 디바이스 타입. 없으면 전체검색 (PC / MOBILE)^|PC
         required: false
         schema:
           type: string
-        example: PC
       - name: systemKey
         in: header
         description: "\n 시스템 키 (외부시스템 연동을 위한 server API 호출 키)\n - 발급경로: 워크스페이스> 셀러\
-          어드민> 신규 앱(App) 등록 시 수정페이지에서 확인가능 \n - 앱 기준으로 systemKey 발급됨\n"
+          어드민> 신규 앱(App) 등록 시 수정페이지에서 확인가능 \n - 앱 기준으로 systemKey 발급됨\n^|test-system-key"
         required: true
         schema:
           type: string
@@ -258,23 +256,23 @@ paths:
         in: header
         description: "\n \n 인증토큰 (Bearer 발급받은 엑세스 토큰)\n \n - 형식: Bearer {access_token}\
           \ (중간에 띄어쓰기 필수입니다.)\n\n - 발급경로: POST /auth/token 또는 POST /auth/token/long-lived\
-          \ 의 응답 값으로 내려온 access_token\n"
+          \ 의 응답 값으로 내려온 access_token\n^|Bearer ABCDERAdjflaskjdfosiaetlkfs"
         required: false
         schema:
           type: string
-        example: Bearer ABCDERAdjflaskjdfosiaetlkfs
       - name: mallKey
         in: header
         description: " 외부 API 연동키 (외부시스템연동 코드)\n \n ※ server API 호출하는 기존 방식으로, 향후\
           \ fade out될 수 있습니다.<br>\n\n Authorization을 입력을 통한 serverAPI 호출방식 권장드립니다\
-          .<br>\n\n (Authorization 입력했을 경우, mallKey는 null로 보내시길 바랍니다.)<br>\n\n "
+          .<br>\n\n (Authorization 입력했을 경우, mallKey는 null로 보내시길 바랍니다.)<br>\n\n ^|각\
+          \ 어드민에서 복사된 값"
         required: false
         schema:
           type: string
-        example: 각 어드민에서 복사된 값
+        example: QUZjUHlHV0JtdUFrSWVyUmhnRUFTcUt1SzR3ckFRSk0
       - name: Version
         in: header
-        description: API 버전
+        description: API 버전^|1.0
         required: true
         schema:
           type: string
@@ -285,7 +283,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/configurations-admin-domains1790762806'
+                $ref: "#/components/schemas/configurations-admin-domains1755003981"
               examples:
                 get-mall-domains:
                   value: |-
@@ -308,29 +306,26 @@ paths:
       parameters:
       - name: page
         in: query
-        description: 페이지 번호
+        description: 페이지 번호^|1
         required: false
         schema:
           type: number
-        example: "1"
       - name: pageSize
         in: query
-        description: 페이지 사이즈
+        description: 페이지 사이즈^|10
         required: false
         schema:
           type: number
-        example: "10"
       - name: partnerNos
         in: query
-        description: "파트너 번호들(미입력 시, 전체 조회)"
+        description: "파트너 번호들(미입력 시, 전체 조회)^|[1, 2, 3]"
         required: false
         schema:
           type: string
-        example: "[1, 2, 3]"
       - name: systemKey
         in: header
         description: "\n 시스템 키 (외부시스템 연동을 위한 server API 호출 키)\n - 발급경로: 워크스페이스> 셀러\
-          어드민> 신규 앱(App) 등록 시 수정페이지에서 확인가능 \n - 앱 기준으로 systemKey 발급됨\n"
+          어드민> 신규 앱(App) 등록 시 수정페이지에서 확인가능 \n - 앱 기준으로 systemKey 발급됨\n^|test-system-key"
         required: true
         schema:
           type: string
@@ -339,23 +334,23 @@ paths:
         in: header
         description: "\n \n 인증토큰 (Bearer 발급받은 엑세스 토큰)\n \n - 형식: Bearer {access_token}\
           \ (중간에 띄어쓰기 필수입니다.)\n\n - 발급경로: POST /auth/token 또는 POST /auth/token/long-lived\
-          \ 의 응답 값으로 내려온 access_token\n"
+          \ 의 응답 값으로 내려온 access_token\n^|Bearer ABCDERAdjflaskjdfosiaetlkfs"
         required: false
         schema:
           type: string
-        example: Bearer ABCDERAdjflaskjdfosiaetlkfs
       - name: mallKey
         in: header
         description: " 외부 API 연동키 (외부시스템연동 코드)\n \n ※ server API 호출하는 기존 방식으로, 향후\
           \ fade out될 수 있습니다.<br>\n\n Authorization을 입력을 통한 serverAPI 호출방식 권장드립니다\
-          .<br>\n\n (Authorization 입력했을 경우, mallKey는 null로 보내시길 바랍니다.)<br>\n\n "
+          .<br>\n\n (Authorization 입력했을 경우, mallKey는 null로 보내시길 바랍니다.)<br>\n\n ^|각\
+          \ 어드민에서 복사된 값"
         required: false
         schema:
           type: string
-        example: 각 어드민에서 복사된 값
+        example: QUZjUHlHV0JtdUFrSWVyUmhnRUFTcUt1SzR3ckFRSk0
       - name: Version
         in: header
-        description: API 버전
+        description: API 버전^|1.0
         required: true
         schema:
           type: string
@@ -366,7 +361,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/contracts1337707563'
+                $ref: "#/components/schemas/contracts-646738507"
               examples:
                 get-contract-list:
                   value: |-
@@ -407,7 +402,7 @@ paths:
       - name: systemKey
         in: header
         description: "\n 시스템 키 (외부시스템 연동을 위한 server API 호출 키)\n - 발급경로: 워크스페이스> 셀러\
-          어드민> 신규 앱(App) 등록 시 수정페이지에서 확인가능 \n - 앱 기준으로 systemKey 발급됨\n"
+          어드민> 신규 앱(App) 등록 시 수정페이지에서 확인가능 \n - 앱 기준으로 systemKey 발급됨\n^|test-system-key"
         required: true
         schema:
           type: string
@@ -416,23 +411,23 @@ paths:
         in: header
         description: "\n \n 인증토큰 (Bearer 발급받은 엑세스 토큰)\n \n - 형식: Bearer {access_token}\
           \ (중간에 띄어쓰기 필수입니다.)\n\n - 발급경로: POST /auth/token 또는 POST /auth/token/long-lived\
-          \ 의 응답 값으로 내려온 access_token\n"
+          \ 의 응답 값으로 내려온 access_token\n^|Bearer ABCDERAdjflaskjdfosiaetlkfs"
         required: false
         schema:
           type: string
-        example: Bearer ABCDERAdjflaskjdfosiaetlkfs
       - name: mallKey
         in: header
         description: " 외부 API 연동키 (외부시스템연동 코드)\n \n ※ server API 호출하는 기존 방식으로, 향후\
           \ fade out될 수 있습니다.<br>\n\n Authorization을 입력을 통한 serverAPI 호출방식 권장드립니다\
-          .<br>\n\n (Authorization 입력했을 경우, mallKey는 null로 보내시길 바랍니다.)<br>\n\n "
+          .<br>\n\n (Authorization 입력했을 경우, mallKey는 null로 보내시길 바랍니다.)<br>\n\n ^|각\
+          \ 어드민에서 복사된 값"
         required: false
         schema:
           type: string
-        example: 각 어드민에서 복사된 값
+        example: QUZjUHlHV0JtdUFrSWVyUmhnRUFTcUt1SzR3ckFRSk0
       - name: Version
         in: header
-        description: API 버전
+        description: API 버전^|1.0
         required: true
         schema:
           type: string
@@ -441,7 +436,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/contracts-925074272'
+              $ref: "#/components/schemas/contracts1826775945"
             examples:
               put-contract-status:
                 value: |-
@@ -466,7 +461,7 @@ paths:
       - name: systemKey
         in: header
         description: "\n 시스템 키 (외부시스템 연동을 위한 server API 호출 키)\n - 발급경로: 워크스페이스> 셀러\
-          어드민> 신규 앱(App) 등록 시 수정페이지에서 확인가능 \n - 앱 기준으로 systemKey 발급됨\n"
+          어드민> 신규 앱(App) 등록 시 수정페이지에서 확인가능 \n - 앱 기준으로 systemKey 발급됨\n^|test-system-key"
         required: true
         schema:
           type: string
@@ -475,23 +470,23 @@ paths:
         in: header
         description: "\n \n 인증토큰 (Bearer 발급받은 엑세스 토큰)\n \n - 형식: Bearer {access_token}\
           \ (중간에 띄어쓰기 필수입니다.)\n\n - 발급경로: POST /auth/token 또는 POST /auth/token/long-lived\
-          \ 의 응답 값으로 내려온 access_token\n"
+          \ 의 응답 값으로 내려온 access_token\n^|Bearer ABCDERAdjflaskjdfosiaetlkfs"
         required: false
         schema:
           type: string
-        example: Bearer ABCDERAdjflaskjdfosiaetlkfs
       - name: mallKey
         in: header
         description: " 외부 API 연동키 (외부시스템연동 코드)\n \n ※ server API 호출하는 기존 방식으로, 향후\
           \ fade out될 수 있습니다.<br>\n\n Authorization을 입력을 통한 serverAPI 호출방식 권장드립니다\
-          .<br>\n\n (Authorization 입력했을 경우, mallKey는 null로 보내시길 바랍니다.)<br>\n\n "
+          .<br>\n\n (Authorization 입력했을 경우, mallKey는 null로 보내시길 바랍니다.)<br>\n\n ^|각\
+          \ 어드민에서 복사된 값"
         required: false
         schema:
           type: string
-        example: 각 어드민에서 복사된 값
+        example: QUZjUHlHV0JtdUFrSWVyUmhnRUFTcUt1SzR3ckFRSk0
       - name: Version
         in: header
-        description: API 버전
+        description: API 버전^|1.0
         required: true
         schema:
           type: string
@@ -500,7 +495,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/contracts-1430861437'
+              $ref: "#/components/schemas/contracts-216965276"
             examples:
               post-new-contract:
                 value: |-
@@ -520,7 +515,8 @@ paths:
                       "overseasSettlementDay" : 5,
                       "overseasSettlementHolidayType" : "YESTERDAY",
                       "overseasSettlementDayOfWeek" : "MONDAY"
-                    }
+                    },
+                    "operationGroupNo" : 1
                   }
       responses:
         "204":
@@ -546,7 +542,7 @@ paths:
       - name: systemKey
         in: header
         description: "\n 시스템 키 (외부시스템 연동을 위한 server API 호출 키)\n - 발급경로: 워크스페이스> 셀러\
-          어드민> 신규 앱(App) 등록 시 수정페이지에서 확인가능 \n - 앱 기준으로 systemKey 발급됨\n"
+          어드민> 신규 앱(App) 등록 시 수정페이지에서 확인가능 \n - 앱 기준으로 systemKey 발급됨\n^|test-system-key"
         required: true
         schema:
           type: string
@@ -555,23 +551,23 @@ paths:
         in: header
         description: "\n \n 인증토큰 (Bearer 발급받은 엑세스 토큰)\n \n - 형식: Bearer {access_token}\
           \ (중간에 띄어쓰기 필수입니다.)\n\n - 발급경로: POST /auth/token 또는 POST /auth/token/long-lived\
-          \ 의 응답 값으로 내려온 access_token\n"
+          \ 의 응답 값으로 내려온 access_token\n^|Bearer ABCDERAdjflaskjdfosiaetlkfs"
         required: false
         schema:
           type: string
-        example: Bearer ABCDERAdjflaskjdfosiaetlkfs
       - name: mallKey
         in: header
         description: " 외부 API 연동키 (외부시스템연동 코드)\n \n ※ server API 호출하는 기존 방식으로, 향후\
           \ fade out될 수 있습니다.<br>\n\n Authorization을 입력을 통한 serverAPI 호출방식 권장드립니다\
-          .<br>\n\n (Authorization 입력했을 경우, mallKey는 null로 보내시길 바랍니다.)<br>\n\n "
+          .<br>\n\n (Authorization 입력했을 경우, mallKey는 null로 보내시길 바랍니다.)<br>\n\n ^|각\
+          \ 어드민에서 복사된 값"
         required: false
         schema:
           type: string
-        example: 각 어드민에서 복사된 값
+        example: QUZjUHlHV0JtdUFrSWVyUmhnRUFTcUt1SzR3ckFRSk0
       - name: Version
         in: header
-        description: API 버전
+        description: API 버전^|1.0
         required: true
         schema:
           type: string
@@ -582,7 +578,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/contracts-partnerNo981751615'
+                $ref: "#/components/schemas/contracts-partnerNo1453283058"
               examples:
                 get-contract-info-detail:
                   value: |-
@@ -635,7 +631,7 @@ paths:
       - name: systemKey
         in: header
         description: "\n 시스템 키 (외부시스템 연동을 위한 server API 호출 키)\n - 발급경로: 워크스페이스> 셀러\
-          어드민> 신규 앱(App) 등록 시 수정페이지에서 확인가능 \n - 앱 기준으로 systemKey 발급됨\n"
+          어드민> 신규 앱(App) 등록 시 수정페이지에서 확인가능 \n - 앱 기준으로 systemKey 발급됨\n^|test-system-key"
         required: true
         schema:
           type: string
@@ -644,23 +640,23 @@ paths:
         in: header
         description: "\n \n 인증토큰 (Bearer 발급받은 엑세스 토큰)\n \n - 형식: Bearer {access_token}\
           \ (중간에 띄어쓰기 필수입니다.)\n\n - 발급경로: POST /auth/token 또는 POST /auth/token/long-lived\
-          \ 의 응답 값으로 내려온 access_token\n"
+          \ 의 응답 값으로 내려온 access_token\n^|Bearer ABCDERAdjflaskjdfosiaetlkfs"
         required: false
         schema:
           type: string
-        example: Bearer ABCDERAdjflaskjdfosiaetlkfs
       - name: mallKey
         in: header
         description: " 외부 API 연동키 (외부시스템연동 코드)\n \n ※ server API 호출하는 기존 방식으로, 향후\
           \ fade out될 수 있습니다.<br>\n\n Authorization을 입력을 통한 serverAPI 호출방식 권장드립니다\
-          .<br>\n\n (Authorization 입력했을 경우, mallKey는 null로 보내시길 바랍니다.)<br>\n\n "
+          .<br>\n\n (Authorization 입력했을 경우, mallKey는 null로 보내시길 바랍니다.)<br>\n\n ^|각\
+          \ 어드민에서 복사된 값"
         required: false
         schema:
           type: string
-        example: 각 어드민에서 복사된 값
+        example: QUZjUHlHV0JtdUFrSWVyUmhnRUFTcUt1SzR3ckFRSk0
       - name: Version
         in: header
-        description: API 버전
+        description: API 버전^|1.0
         required: true
         schema:
           type: string
@@ -669,7 +665,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/contracts-partnerNo1004672849'
+              $ref: "#/components/schemas/contracts-partnerNo-1667650392"
             examples:
               put-contract:
                 value: |-
@@ -706,7 +702,7 @@ paths:
       - name: systemKey
         in: header
         description: "\n 시스템 키 (외부시스템 연동을 위한 server API 호출 키)\n - 발급경로: 워크스페이스> 셀러\
-          어드민> 신규 앱(App) 등록 시 수정페이지에서 확인가능 \n - 앱 기준으로 systemKey 발급됨\n"
+          어드민> 신규 앱(App) 등록 시 수정페이지에서 확인가능 \n - 앱 기준으로 systemKey 발급됨\n^|test-system-key"
         required: true
         schema:
           type: string
@@ -715,23 +711,23 @@ paths:
         in: header
         description: "\n \n 인증토큰 (Bearer 발급받은 엑세스 토큰)\n \n - 형식: Bearer {access_token}\
           \ (중간에 띄어쓰기 필수입니다.)\n\n - 발급경로: POST /auth/token 또는 POST /auth/token/long-lived\
-          \ 의 응답 값으로 내려온 access_token\n"
+          \ 의 응답 값으로 내려온 access_token\n^|Bearer ABCDERAdjflaskjdfosiaetlkfs"
         required: false
         schema:
           type: string
-        example: Bearer ABCDERAdjflaskjdfosiaetlkfs
       - name: mallKey
         in: header
         description: " 외부 API 연동키 (외부시스템연동 코드)\n \n ※ server API 호출하는 기존 방식으로, 향후\
           \ fade out될 수 있습니다.<br>\n\n Authorization을 입력을 통한 serverAPI 호출방식 권장드립니다\
-          .<br>\n\n (Authorization 입력했을 경우, mallKey는 null로 보내시길 바랍니다.)<br>\n\n "
+          .<br>\n\n (Authorization 입력했을 경우, mallKey는 null로 보내시길 바랍니다.)<br>\n\n ^|각\
+          \ 어드민에서 복사된 값"
         required: false
         schema:
           type: string
-        example: 각 어드민에서 복사된 값
+        example: QUZjUHlHV0JtdUFrSWVyUmhnRUFTcUt1SzR3ckFRSk0
       - name: Version
         in: header
-        description: API 버전
+        description: API 버전^|1.0
         required: true
         schema:
           type: string
@@ -742,7 +738,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/currencies495944049'
+                $ref: "#/components/schemas/currencies-195230177"
               examples:
                 get-currencies:
                   value: |-
@@ -762,15 +758,14 @@ paths:
       parameters:
       - name: currencyCode
         in: path
-        description: "통화 - CNY, USD, JPY, KRW"
+        description: "통화 - CNY, USD, JPY, KRW^|usd"
         required: true
         schema:
           type: string
-        example: usd
       - name: systemKey
         in: header
         description: "\n 시스템 키 (외부시스템 연동을 위한 server API 호출 키)\n - 발급경로: 워크스페이스> 셀러\
-          어드민> 신규 앱(App) 등록 시 수정페이지에서 확인가능 \n - 앱 기준으로 systemKey 발급됨\n"
+          어드민> 신규 앱(App) 등록 시 수정페이지에서 확인가능 \n - 앱 기준으로 systemKey 발급됨\n^|test-system-key"
         required: true
         schema:
           type: string
@@ -779,23 +774,23 @@ paths:
         in: header
         description: "\n \n 인증토큰 (Bearer 발급받은 엑세스 토큰)\n \n - 형식: Bearer {access_token}\
           \ (중간에 띄어쓰기 필수입니다.)\n\n - 발급경로: POST /auth/token 또는 POST /auth/token/long-lived\
-          \ 의 응답 값으로 내려온 access_token\n"
+          \ 의 응답 값으로 내려온 access_token\n^|Bearer ABCDERAdjflaskjdfosiaetlkfs"
         required: false
         schema:
           type: string
-        example: Bearer ABCDERAdjflaskjdfosiaetlkfs
       - name: mallKey
         in: header
         description: " 외부 API 연동키 (외부시스템연동 코드)\n \n ※ server API 호출하는 기존 방식으로, 향후\
           \ fade out될 수 있습니다.<br>\n\n Authorization을 입력을 통한 serverAPI 호출방식 권장드립니다\
-          .<br>\n\n (Authorization 입력했을 경우, mallKey는 null로 보내시길 바랍니다.)<br>\n\n "
+          .<br>\n\n (Authorization 입력했을 경우, mallKey는 null로 보내시길 바랍니다.)<br>\n\n ^|각\
+          \ 어드민에서 복사된 값"
         required: false
         schema:
           type: string
-        example: 각 어드민에서 복사된 값
+        example: QUZjUHlHV0JtdUFrSWVyUmhnRUFTcUt1SzR3ckFRSk0
       - name: Version
         in: header
-        description: API 버전
+        description: API 버전^|1.0
         required: true
         schema:
           type: string
@@ -804,7 +799,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/currencies-currencyCode-1479264625'
+              $ref: "#/components/schemas/currencies-currencyCode876039001"
             examples:
               update-currencies:
                 value: |-
@@ -826,7 +821,7 @@ paths:
       - name: systemKey
         in: header
         description: "\n 시스템 키 (외부시스템 연동을 위한 server API 호출 키)\n - 발급경로: 워크스페이스> 셀러\
-          어드민> 신규 앱(App) 등록 시 수정페이지에서 확인가능 \n - 앱 기준으로 systemKey 발급됨\n"
+          어드민> 신규 앱(App) 등록 시 수정페이지에서 확인가능 \n - 앱 기준으로 systemKey 발급됨\n^|test-system-key"
         required: true
         schema:
           type: string
@@ -835,23 +830,23 @@ paths:
         in: header
         description: "\n \n 인증토큰 (Bearer 발급받은 엑세스 토큰)\n \n - 형식: Bearer {access_token}\
           \ (중간에 띄어쓰기 필수입니다.)\n\n - 발급경로: POST /auth/token 또는 POST /auth/token/long-lived\
-          \ 의 응답 값으로 내려온 access_token\n"
+          \ 의 응답 값으로 내려온 access_token\n^|Bearer ABCDERAdjflaskjdfosiaetlkfs"
         required: false
         schema:
           type: string
-        example: Bearer ABCDERAdjflaskjdfosiaetlkfs
       - name: mallKey
         in: header
         description: " 외부 API 연동키 (외부시스템연동 코드)\n \n ※ server API 호출하는 기존 방식으로, 향후\
           \ fade out될 수 있습니다.<br>\n\n Authorization을 입력을 통한 serverAPI 호출방식 권장드립니다\
-          .<br>\n\n (Authorization 입력했을 경우, mallKey는 null로 보내시길 바랍니다.)<br>\n\n "
+          .<br>\n\n (Authorization 입력했을 경우, mallKey는 null로 보내시길 바랍니다.)<br>\n\n ^|각\
+          \ 어드민에서 복사된 값"
         required: false
         schema:
           type: string
-        example: 각 어드민에서 복사된 값
+        example: QUZjUHlHV0JtdUFrSWVyUmhnRUFTcUt1SzR3ckFRSk0
       - name: Version
         in: header
-        description: API 버전
+        description: API 버전^|1.0
         required: true
         schema:
           type: string
@@ -862,7 +857,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/malls-1901494364'
+                $ref: "#/components/schemas/malls210730884"
               examples:
                 get-mall-detail:
                   value: |-
@@ -892,7 +887,7 @@ paths:
       - name: systemKey
         in: header
         description: "\n 시스템 키 (외부시스템 연동을 위한 server API 호출 키)\n - 발급경로: 워크스페이스> 셀러\
-          어드민> 신규 앱(App) 등록 시 수정페이지에서 확인가능 \n - 앱 기준으로 systemKey 발급됨\n"
+          어드민> 신규 앱(App) 등록 시 수정페이지에서 확인가능 \n - 앱 기준으로 systemKey 발급됨\n^|test-system-key"
         required: true
         schema:
           type: string
@@ -901,23 +896,23 @@ paths:
         in: header
         description: "\n \n 인증토큰 (Bearer 발급받은 엑세스 토큰)\n \n - 형식: Bearer {access_token}\
           \ (중간에 띄어쓰기 필수입니다.)\n\n - 발급경로: POST /auth/token 또는 POST /auth/token/long-lived\
-          \ 의 응답 값으로 내려온 access_token\n"
+          \ 의 응답 값으로 내려온 access_token\n^|Bearer ABCDERAdjflaskjdfosiaetlkfs"
         required: false
         schema:
           type: string
-        example: Bearer ABCDERAdjflaskjdfosiaetlkfs
       - name: mallKey
         in: header
         description: " 외부 API 연동키 (외부시스템연동 코드)\n \n ※ server API 호출하는 기존 방식으로, 향후\
           \ fade out될 수 있습니다.<br>\n\n Authorization을 입력을 통한 serverAPI 호출방식 권장드립니다\
-          .<br>\n\n (Authorization 입력했을 경우, mallKey는 null로 보내시길 바랍니다.)<br>\n\n "
+          .<br>\n\n (Authorization 입력했을 경우, mallKey는 null로 보내시길 바랍니다.)<br>\n\n ^|각\
+          \ 어드민에서 복사된 값"
         required: false
         schema:
           type: string
-        example: 각 어드민에서 복사된 값
+        example: QUZjUHlHV0JtdUFrSWVyUmhnRUFTcUt1SzR3ckFRSk0
       - name: Version
         in: header
-        description: API 버전
+        description: API 버전^|1.0
         required: true
         schema:
           type: string
@@ -928,7 +923,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/malls-shopby-partner1061824175'
+                $ref: "#/components/schemas/malls-shopby-partner1477777768"
               examples:
                 get-shopby-partner:
                   value: |-
@@ -936,6 +931,111 @@ paths:
                       "partnerNo" : 101,
                       "partnerName" : "쇼핑몰 자체 상품"
                     }
+  /malls/configurations/sitemap:
+    put:
+      tags:
+      - Mall
+      summary: sitemap 업로드
+      description: |-
+        ### 상점이 만든 sitemap 원본 XML 을 올려 이 몰의 sitemap 을 전량 교체합니다.
+
+        - 요청 바디는 `sitemaps.org` 0.9 스키마를 따르는 **원본 XML** 입니다. URL 단위 추가·삭제는 제공하지 않으며, 보낸 XML 이 곧 이 몰의 sitemap 전체가 됩니다.
+        - 갱신 대상 몰은 호출자 인증 정보(systemKey/Authorization/mallKey)로만 정해집니다. 경로·바디에 mallNo 를 넣을 자리가 없습니다.
+        - 성공 시 **204 No Content** 이며 응답 본문이 없습니다.
+
+        #### 사용 전 확인
+        - **직접 업로드(`ADMIN_UPLOADED`) 몰만 사용할 수 있습니다.** 어드민 > SEO 설정의 sitemap 이 "직접 업로드"인 몰만 허용되고, 그 외에는 `SM0002` 로 거부됩니다. 직접 업로드가 아닌 몰은 일 배치가 sitemap 을 다시 만들어 덮어쓰기 때문에 받아주더라도 조용히 무효화됩니다.
+        - **허용 호스트는 몰 PC URL 하나입니다.** 모든 `<loc>` 의 호스트가 몰 PC URL 의 호스트와 같아야 하며, 스킴은 `http`·`https` 만 허용합니다. 하나라도 어긋나면 일부만 걸러내지 않고 **전량 거부**(`SM0003`)합니다. 모바일 전용 도메인이나 커스텀 도메인을 섞어 쓰는 몰은 이 API 를 사용할 수 없습니다.
+        - **어드민에서 sitemap 을 한 번은 저장해 둬야 합니다.** 어드민 > SEO 설정에 sitemap 설정이 만들어진 적 없는 몰은 `SM0006` 로 거부됩니다. 반영 시각·반영자를 남길 자리가 없어 기록이 조용히 사라지기 때문입니다.
+        - **어드민에서 SEO 설정을 저장하면 이 API 로 반영한 내용이 초기화됩니다.** 어드민 저장은 어드민에 올려 둔 sitemap 파일로 되돌리기 때문입니다. 초기화된 뒤 이 API 를 다시 호출하면 복구됩니다.
+
+        #### 요청 제약
+        - `Content-Type` 은 `application/xml` **만** 허용합니다. `text/xml` 나 `application/*` 의 다른 하위 타입(`application/json`·`application/octet-stream` 등)은 `AP0001` 로 거부됩니다.
+        - 최대 10MB(10485760 바이트)까지 업로드할 수 있습니다. 초과하면 `SM0001` 입니다.
+        - `<url>` 이 하나도 없는 **빈 `urlset` 은 거부**됩니다(`SM0004`). 반대로 같은 `<loc>` 이 여러 번 나오는 **중복은 허용**합니다.
+        - **확장 네임스페이스를 쓴 sitemap 은 거부됩니다.** hreflang(`xhtml:link`), Google 이미지(`image:image`)·비디오(`video:video`)·뉴스(`news:news`) 확장을 포함하면 `sitemaps.org` 0.9 XSD strict 검증에 걸려 `SM0004` 로 거부됩니다(실측 확인).
+        - **호출한 앱이 그 쇼핑몰에 설치되어 있어야 합니다.** 설치되지 않은 앱의 systemKey 로 호출하면 `SM0008`(HTTP 403)로 거부합니다.
+        - **반영은 몰당 60분에 한 번입니다.** 직전 반영으로부터 60분이 지나지 않으면 `SM0007`(HTTP 429)로 거부합니다. 반영에 **성공한 호출만** 쿨다운을 소비하므로 검증에 걸린 요청은 바로 다시 보낼 수 있습니다.
+        - **빈 바디는 두 가지 오류로 갈립니다.** 바디를 아예 보내지 않으면 `AP0003`, 길이 0 인 바디를 보내면 `SM0004` 입니다.
+
+        #### 반영 시점
+        - 반영은 CDN 객체 교체 + 캐시 purge 로 끝납니다. purge 이후에도 **CDN 캐시 TTL 만큼 검색엔진이 옛 sitemap 을 볼 수 있어** 반영이 지연되어 보일 수 있습니다.
+        - purge 에 실패하면 `SM0005`(HTTP 500)로 응답합니다. 이때도 객체는 이미 교체돼 있고 전량 교체라 재시도는 멱등이므로, 같은 요청을 그대로 다시 보내면 됩니다.
+
+        #### 오류 코드
+        | code | HTTP | 의미 |
+        | --- | --- | --- |
+        | `AP0001` | 400 | `Content-Type` 이 `application/xml` 가 아님 |
+        | `AP0003` | 400 | 요청 바디가 없음 |
+        | `SM0001` | 400 | sitemap 크기가 최대 10MB 를 초과함 |
+        | `SM0002` | 400 | 직접 업로드(`ADMIN_UPLOADED`) 설정 몰이 아님 |
+        | `SM0003` | 400 | 허용되지 않은 `<loc>` (몰 PC URL 이 아닌 호스트·`http`/`https` 가 아닌 스킴·형식 오류) |
+        | `SM0004` | 400 | XML 을 읽을 수 없음 (형식 오류·XSD 스키마 위반·빈 `urlset`·확장 네임스페이스·길이 0 바디) |
+        | `SM0006` | 400 | 몰에 sitemap 설정이 없음 (어드민 > SEO 설정에서 sitemap 을 한 번 저장하면 해소) |
+        | `SM0008` | 403 | 호출한 앱이 해당 쇼핑몰에 설치되어 있지 않음 |
+        | `SM0007` | 429 | 직전 반영으로부터 60분이 지나지 않음 |
+        | `SM0005` | 500 | 반영 실패 (CDN 캐시 갱신 실패 등) |
+      operationId: update-mall-sitemap
+      parameters:
+      - name: systemKey
+        in: header
+        description: "\n 시스템 키 (외부시스템 연동을 위한 server API 호출 키)\n - 발급경로: 워크스페이스> 셀러\
+          어드민> 신규 앱(App) 등록 시 수정페이지에서 확인가능 \n - 앱 기준으로 systemKey 발급됨\n^|test-system-key"
+        required: true
+        schema:
+          type: string
+        example: test-system-key
+      - name: Authorization
+        in: header
+        description: "\n \n 인증토큰 (Bearer 발급받은 엑세스 토큰)\n \n - 형식: Bearer {access_token}\
+          \ (중간에 띄어쓰기 필수입니다.)\n\n - 발급경로: POST /auth/token 또는 POST /auth/token/long-lived\
+          \ 의 응답 값으로 내려온 access_token\n^|Bearer ABCDERAdjflaskjdfosiaetlkfs"
+        required: false
+        schema:
+          type: string
+      - name: mallKey
+        in: header
+        description: " 외부 API 연동키 (외부시스템연동 코드)\n \n ※ server API 호출하는 기존 방식으로, 향후\
+          \ fade out될 수 있습니다.<br>\n\n Authorization을 입력을 통한 serverAPI 호출방식 권장드립니다\
+          .<br>\n\n (Authorization 입력했을 경우, mallKey는 null로 보내시길 바랍니다.)<br>\n\n ^|각\
+          \ 어드민에서 복사된 값"
+        required: false
+        schema:
+          type: string
+        example: QUZjUHlHV0JtdUFrSWVyUmhnRUFTcUt1SzR3ckFRSk0
+      - name: Version
+        in: header
+        description: API 버전^|1.0
+        required: true
+        schema:
+          type: string
+        example: "1.0"
+      requestBody:
+        content:
+          application/xml:
+            schema:
+              $ref: "#/components/schemas/malls-configurations-sitemap486549215"
+            examples:
+              update-mall-sitemap:
+                value: |
+                  <?xml version="1.0" encoding="UTF-8"?>
+                  <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+                      <url>
+                          <loc>https://swim.co.kr/</loc>
+                          <lastmod>2026-08-31</lastmod>
+                          <changefreq>daily</changefreq>
+                          <priority>1.0</priority>
+                      </url>
+                      <url>
+                          <loc>https://swim.co.kr/product/detail?productNo=1</loc>
+                          <lastmod>2026-08-31</lastmod>
+                          <changefreq>weekly</changefreq>
+                          <priority>0.8</priority>
+                      </url>
+                  </urlset>
+      responses:
+        "204":
+          description: "204"
   /malls/contracts/partners:
     get:
       tags:
@@ -950,22 +1050,20 @@ paths:
       parameters:
       - name: partnerNos
         in: query
-        description: 파트너 번호 목록
+        description: "파트너 번호 목록^|1,2"
         required: false
         schema:
           type: string
-        example: "1,2"
       - name: partnerMappingKeys
         in: query
-        description: 파트너 매핑키
+        description: "파트너 매핑키^|1,2"
         required: false
         schema:
           type: string
-        example: "1,2"
       - name: systemKey
         in: header
         description: "\n 시스템 키 (외부시스템 연동을 위한 server API 호출 키)\n - 발급경로: 워크스페이스> 셀러\
-          어드민> 신규 앱(App) 등록 시 수정페이지에서 확인가능 \n - 앱 기준으로 systemKey 발급됨\n"
+          어드민> 신규 앱(App) 등록 시 수정페이지에서 확인가능 \n - 앱 기준으로 systemKey 발급됨\n^|test-system-key"
         required: true
         schema:
           type: string
@@ -974,23 +1072,23 @@ paths:
         in: header
         description: "\n \n 인증토큰 (Bearer 발급받은 엑세스 토큰)\n \n - 형식: Bearer {access_token}\
           \ (중간에 띄어쓰기 필수입니다.)\n\n - 발급경로: POST /auth/token 또는 POST /auth/token/long-lived\
-          \ 의 응답 값으로 내려온 access_token\n"
+          \ 의 응답 값으로 내려온 access_token\n^|Bearer ABCDERAdjflaskjdfosiaetlkfs"
         required: false
         schema:
           type: string
-        example: Bearer ABCDERAdjflaskjdfosiaetlkfs
       - name: mallKey
         in: header
         description: " 외부 API 연동키 (외부시스템연동 코드)\n \n ※ server API 호출하는 기존 방식으로, 향후\
           \ fade out될 수 있습니다.<br>\n\n Authorization을 입력을 통한 serverAPI 호출방식 권장드립니다\
-          .<br>\n\n (Authorization 입력했을 경우, mallKey는 null로 보내시길 바랍니다.)<br>\n\n "
+          .<br>\n\n (Authorization 입력했을 경우, mallKey는 null로 보내시길 바랍니다.)<br>\n\n ^|각\
+          \ 어드민에서 복사된 값"
         required: false
         schema:
           type: string
-        example: 각 어드민에서 복사된 값
+        example: QUZjUHlHV0JtdUFrSWVyUmhnRUFTcUt1SzR3ckFRSk0
       - name: Version
         in: header
-        description: API 버전
+        description: API 버전^|1.0
         required: true
         schema:
           type: string
@@ -1001,7 +1099,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/malls-contracts-partners129363156'
+                $ref: "#/components/schemas/malls-contracts-partners853838701"
               examples:
                 get-contracted-partners:
                   value: |-
@@ -1012,10 +1110,10 @@ paths:
                       "partnerMappingKey" : null,
                       "commissionRate" : 12.1,
                       "promotionAgreed" : true,
-                      "startedDateTime" : "2026-06-10T05:05:55.06861338",
+                      "startedDateTime" : "2026-10-27T11:54:48.894886045",
                       "externalApiKey" : "encryptedApiKey",
                       "partnerType" : "NORMAL",
-                      "agreementDateTime" : "2026-06-05T05:05:55.06863171",
+                      "agreementDateTime" : "2026-10-22T11:54:48.894897335",
                       "settlementConfig" : {
                         "settlementPeriodType" : "MONTH",
                         "domesticProvisionRate" : 100,
@@ -1038,44 +1136,32 @@ paths:
         - 운영그룹을 검색합니다.
         - authorityGroupTypes = PRODUCT_MANAGEMENT [상품관리]
         - authorityTypes = REGISTER_PRODUCT [상품 등록], MODIFY_PRODUCT [상품 수정], SELL_SETTING [판매설정], DISPLAY_SETTING [전시설정]
-        - auditStep = ALWAYS [상품 등록/수정 시 심사], REGISTRATION_ONLY [상품 등록 시 심사], NONE [심사 안 함]
-        - auditTypes = SALE_METHOD_TYPE [판매방식], MANUFACTURE_NAME [제조사명], PRODUCT_MODEL_NAME [제품모델명], SERIAL_NUMBER [제품일련번호], ADMIN_NO [담당자], CATEGORY_NO [표준카테고리], DISPLAY_CATEGORY_NOS [전시카테고리], REPRESENTATIVE_DISPLAY_CATEGORY_NO [대표 전시카테고리], PLATFORM_DISPLAY_INFO [플랫폼 노출 설정], URL_DIRECT_DISPLAY_YN [URL로만 접근], PRODUCT_NAME [상품명], PRODUCT_NAME_EN [영문상품명], PROMOTION_TEXT_INFO [홍보문구], BRAND_NO [브랜드], PAYMENT_MEANS_CONTROL_YN [결제수단 설정], PAYMENT_MEANS [결제수단 설정 상세], NONMEMBER_PURCHASE_YN [비회원 구매불가], NAVER_PAY_LIMIT_YN [네이버페이 결제불가], KAKAO_PAY_LIMIT_YN [카카오페이 결제불가], MINOR_PURCHASE_YN [성인인증], CART_INFO [장바구니 담기 제한], KEYWORDS [검색어], RESERVATION_INFO [예약판매(재고수량 제외)], SALE_PERIOD_INFO [판매기간], COMMISSION_INFO [판매수수료], SALE_PRICE [판매가], UNIT_PRICE_INFO [단위별 판매가], CONTENTS_IF_PAUSING [가격대체문구], IMMEDIATE_DISCOUNT_INFO [즉시할인], PURCHASE_PRICE [매입가], ACCUMULATION_RATE [개별 적립금 설정], ACCUMULATION_USE_YN [적립금 사용 가능여부], PROMOTION_INFO [프로모션], USE_RESTOCK_NOTI_YN [재입고 알림 설정], MIN_BUY_CNT [최소구매수량], MAX_BUY_COUNT_INFO [최대구매수량], OPTION_USE_YN [옵션정보], DUTY_CONTENT [상품정보제공고시], CERTIFICATION_INFO [인증정보], PLACE_ORIGIN_INFO [원산지], SUPPLIER_PRODUCT_NAME [매입처 상품명], MANUFACTURE_YMDT [제조일자], EXPIRATION_YMDT [유효일자], VALUE_ADDED_TAX_TYPE [부가세], PRODUCT_MANAGEMENT_CD [상품관리코드], EXTRA_MANAGEMENT_CD [추가관리코드], HS_CODE [HS CODE], REFUNDABLE_YN [주문환불 가능여부], STICKER_MAPPINGS [아이콘], EXTRA_PRODUCT_ONLY [추가상품 전용 사용여부], EXTRA_PRODUCT_CONFIG [추가상품 설정], PRODUCT_MAIN_IMAGE [대표이미지], PRODUCT_ADDITIONAL_IMAGES [추가이미지], MALL_PRODUCT_LIST_IMAGE [리스트 이미지], CONTENT_HEADER [상품상세(상단)], CONTENT [상품상세], CONTENT_FOOTER [상품상세(하단)], GUIDE_DELIVERY [배송안내], GUIDE_AFTER_SERVICE [AS안내], GUIDE_REFUND [환불안내], GUIDE_EXCHANGE [교환안내], SHIPPING_AREA_TYPE [배송구분], DELIVERY_DUE_DATE [배송지정일], DELIVERY_COMBINATION_YN [묶음배송 가능여부], DELIVERY_INTERNATIONAL_YN [해외배송 여부], TOTAL_WEIGHT [상품중량], DELIVERY_TEMPLATE_NO [배송템플릿], DELIVERY_CUSTOMER_INFO [판매자 특이사항/고객안내사항], PROP_NO_VALUE_MAP [상품항목 추가정보]
         - defaultConfig.salesCommission.type = PRODUCT [상품 수수료], CATEGORY [카테고리 수수료], PARTNER [파트너 수수료], PURCHASE_PRICE [공급가 입력]
         - defaultConfig.shippingArea.type = PARTNER_SHIPPING_AREA [파트너사 배송], MALL_SHIPPING_AREA [쇼핑몰 배송]
       operationId: search-operation-groups
       parameters:
       - name: page
         in: query
-        description: 페이지 번호
+        description: 페이지 번호^|1
         required: false
         schema:
           type: number
-        example: "1"
       - name: pageSize
         in: query
-        description: 페이지 사이즈
+        description: 페이지 사이즈^|10
         required: false
         schema:
           type: number
-        example: "10"
       - name: name
         in: query
-        description: 운영그룹 명
+        description: 운영그룹 명^|operation group name
         required: false
         schema:
           type: string
-        example: operation group name
-      - name: auditStep
-        in: query
-        description: 심사 절차
-        required: false
-        schema:
-          type: string
-        example: REGISTRATION_ONLY
       - name: systemKey
         in: header
         description: "\n 시스템 키 (외부시스템 연동을 위한 server API 호출 키)\n - 발급경로: 워크스페이스> 셀러\
-          어드민> 신규 앱(App) 등록 시 수정페이지에서 확인가능 \n - 앱 기준으로 systemKey 발급됨\n"
+          어드민> 신규 앱(App) 등록 시 수정페이지에서 확인가능 \n - 앱 기준으로 systemKey 발급됨\n^|test-system-key"
         required: true
         schema:
           type: string
@@ -1084,23 +1170,23 @@ paths:
         in: header
         description: "\n \n 인증토큰 (Bearer 발급받은 엑세스 토큰)\n \n - 형식: Bearer {access_token}\
           \ (중간에 띄어쓰기 필수입니다.)\n\n - 발급경로: POST /auth/token 또는 POST /auth/token/long-lived\
-          \ 의 응답 값으로 내려온 access_token\n"
+          \ 의 응답 값으로 내려온 access_token\n^|Bearer ABCDERAdjflaskjdfosiaetlkfs"
         required: false
         schema:
           type: string
-        example: Bearer ABCDERAdjflaskjdfosiaetlkfs
       - name: mallKey
         in: header
         description: " 외부 API 연동키 (외부시스템연동 코드)\n \n ※ server API 호출하는 기존 방식으로, 향후\
           \ fade out될 수 있습니다.<br>\n\n Authorization을 입력을 통한 serverAPI 호출방식 권장드립니다\
-          .<br>\n\n (Authorization 입력했을 경우, mallKey는 null로 보내시길 바랍니다.)<br>\n\n "
+          .<br>\n\n (Authorization 입력했을 경우, mallKey는 null로 보내시길 바랍니다.)<br>\n\n ^|각\
+          \ 어드민에서 복사된 값"
         required: false
         schema:
           type: string
-        example: 각 어드민에서 복사된 값
+        example: QUZjUHlHV0JtdUFrSWVyUmhnRUFTcUt1SzR3ckFRSk0
       - name: Version
         in: header
-        description: API 버전
+        description: API 버전^|1.0
         required: true
         schema:
           type: string
@@ -1111,7 +1197,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/operation-groups125425807'
+                $ref: "#/components/schemas/operation-groups-1123089468"
               examples:
                 search-operation-groups:
                   value: |-
@@ -1138,7 +1224,7 @@ paths:
                           "authorityTypes" : [ "REGISTER_PRODUCT" ]
                         } ],
                         "creatorName" : "생성자",
-                        "createdDateTime" : "2026-06-10T05:05:52.411293428",
+                        "createdDateTime" : "2026-10-27T11:54:42.643399045",
                         "modifierName" : null,
                         "modifiedDateTime" : null
                       } ]
@@ -1181,7 +1267,7 @@ paths:
       - name: systemKey
         in: header
         description: "\n 시스템 키 (외부시스템 연동을 위한 server API 호출 키)\n - 발급경로: 워크스페이스> 셀러\
-          어드민> 신규 앱(App) 등록 시 수정페이지에서 확인가능 \n - 앱 기준으로 systemKey 발급됨\n"
+          어드민> 신규 앱(App) 등록 시 수정페이지에서 확인가능 \n - 앱 기준으로 systemKey 발급됨\n^|test-system-key"
         required: true
         schema:
           type: string
@@ -1190,23 +1276,23 @@ paths:
         in: header
         description: "\n \n 인증토큰 (Bearer 발급받은 엑세스 토큰)\n \n - 형식: Bearer {access_token}\
           \ (중간에 띄어쓰기 필수입니다.)\n\n - 발급경로: POST /auth/token 또는 POST /auth/token/long-lived\
-          \ 의 응답 값으로 내려온 access_token\n"
+          \ 의 응답 값으로 내려온 access_token\n^|Bearer ABCDERAdjflaskjdfosiaetlkfs"
         required: false
         schema:
           type: string
-        example: Bearer ABCDERAdjflaskjdfosiaetlkfs
       - name: mallKey
         in: header
         description: " 외부 API 연동키 (외부시스템연동 코드)\n \n ※ server API 호출하는 기존 방식으로, 향후\
           \ fade out될 수 있습니다.<br>\n\n Authorization을 입력을 통한 serverAPI 호출방식 권장드립니다\
-          .<br>\n\n (Authorization 입력했을 경우, mallKey는 null로 보내시길 바랍니다.)<br>\n\n "
+          .<br>\n\n (Authorization 입력했을 경우, mallKey는 null로 보내시길 바랍니다.)<br>\n\n ^|각\
+          \ 어드민에서 복사된 값"
         required: false
         schema:
           type: string
-        example: 각 어드민에서 복사된 값
+        example: QUZjUHlHV0JtdUFrSWVyUmhnRUFTcUt1SzR3ckFRSk0
       - name: Version
         in: header
-        description: API 버전
+        description: API 버전^|1.0
         required: true
         schema:
           type: string
@@ -1215,7 +1301,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/partners-1165227605'
+              $ref: "#/components/schemas/partners1677836238"
             examples:
               post-partners:
                 value: |-
@@ -1232,7 +1318,8 @@ paths:
                       "registrationNo" : "1234567890",
                       "condition" : "업태",
                       "type" : "업종",
-                      "onlineMarketingDeclarationNo" : "111"
+                      "onlineMarketingDeclarationNo" : "111",
+                      "ecommerceBusinessCode" : null
                     },
                     "office" : {
                       "zipCode" : "12345",
@@ -1304,7 +1391,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/partners-temp970273924'
+                $ref: "#/components/schemas/partners2123344608"
               examples:
                 post-partners:
                   value: |-
@@ -1329,7 +1416,7 @@ paths:
       - name: systemKey
         in: header
         description: "\n 시스템 키 (외부시스템 연동을 위한 server API 호출 키)\n - 발급경로: 워크스페이스> 셀러\
-          어드민> 신규 앱(App) 등록 시 수정페이지에서 확인가능 \n - 앱 기준으로 systemKey 발급됨\n"
+          어드민> 신규 앱(App) 등록 시 수정페이지에서 확인가능 \n - 앱 기준으로 systemKey 발급됨\n^|test-system-key"
         required: true
         schema:
           type: string
@@ -1338,23 +1425,23 @@ paths:
         in: header
         description: "\n \n 인증토큰 (Bearer 발급받은 엑세스 토큰)\n \n - 형식: Bearer {access_token}\
           \ (중간에 띄어쓰기 필수입니다.)\n\n - 발급경로: POST /auth/token 또는 POST /auth/token/long-lived\
-          \ 의 응답 값으로 내려온 access_token\n"
+          \ 의 응답 값으로 내려온 access_token\n^|Bearer ABCDERAdjflaskjdfosiaetlkfs"
         required: false
         schema:
           type: string
-        example: Bearer ABCDERAdjflaskjdfosiaetlkfs
       - name: mallKey
         in: header
         description: " 외부 API 연동키 (외부시스템연동 코드)\n \n ※ server API 호출하는 기존 방식으로, 향후\
           \ fade out될 수 있습니다.<br>\n\n Authorization을 입력을 통한 serverAPI 호출방식 권장드립니다\
-          .<br>\n\n (Authorization 입력했을 경우, mallKey는 null로 보내시길 바랍니다.)<br>\n\n "
+          .<br>\n\n (Authorization 입력했을 경우, mallKey는 null로 보내시길 바랍니다.)<br>\n\n ^|각\
+          \ 어드민에서 복사된 값"
         required: false
         schema:
           type: string
-        example: 각 어드민에서 복사된 값
+        example: QUZjUHlHV0JtdUFrSWVyUmhnRUFTcUt1SzR3ckFRSk0
       - name: Version
         in: header
-        description: API 버전
+        description: API 버전^|1.0
         required: true
         schema:
           type: string
@@ -1363,7 +1450,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/partners-temp1179850777'
+              $ref: "#/components/schemas/partners-temp-1419166608"
             examples:
               post-temp-partners:
                 value: |-
@@ -1393,7 +1480,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/partners-temp970273924'
+                $ref: "#/components/schemas/partners2123344608"
               examples:
                 post-temp-partners:
                   value: |-
@@ -1418,15 +1505,14 @@ paths:
       parameters:
       - name: partnerNo
         in: path
-        description: 파트너 번호
+        description: 파트너 번호^|1
         required: true
         schema:
-          type: string
-        example: "1"
+          type: number
       - name: systemKey
         in: header
         description: "\n 시스템 키 (외부시스템 연동을 위한 server API 호출 키)\n - 발급경로: 워크스페이스> 셀러\
-          어드민> 신규 앱(App) 등록 시 수정페이지에서 확인가능 \n - 앱 기준으로 systemKey 발급됨\n"
+          어드민> 신규 앱(App) 등록 시 수정페이지에서 확인가능 \n - 앱 기준으로 systemKey 발급됨\n^|test-system-key"
         required: true
         schema:
           type: string
@@ -1435,23 +1521,23 @@ paths:
         in: header
         description: "\n \n 인증토큰 (Bearer 발급받은 엑세스 토큰)\n \n - 형식: Bearer {access_token}\
           \ (중간에 띄어쓰기 필수입니다.)\n\n - 발급경로: POST /auth/token 또는 POST /auth/token/long-lived\
-          \ 의 응답 값으로 내려온 access_token\n"
+          \ 의 응답 값으로 내려온 access_token\n^|Bearer ABCDERAdjflaskjdfosiaetlkfs"
         required: false
         schema:
           type: string
-        example: Bearer ABCDERAdjflaskjdfosiaetlkfs
       - name: mallKey
         in: header
         description: " 외부 API 연동키 (외부시스템연동 코드)\n \n ※ server API 호출하는 기존 방식으로, 향후\
           \ fade out될 수 있습니다.<br>\n\n Authorization을 입력을 통한 serverAPI 호출방식 권장드립니다\
-          .<br>\n\n (Authorization 입력했을 경우, mallKey는 null로 보내시길 바랍니다.)<br>\n\n "
+          .<br>\n\n (Authorization 입력했을 경우, mallKey는 null로 보내시길 바랍니다.)<br>\n\n ^|각\
+          \ 어드민에서 복사된 값"
         required: false
         schema:
           type: string
-        example: 각 어드민에서 복사된 값
+        example: QUZjUHlHV0JtdUFrSWVyUmhnRUFTcUt1SzR3ckFRSk0
       - name: Version
         in: header
-        description: API 버전
+        description: API 버전^|1.0
         required: true
         schema:
           type: string
@@ -1462,7 +1548,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/partners-partnerNo-1657211906'
+                $ref: "#/components/schemas/partners-partnerNo1138949786"
               examples:
                 get-mall-contracted-partner-info:
                   value: |-
@@ -1482,7 +1568,8 @@ paths:
                         "registrationNo" : "1234567890",
                         "onlineMarketingDeclarationNo" : "2023-경기성남-0001",
                         "condition" : "도소매",
-                        "type" : "전자상거래업"
+                        "type" : "전자상거래업",
+                        "ecommerceBusinessCode" : null
                       },
                       "office" : {
                         "country" : "KR",
@@ -1588,15 +1675,14 @@ paths:
       parameters:
       - name: partnerNo
         in: path
-        description: 파트너 번호
+        description: 파트너 번호^|1
         required: true
         schema:
-          type: string
-        example: "1"
+          type: number
       - name: systemKey
         in: header
         description: "\n 시스템 키 (외부시스템 연동을 위한 server API 호출 키)\n - 발급경로: 워크스페이스> 셀러\
-          어드민> 신규 앱(App) 등록 시 수정페이지에서 확인가능 \n - 앱 기준으로 systemKey 발급됨\n"
+          어드민> 신규 앱(App) 등록 시 수정페이지에서 확인가능 \n - 앱 기준으로 systemKey 발급됨\n^|test-system-key"
         required: true
         schema:
           type: string
@@ -1605,23 +1691,23 @@ paths:
         in: header
         description: "\n \n 인증토큰 (Bearer 발급받은 엑세스 토큰)\n \n - 형식: Bearer {access_token}\
           \ (중간에 띄어쓰기 필수입니다.)\n\n - 발급경로: POST /auth/token 또는 POST /auth/token/long-lived\
-          \ 의 응답 값으로 내려온 access_token\n"
+          \ 의 응답 값으로 내려온 access_token\n^|Bearer ABCDERAdjflaskjdfosiaetlkfs"
         required: false
         schema:
           type: string
-        example: Bearer ABCDERAdjflaskjdfosiaetlkfs
       - name: mallKey
         in: header
         description: " 외부 API 연동키 (외부시스템연동 코드)\n \n ※ server API 호출하는 기존 방식으로, 향후\
           \ fade out될 수 있습니다.<br>\n\n Authorization을 입력을 통한 serverAPI 호출방식 권장드립니다\
-          .<br>\n\n (Authorization 입력했을 경우, mallKey는 null로 보내시길 바랍니다.)<br>\n\n "
+          .<br>\n\n (Authorization 입력했을 경우, mallKey는 null로 보내시길 바랍니다.)<br>\n\n ^|각\
+          \ 어드민에서 복사된 값"
         required: false
         schema:
           type: string
-        example: 각 어드민에서 복사된 값
+        example: QUZjUHlHV0JtdUFrSWVyUmhnRUFTcUt1SzR3ckFRSk0
       - name: Version
         in: header
-        description: API 버전
+        description: API 버전^|1.0
         required: true
         schema:
           type: string
@@ -1630,7 +1716,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/partners-partnerNo370412418'
+              $ref: "#/components/schemas/partners-partnerNo1089618559"
             examples:
               put-partner:
                 value: |-
@@ -1654,7 +1740,8 @@ paths:
                       "registrationNo" : "1234567890",
                       "condition" : "업태",
                       "type" : "업종",
-                      "onlineMarketingDeclarationNo" : "111"
+                      "onlineMarketingDeclarationNo" : "111",
+                      "ecommerceBusinessCode" : null
                     },
                     "settlementManager" : {
                       "name" : "정산담당자",
@@ -1686,7 +1773,8 @@ paths:
                       "phoneNo" : "1800-3859",
                       "email" : "nhn@nhn.com",
                       "operationInfo" : "평일 10:00 ~ 19:00"
-                    }
+                    },
+                    "operationGroupNo" : 1
                   }
       responses:
         "204":
@@ -1703,15 +1791,14 @@ paths:
       parameters:
       - name: adminId
         in: query
-        description: 어드민아이디
+        description: 어드민아이디^|adminId
         required: true
         schema:
           type: string
-        example: adminId
       - name: systemKey
         in: header
         description: "\n 시스템 키 (외부시스템 연동을 위한 server API 호출 키)\n - 발급경로: 워크스페이스> 셀러\
-          어드민> 신규 앱(App) 등록 시 수정페이지에서 확인가능 \n - 앱 기준으로 systemKey 발급됨\n"
+          어드민> 신규 앱(App) 등록 시 수정페이지에서 확인가능 \n - 앱 기준으로 systemKey 발급됨\n^|test-system-key"
         required: true
         schema:
           type: string
@@ -1720,23 +1807,23 @@ paths:
         in: header
         description: "\n \n 인증토큰 (Bearer 발급받은 엑세스 토큰)\n \n - 형식: Bearer {access_token}\
           \ (중간에 띄어쓰기 필수입니다.)\n\n - 발급경로: POST /auth/token 또는 POST /auth/token/long-lived\
-          \ 의 응답 값으로 내려온 access_token\n"
+          \ 의 응답 값으로 내려온 access_token\n^|Bearer ABCDERAdjflaskjdfosiaetlkfs"
         required: false
         schema:
           type: string
-        example: Bearer ABCDERAdjflaskjdfosiaetlkfs
       - name: mallKey
         in: header
         description: " 외부 API 연동키 (외부시스템연동 코드)\n \n ※ server API 호출하는 기존 방식으로, 향후\
           \ fade out될 수 있습니다.<br>\n\n Authorization을 입력을 통한 serverAPI 호출방식 권장드립니다\
-          .<br>\n\n (Authorization 입력했을 경우, mallKey는 null로 보내시길 바랍니다.)<br>\n\n "
+          .<br>\n\n (Authorization 입력했을 경우, mallKey는 null로 보내시길 바랍니다.)<br>\n\n ^|각\
+          \ 어드민에서 복사된 값"
         required: false
         schema:
           type: string
-        example: 각 어드민에서 복사된 값
+        example: QUZjUHlHV0JtdUFrSWVyUmhnRUFTcUt1SzR3ckFRSk0
       - name: Version
         in: header
-        description: API 버전
+        description: API 버전^|1.0
         required: true
         schema:
           type: string
@@ -1747,7 +1834,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/partners-exist-admin-id1887798343'
+                $ref: "#/components/schemas/partners-exist-admin-id836666887"
               examples:
                 get-partners-exist-admin-id:
                   value: |-
@@ -1766,15 +1853,14 @@ paths:
       parameters:
       - name: partnerName
         in: query
-        description: 파트너명
+        description: 파트너명^|partnerTest
         required: true
         schema:
           type: string
-        example: partnerTest
       - name: systemKey
         in: header
         description: "\n 시스템 키 (외부시스템 연동을 위한 server API 호출 키)\n - 발급경로: 워크스페이스> 셀러\
-          어드민> 신규 앱(App) 등록 시 수정페이지에서 확인가능 \n - 앱 기준으로 systemKey 발급됨\n"
+          어드민> 신규 앱(App) 등록 시 수정페이지에서 확인가능 \n - 앱 기준으로 systemKey 발급됨\n^|test-system-key"
         required: true
         schema:
           type: string
@@ -1783,23 +1869,23 @@ paths:
         in: header
         description: "\n \n 인증토큰 (Bearer 발급받은 엑세스 토큰)\n \n - 형식: Bearer {access_token}\
           \ (중간에 띄어쓰기 필수입니다.)\n\n - 발급경로: POST /auth/token 또는 POST /auth/token/long-lived\
-          \ 의 응답 값으로 내려온 access_token\n"
+          \ 의 응답 값으로 내려온 access_token\n^|Bearer ABCDERAdjflaskjdfosiaetlkfs"
         required: false
         schema:
           type: string
-        example: Bearer ABCDERAdjflaskjdfosiaetlkfs
       - name: mallKey
         in: header
         description: " 외부 API 연동키 (외부시스템연동 코드)\n \n ※ server API 호출하는 기존 방식으로, 향후\
           \ fade out될 수 있습니다.<br>\n\n Authorization을 입력을 통한 serverAPI 호출방식 권장드립니다\
-          .<br>\n\n (Authorization 입력했을 경우, mallKey는 null로 보내시길 바랍니다.)<br>\n\n "
+          .<br>\n\n (Authorization 입력했을 경우, mallKey는 null로 보내시길 바랍니다.)<br>\n\n ^|각\
+          \ 어드민에서 복사된 값"
         required: false
         schema:
           type: string
-        example: 각 어드민에서 복사된 값
+        example: QUZjUHlHV0JtdUFrSWVyUmhnRUFTcUt1SzR3ckFRSk0
       - name: Version
         in: header
-        description: API 버전
+        description: API 버전^|1.0
         required: true
         schema:
           type: string
@@ -1810,7 +1896,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/partners-exist-admin-id1887798343'
+                $ref: "#/components/schemas/partners-exist-admin-id836666887"
               examples:
                 get-partners-exist-partner-name:
                   value: |-
@@ -1828,7 +1914,7 @@ paths:
       - name: systemKey
         in: header
         description: "\n 시스템 키 (외부시스템 연동을 위한 server API 호출 키)\n - 발급경로: 워크스페이스> 셀러\
-          어드민> 신규 앱(App) 등록 시 수정페이지에서 확인가능 \n - 앱 기준으로 systemKey 발급됨\n"
+          어드민> 신규 앱(App) 등록 시 수정페이지에서 확인가능 \n - 앱 기준으로 systemKey 발급됨\n^|test-system-key"
         required: true
         schema:
           type: string
@@ -1837,23 +1923,23 @@ paths:
         in: header
         description: "\n \n 인증토큰 (Bearer 발급받은 엑세스 토큰)\n \n - 형식: Bearer {access_token}\
           \ (중간에 띄어쓰기 필수입니다.)\n\n - 발급경로: POST /auth/token 또는 POST /auth/token/long-lived\
-          \ 의 응답 값으로 내려온 access_token\n"
+          \ 의 응답 값으로 내려온 access_token\n^|Bearer ABCDERAdjflaskjdfosiaetlkfs"
         required: false
         schema:
           type: string
-        example: Bearer ABCDERAdjflaskjdfosiaetlkfs
       - name: mallKey
         in: header
         description: " 외부 API 연동키 (외부시스템연동 코드)\n \n ※ server API 호출하는 기존 방식으로, 향후\
           \ fade out될 수 있습니다.<br>\n\n Authorization을 입력을 통한 serverAPI 호출방식 권장드립니다\
-          .<br>\n\n (Authorization 입력했을 경우, mallKey는 null로 보내시길 바랍니다.)<br>\n\n "
+          .<br>\n\n (Authorization 입력했을 경우, mallKey는 null로 보내시길 바랍니다.)<br>\n\n ^|각\
+          \ 어드민에서 복사된 값"
         required: false
         schema:
           type: string
-        example: 각 어드민에서 복사된 값
+        example: QUZjUHlHV0JtdUFrSWVyUmhnRUFTcUt1SzR3ckFRSk0
       - name: Version
         in: header
-        description: API 버전
+        description: API 버전^|1.0
         required: true
         schema:
           type: string
@@ -1864,7 +1950,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/services-1386425601'
+                $ref: "#/components/schemas/services-1963738247"
               examples:
                 get-service-detail:
                   value: |-
@@ -1887,86 +1973,228 @@ paths:
                         "registrationNo" : "",
                         "onlineMarketingDeclarationNo" : "",
                         "condition" : "",
-                        "type" : ""
+                        "type" : "",
+                        "ecommerceBusinessCode" : null
                       }
                     }
 components:
   schemas:
-    admins1091512367:
+    admins-merchandisers-2064554256:
+      type: array
+      items:
+        required:
+        - adminNo
+        - id
+        - name
+        type: object
+        properties:
+          adminNo:
+            type: number
+            description: 운영자 번호^|1
+          name:
+            type: string
+            description: 운영자 이름^|test
+          id:
+            type: string
+            description: 운영자 아이디^|test
+    currencies-195230177:
+      type: array
+      items:
+        required:
+        - exchangeRate
+        - exchangeTo
+        type: object
+        properties:
+          exchangeTo:
+            type: string
+            description: "통화 - cny, usd, jpy, krw^|KRW"
+          exchangeRate:
+            type: number
+            description: 비율^|1
+    contracts-646738507:
+      required:
+      - contents
+      - totalCount
       type: object
       properties:
-        authorityGroupName:
-          type: string
-          description: 권한그룹명
-          example: 권한그룹명
-        permitsPrivateInformation:
-          type: boolean
-          description: 개인정보 열람가능 여부
-          example: false
-      description: ""
-    malls-contracts-partners129363156:
+        contents:
+          type: array
+          description: 조회 결과
+          items:
+            required:
+            - commissionRate
+            - contractNo
+            - mallNo
+            - merchandiserNo
+            - partnerNo
+            - status
+            type: object
+            properties:
+              partnerNo:
+                type: number
+                description: 파트너 번호^|1
+              commissionRate:
+                type: number
+                description: "수수료율(기본수수료 사용(usesDefaultCommissionRate == true) 시,\
+                  \ pureCommissionRate와 동일 / 미사용 시, 0으로 노출)^|0"
+              merchandiserNo:
+                type: number
+                description: 담당MD 번호^|1
+              settlementConfig:
+                required:
+                - domesticProvisionRate
+                - overseasProvisionRate
+                - settlementPeriodType
+                type: object
+                properties:
+                  overseasSettlementDayOfWeek:
+                    type: string
+                    description: 해외파트너 주 정산요일 (nullable)^|MONDAY
+                    nullable: true
+                  domesticProvisionRate:
+                    type: number
+                    description: 국내파트너 지급비율^|100
+                  domesticSettlementDay:
+                    type: number
+                    description: 국내파트너 정산예정일 (nullable)^|5
+                    nullable: true
+                  domesticSettlementHolidayType:
+                    type: string
+                    description: 국내파트너 휴일 정산타입 (nullable)^|YESTERDAY
+                    nullable: true
+                    enum:
+                    - "TOMORROW: 익일"
+                    - "YESTERDAY: 전일"
+                  overseasSettlementDay:
+                    type: number
+                    description: 해외파트너 정산예정일 (nullable)^|5
+                    nullable: true
+                  overseasSettlementHolidayType:
+                    type: string
+                    description: 해외파트너 휴일 정산타입 (nullable)^|YESTERDAY
+                    nullable: true
+                    enum:
+                    - "TOMORROW: 익일"
+                    - "YESTERDAY: 전일"
+                  domesticSettlementDayOfWeek:
+                    type: string
+                    description: 국내파트너 주 정산요일 (nullable)^|FRIDAY
+                    nullable: true
+                  overseasProvisionRate:
+                    type: number
+                    description: 해외파트너 지급비율^|100
+                  settlementPeriodType:
+                    type: string
+                    description: 정산유형^|MONTH
+                    enum:
+                    - "DAY: 일 정산"
+                    - "WEEK: 주 정산"
+                    - "MONTH: 월 정산"
+                description: 정산 설정
+              contractType:
+                type: number
+                description: |-
+                  거래 유형 (- ELECTRONIC: 전자계약
+                  - HANDWRITING: 수기계약) (nullable)^|null
+                nullable: true
+              contractNo:
+                type: number
+                description: 계약서 번호^|1
+              additionalInfo:
+                type: string
+                description: "추가 정보(jsonString 형식)  (nullable)^|{\"key\": \"value\"\
+                  }"
+                nullable: true
+              promotionAgreed:
+                type: boolean
+                description: 프로모션 동의 여부 (nullable)^|false
+                nullable: true
+              memo:
+                type: string
+                description: 전달할 메모 (옵션) (nullable)^|null
+                nullable: true
+              mallNo:
+                type: number
+                description: 쇼핑몰 번호^|1
+              status:
+                type: string
+                description: |-
+                  계약서 상태 (- WAITING: 거래대기
+                  - INVESTIGATION: 검토중
+                  - ACTIVE: 거래중
+                  - SUSPEND: 일시중지^|ACTIVE
+        totalCount:
+          type: number
+          description: 전체 조회건수
+    malls-contracts-partners853838701:
       type: array
-      description: ""
       items:
+        required:
+        - commissionRate
+        - companyName
+        - externalApiKey
+        - partnerName
+        - partnerNo
+        - partnerType
+        - promotionAgreed
         type: object
         properties:
           startedDateTime:
             type: string
-            description: 거래일시 (nullable)
-            example: YYYY-MM-DD HH:mm:ss
+            description: 거래일시 (nullable)^|YYYY-MM-DD HH:mm:ss
+            nullable: true
           partnerNo:
             type: number
-            description: 파트너 번호
-            example: 1
+            description: 파트너 번호^|1
           commissionRate:
             type: number
-            description: 수수료율
-            example: 12.0999999999999996447286321199499070644378662109375
+            description: 수수료율^|12.0999999999999996447286321199499070644378662109375
           settlementConfig:
+            required:
+            - domesticProvisionRate
+            - overseasProvisionRate
+            - settlementPeriodType
             type: object
             properties:
               overseasSettlementDayOfWeek:
                 type: string
-                description: 해외파트너 주 정산요일 (nullable)
-                example: MONDAY
+                description: 해외파트너 주 정산요일 (nullable)^|MONDAY
+                nullable: true
               domesticProvisionRate:
                 type: number
-                description: 국내파트너 지급비율
-                example: 100
+                description: 국내파트너 지급비율^|100
               domesticSettlementDay:
                 type: number
-                description: 국내파트너 정산예정일 (nullable)
-                example: 5
+                description: 국내파트너 정산예정일 (nullable)^|5
+                nullable: true
               domesticSettlementHolidayType:
                 type: string
-                description: 국내파트너 휴일 정산타입 (nullable)
-                example: YESTERDAY
+                description: 국내파트너 휴일 정산타입 (nullable)^|YESTERDAY
+                nullable: true
                 enum:
                 - "TOMORROW: 익일"
                 - "YESTERDAY: 전일"
               overseasSettlementDay:
                 type: number
-                description: 해외파트너 정산예정일 (nullable)
-                example: 5
+                description: 해외파트너 정산예정일 (nullable)^|5
+                nullable: true
               overseasSettlementHolidayType:
                 type: string
-                description: 해외파트너 휴일 정산타입 (nullable)
-                example: YESTERDAY
+                description: 해외파트너 휴일 정산타입 (nullable)^|YESTERDAY
+                nullable: true
                 enum:
                 - "TOMORROW: 익일"
                 - "YESTERDAY: 전일"
               domesticSettlementDayOfWeek:
                 type: string
-                description: 국내파트너 주 정산요일 (nullable)
-                example: FRIDAY
+                description: 국내파트너 주 정산요일 (nullable)^|FRIDAY
+                nullable: true
               overseasProvisionRate:
                 type: number
-                description: 해외파트너 지급비율
-                example: 100
+                description: 해외파트너 지급비율^|100
               settlementPeriodType:
                 type: string
-                description: 정산유형
-                example: MONTH
+                description: 정산유형^|MONTH
                 enum:
                 - "DAY: 일 정산"
                 - "WEEK: 주 정산"
@@ -1974,41 +2202,32 @@ components:
             description: 정산 설정
           partnerName:
             type: string
-            description: 파트너 이름
-            example: test
+            description: 파트너 이름^|test
           companyName:
             type: string
-            description: 회사 이름
-            example: testCompany
+            description: 회사 이름^|testCompany
           promotionAgreed:
             type: boolean
-            description: "프로모션 동의 여부(false: 미동의, true: 동의)"
-            example: true
+            description: "프로모션 동의 여부(false: 미동의, true: 동의)^|true"
           partnerMappingKey:
             type: string
-            description: 파트너 매핑키 (nullable)
-            example: "null"
+            description: 파트너 매핑키 (nullable)^|null
+            nullable: true
           externalApiKey:
             type: string
-            description: 외부시스템 연동코드
-            example: encryptedApiKey
+            description: 외부시스템 연동코드^|encryptedApiKey
           partnerType:
             type: string
-            description: 파트너 타입
-            example: NORMAL
+            description: 파트너 타입^|NORMAL
           agreementDateTime:
             type: string
-            description: 최종 입점 계약서 동의 날짜 (nullable)
-            example: YYYY-MM-DD HH:mm:ss
+            description: 최종 입점 계약서 동의 날짜 (nullable)^|YYYY-MM-DD HH:mm:ss
+            nullable: true
         description: 파트너 정보 목록
-    partners-exist-admin-id1887798343:
-      type: object
-      properties:
-        result:
-          type: boolean
-          description: 중복 확인 결과
-      description: ""
-    services-1386425601:
+    services-1963738247:
+      required:
+      - serviceName
+      - servicePlan
       type: object
       properties:
         address:
@@ -2016,30 +2235,28 @@ components:
           properties:
             zipCode:
               type: string
-              description: 우편번호
-              example: zipCode
+              description: 우편번호^|zipCode
+              nullable: true
             address:
               type: string
-              description: 도로명주소
-              example: address
+              description: 도로명주소^|address
+              nullable: true
             jibunDetail:
               type: string
-              description: 지번주소 상세 (nullable)
-              example: jibunDetail
+              description: 지번주소 상세 (nullable)^|jibunDetail
+              nullable: true
             detailAddress:
               type: string
-              description: 도로명주소 상세 (nullable)
-              example: detailAddress
+              description: 도로명주소 상세 (nullable)^|detailAddress
+              nullable: true
             jibun:
               type: string
-              description: 지번주소
-              example: jibun
-          description: ""
+              description: 지번주소^|jibun
+              nullable: true
         servicePlan:
           type: string
-          description: 서비스 플랜
-          example: |-
-            - STANDARD: 스탠다드
+          description: |-
+            서비스 플랜^|- STANDARD: 스탠다드
             - PRO: 프로
             - PREMIUM: 엔터프라이즈
             - BASIC: 베이직
@@ -2048,73 +2265,340 @@ components:
           properties:
             condition:
               type: string
-              description: 업태
-              example: ""
+              description: 업태^|
+              nullable: true
             registrationNo:
               type: string
-              description: 사업자 등록번호
-              example: ""
+              description: 사업자 등록번호^|
+              nullable: true
             type:
               type: string
-              description: 업종
-              example: ""
+              description: 업종^|
+              nullable: true
+            ecommerceBusinessCode:
+              type: string
+              description: 관세청 전자상거래업자 부호 (nullable)^|null
+              nullable: true
             onlineMarketingDeclarationNo:
               type: string
-              description: 통신판매신고번호
-              example: ""
-          description: ""
+              description: 통신판매신고번호^|
+              nullable: true
         serviceName:
           type: string
-          description: 서비스 이름
-          example: 서비스 이름
+          description: 서비스 이름^|서비스 이름
         representative:
           type: object
           properties:
             name:
               type: string
-              description: 대표자명
-              example: name
+              description: 대표자명^|name
+              nullable: true
             email:
               type: string
-              description: 대표 이메일
-              example: "null"
+              description: 대표 이메일^|null
+              nullable: true
             phoneNo:
               type: string
-              description: 대표 전화번호
-              example: "null"
-          description: ""
-      description: ""
-    admins-merchandisers-1458267913:
-      type: array
-      description: ""
-      items:
-        type: object
-        properties:
-          adminNo:
-            type: number
-            description: 운영자 번호
-            example: 1
-          name:
-            type: string
-            description: 운영자 이름
-            example: test
-          id:
-            type: string
-            description: 운영자 아이디
-            example: test
-    malls-shopby-partner1061824175:
+              description: 대표 전화번호^|null
+              nullable: true
+    contracts1826775945:
+      required:
+      - contractNos
+      - status
       type: object
       properties:
+        contractNos:
+          type: array
+          description: "계약서 번호 목록^|[1, 2, 3]"
+          items:
+            type: number
+        status:
+          type: string
+          description: "변경할 상태 - (APPROVAL: 계약 동의, DISAPPROVAL: 계약 반려, SUSPEND: 계약\
+            \ 일시정지, UNSUSPEND: 계약 일시정지 해제)^|APPROVAL"
+    operation-groups-1123089468:
+      required:
+      - contents
+      - totalCount
+      type: object
+      properties:
+        contents:
+          type: array
+          description: 조회 결과
+          items:
+            required:
+            - auditStep
+            - auditTypes
+            - authorities
+            - createdDateTime
+            - creatorName
+            - defaultConfig
+            - description
+            - name
+            - operationGroupNo
+            type: object
+            properties:
+              operationGroupNo:
+                type: number
+                description: 운영그룹 번호^|1
+              auditTypes:
+                type: array
+                description: "심사 항목 [개발중]^|[SALE_METHOD_TYPE]"
+                items:
+                  oneOf:
+                  - type: object
+                  - type: boolean
+                  - type: string
+                  - type: number
+              defaultConfig:
+                required:
+                - salesCommission
+                - shippingArea
+                type: object
+                properties:
+                  salesCommission:
+                    required:
+                    - isFixed
+                    - type
+                    type: object
+                    properties:
+                      type:
+                        type: string
+                        description: 판매 수수료 타입^|PRODUCT
+                      isFixed:
+                        type: boolean
+                        description: 판매 수수료 고정 여부
+                    description: 판매수수료
+                  shippingArea:
+                    required:
+                    - isFixed
+                    - type
+                    type: object
+                    properties:
+                      type:
+                        type: string
+                        description: 배송구분 타입^|PARTNER_SHIPPING_AREA
+                      isFixed:
+                        type: boolean
+                        description: 배송구분 고정 여부
+                    description: 배송구분
+                description: 기본값 지정
+              creatorName:
+                type: string
+                description: 등록자^|생성자
+              name:
+                type: string
+                description: 운영그룹 명^|운영그룹 명
+              createdDateTime:
+                type: string
+                description: 등록일시^|2026-10-27 11:54:42
+              description:
+                type: string
+                description: 운영그룹 설명^|운영그룹 명
+              modifiedDateTime:
+                type: string
+                description: 최종 수정일자 (nullable)^|null
+                nullable: true
+              auditStep:
+                type: string
+                description: "심사 절차 [개발중]^|ALWAYS"
+              modifierName:
+                type: string
+                description: 최종 수정자 (nullable)^|null
+                nullable: true
+              authorities:
+                type: array
+                description: "권한 정보^|[OperationGroupPartnerAuthorityValue(authorityGroupType=PRODUCT_MANAGEMENT,\
+                  \ authorityTypes=[REGISTER_PRODUCT])]"
+                items:
+                  required:
+                  - authorityGroupType
+                  - authorityTypes
+                  type: object
+                  properties:
+                    authorityTypes:
+                      type: array
+                      description: "권한타입 목록^|[REGISTER_PRODUCT]"
+                      items:
+                        oneOf:
+                        - type: object
+                        - type: boolean
+                        - type: string
+                        - type: number
+                    authorityGroupType:
+                      type: string
+                      description: 권한그룹 타입^|PRODUCT_MANAGEMENT
+        totalCount:
+          type: number
+          description: 전체 조회건수
+    malls210730884:
+      required:
+      - mallName
+      - mallType
+      type: object
+      properties:
+        productDetailUrl:
+          type: object
+          properties:
+            pc:
+              type: string
+              description: PC 상품 상세페이지 URL (nullable)^|pc
+              nullable: true
+            mobile:
+              type: string
+              description: 모바일 상품 상세페이지 URL (nullable)^|mobile
+              nullable: true
+        mallName:
+          type: string
+          description: 몰 이름^|몰 이름
+        url:
+          type: object
+          properties:
+            pc:
+              type: string
+              description: PC 웹 도메인 (nullable)^|pc
+              nullable: true
+            android:
+              type: string
+              description: AOS 모바일 앱 정보 (nullable)^|android
+              nullable: true
+            mobile:
+              type: string
+              description: 모바일 웹 도메인 (nullable)^|mobile
+              nullable: true
+            ios:
+              type: string
+              description: iOS 모바일 앱 정보 (nullable)^|ios
+              nullable: true
+        mallType:
+          type: string
+          description: 몰 타입(deprecated)^|NCP
+    contracts-partnerNo1453283058:
+      required:
+      - commissionRate
+      - contractNo
+      - contractStatus
+      - createdDateTime
+      - externalApiKey
+      - mallNo
+      - merchandiserNo
+      - partnerNo
+      - promotionAgreed
+      type: object
+      properties:
+        startedDateTime:
+          type: string
+          description: 거래일시 (nullable)^|2023-12-11 18:25:34
+          nullable: true
+        commissionRate:
+          type: number
+          description: 수수료율^|1.100000000000000088817841970012523233890533447265625
+        merchandiserNo:
+          type: number
+          description: 담당MD 번호^|1
+        contractStatus:
+          type: string
+          description: 거래 상태^|ACTIVE
+        contractType:
+          type: string
+          description: 거래 유형 (nullable)^|ELECTRONIC
+          nullable: true
+        contractNo:
+          type: number
+          description: 계약번호^|1
+        promotionAgreed:
+          type: boolean
+          description: 프로모션 동의 여부^|true
+        createdDateTime:
+          type: string
+          description: 생성일시^|2023-12-11 17:46:57
+        externalApiKey:
+          type: string
+          description: 쇼핑몰 외부 연동 키^|key
         partnerNo:
           type: number
-          description: 파트너 번호
-          example: 101
-        partnerName:
-          type: string
-          description: 파트너 이름
-          example: 쇼핑몰 자체 상품
-      description: ""
-    partners-partnerNo-1657211906:
+          description: 파트너 번호^|1
+        settlementConfig:
+          required:
+          - domesticProvisionRate
+          - overseasProvisionRate
+          - settlementPeriodType
+          type: object
+          properties:
+            overseasSettlementDayOfWeek:
+              type: string
+              description: 해외파트너 주 정산요일 (nullable)^|MONDAY
+              nullable: true
+            domesticProvisionRate:
+              type: number
+              description: 국내파트너 지급비율^|100
+            domesticSettlementDay:
+              type: number
+              description: 국내파트너 정산예정일 (nullable)^|5
+              nullable: true
+            domesticSettlementHolidayType:
+              type: string
+              description: 국내파트너 휴일 정산타입 (nullable)^|YESTERDAY
+              nullable: true
+              enum:
+              - "TOMORROW: 익일"
+              - "YESTERDAY: 전일"
+            overseasSettlementDay:
+              type: number
+              description: 해외파트너 정산예정일 (nullable)^|5
+              nullable: true
+            overseasSettlementHolidayType:
+              type: string
+              description: 해외파트너 휴일 정산타입 (nullable)^|YESTERDAY
+              nullable: true
+              enum:
+              - "TOMORROW: 익일"
+              - "YESTERDAY: 전일"
+            domesticSettlementDayOfWeek:
+              type: string
+              description: 국내파트너 주 정산요일 (nullable)^|FRIDAY
+              nullable: true
+            overseasProvisionRate:
+              type: number
+              description: 해외파트너 지급비율^|100
+            settlementPeriodType:
+              type: string
+              description: 정산유형^|MONTH
+              enum:
+              - "DAY: 일 정산"
+              - "WEEK: 주 정산"
+              - "MONTH: 월 정산"
+          description: 정산 설정
+        entryContracts:
+          type: array
+          items:
+            required:
+            - agreed
+            - changeReason
+            - contents
+            - createdDateTime
+            type: object
+            properties:
+              agreedDateTime:
+                type: string
+                description: 동의일시 (nullable)^|2023-12-11 19:04:22
+                nullable: true
+              changeReason:
+                type: string
+                description: 입점계액서 변경 사유^|
+              contents:
+                type: string
+                description: 입점계약서 내용^|<p>입점계약서</p>
+              createdDateTime:
+                type: string
+                description: 생성일시^|2023-12-11 17:46:57
+              agreed:
+                type: boolean
+                description: 입점계약서 동의 여부^|true
+        mallNo:
+          type: number
+          description: 쇼핑몰 번호^|1
+    partners-partnerNo1089618559:
       type: object
       properties:
         csManager:
@@ -2122,234 +2606,1061 @@ components:
           properties:
             operationInfo:
               type: string
-              description: CS 운영시간
-              example: 평일 10:00 ~ 19:00
+              description: "파트너 CS 운영시간(제약조건 - 최대길이: 255) (nullable)^|평일 10:00 ~ 19:00"
+              nullable: true
             name:
               type: string
-              description: 담당자명
-              example: 홍길동
+              description: "파트너 CS 담당자명(제약조건 - 최대길이: 30) (nullable)^|홍길동"
+              nullable: true
             email:
               type: string
-              description: 담당자 email
-              example: nhn@nhn.com
+              description: 파트너 CS 담당자 email (nullable)^|nhn@nhn.com
+              nullable: true
             phoneNo:
               type: string
-              description: 담당자 전화번호
-              example: 1800-3859
-          description: "고객 CS 운영자 정보^|PartnerCsManager(name=홍길동, phoneNo=1800-3859,\
-            \ email=nhn@nhn.com, operationInfo=평일 10:00 ~ 19:00)"
-        partnerStatus:
-          type: string
-          description: 파트너 상태
-          example: ACTIVE
-        masterAdminNo:
-          type: number
-          description: 계약 담당자(마스터 어드민) 번호 (nullable)
-          example: 1
+              description: 파트너 CS 담당자 전화번호 (nullable)^|1800-3859
+              nullable: true
+          description: "고객 CS 운영자 정보 (nullable)^|CsManagerUpdateRequest(name=홍길동,\
+            \ phoneNo=1800-3859, email=nhn@nhn.com, operationInfo=평일 10:00 ~ 19:00)"
         manager:
           type: object
           properties:
             jobDuty:
               type: string
-              description: 담당자 직책 (nullable)
-              example: 담당자
+              description: "담당자 직책(제약조건 - 최대길이: 50) (nullable)^|매니저"
+              nullable: true
             name:
               type: string
-              description: 담당자명 (nullable)
-              example: 이관리
+              description: "담당자 이름(제약조건 - 최대길이: 30) (nullable)^|최매니저"
+              nullable: true
             department:
               type: string
-              description: 담당자 부서 (nullable)
-              example: 커머스 사업본부
+              description: "담당자 부서(제약조건 - 최대길이: 50) (nullable)^|전자판매A"
+              nullable: true
             email:
               type: string
-              description: 담당자 e메일 주소 (nullable)
-              example: manager.lee@nhn.com
+              description: 담당자 이메일 (nullable)^|
+              nullable: true
             phoneNo:
               type: string
-              description: 담당자 전화번호
-              example: "01056785678"
+              description: 담당자 전화번호 (nullable)^|010-1111-1111
+              nullable: true
             jobPosition:
               type: string
-              description: 담당자 직급 (nullable)
-              example: 선임
-          description: ""
+              description: "담당자 직급(제약조건 - 최대길이: 50) (nullable)^|대리"
+              nullable: true
+          description: "담당자 정보 (nullable)^|ManagerUpdateRequest(name=최매니저, jobDuty=매\
+            니저, jobPosition=대리, department=전자판매A, phoneNo=010-1111-1111, email=)"
         business:
           type: object
           properties:
             condition:
               type: string
-              description: 업태 (nullable)
-              example: 도소매
+              description: "업태(제약조건 - 최대길이: 50) (nullable)^|업태"
+              nullable: true
             registrationNo:
               type: string
-              description: 사업자 등록번호 (nullable)
-              example: "1234567890"
+              description: "사업자 등록번호(제약조건 - 최대길이: 30) (nullable)^|1234567890"
+              nullable: true
             type:
               type: string
-              description: 업종 (nullable)
-              example: 전자상거래업
+              description: "업종(제약조건 - 최대길이: 50) (nullable)^|업종"
+              nullable: true
+            ecommerceBusinessCode:
+              type: string
+              description: "관세청 전자상거래업자 부호(제약조건 - 영문/숫자 9자리, 하이픈 입력 허용(저장 시 제거)) (nullable)^|null"
+              nullable: true
             onlineMarketingDeclarationNo:
               type: string
-              description: 통신판매 신고번호 (nullable)
-              example: 2023-경기성남-0001
-          description: ""
+              description: "통신판매 신고번호(제약조건 - 최대길이: 50) (nullable)^|111"
+              nullable: true
+          description: "사업자 정보 (nullable)^|BusinessUpdateRequest(registrationNo=1234567890,\
+            \ condition=업태, type=업종, onlineMarketingDeclarationNo=111, ecommerceBusinessCode=null)"
         permittedIpAddress:
           type: string
-          description: 접속 허용 IP 주소
-          example: ""
-        partnerName:
-          type: string
-          description: 파트너명 (nullable)
-          example: 홍길동
-        internationalCode:
-          type: object
-          properties:
-            ibanCode:
-              type: string
-              description: IBAN Code (nullable)
-              example: ""
-            abaRoutingNo:
-              type: string
-              description: ABA / Routing No. (nullable)
-              example: ""
-            swiftCode:
-              type: string
-              description: SWIFT Code (nullable)
-              example: ""
-            bsbCode:
-              type: string
-              description: BSB Code (nullable)
-              example: ""
-          description: ""
+          description: 접속 허용 IP 주소 (nullable)^|
+          nullable: true
         privacyManager:
           type: object
           properties:
             name:
               type: string
-              description: 개인정보 관리 담당자명 (nullable)
-              example: 박보호
+              description: "개인정보 관리 담당자명(제약조건 - 최대길이: 45) (nullable)^|개인정보책임자"
+              nullable: true
             phoneNo:
               type: string
-              description: 개인정보 관리 담당자 전화번호
-              example: "01013572468"
-          description: ""
+              description: 개인정보 관리 담당자 전화번호 (nullable)^|01012341234
+              nullable: true
+          description: "개인정보 관리 책임자 정보 (nullable)^|PrivacyManagerUpdateRequest(name=개\
+            인정보책임자, phoneNo=01012341234)"
         sellerTaxationType:
           type: string
-          description: 과세 형태 (nullable)
-          example: NORMAL
+          description: 과세 형태 (nullable)^|NORMAL
+          nullable: true
+          enum:
+          - "NORMAL: 일반과세자"
+          - "SIMPLE: 간이과세자"
+          - "VAT_FREE: 부가세 면세사업자"
+          - "CORPORATION: 법인사업자"
+          - "FREE_CORPORATION: 면세법인사업자"
+          - "ETC: 기타"
         companyName:
           type: string
-          description: 회사명 (nullable)
-          example: NCP
+          description: "회사명(제약조건 - 최대길이: 45) (nullable)^|test-company"
+          nullable: true
         settlementManager:
           type: object
           properties:
             name:
               type: string
-              description: 정산담당자 (nullable)
-              example: 최정산
+              description: "정산담당자 이름(제약조건 - 최대길이: 50) (nullable)^|정산담당자"
+              nullable: true
             email:
               type: string
-              description: 정산담당자 e메일 (nullable)
-              example: settlement.choi@nhn.com
+              description: 정산담당자 이메일 (nullable)^|abcd@gmail.com
+              nullable: true
             phoneNo:
               type: string
-              description: 정산담당자 전화번호
-              example: "01024681357"
-          description: ""
+              description: 정산담당자 전화번호 (nullable)^|01012341234
+              nullable: true
+          description: "정산 담당자 정보 (nullable)^|SettlementManagerUpdateRequest(name=정\
+            산담당자, phoneNo=01012341234, email=abcd@gmail.com)"
         office:
           type: object
           properties:
-            stateOrRegion:
-              type: string
-              description: 주 (해외) (nullable)
-              example: ""
             zipCode:
               type: string
-              description: 우편번호 (nullable)
-              example: "13487"
-            country:
-              type: string
-              description: 국가
-              example: KR
+              description: 우편번호 (nullable)^|12345
+              nullable: true
             address:
               type: string
-              description: 도로명주소 (한국) (nullable)
-              example: 경기도 성남시 분당구 대왕판교로645번길 16
+              description: 도로명주소 (nullable)^|서울시 구로구 디지털로 26길
+              nullable: true
             jibunDetail:
               type: string
-              description: 지번주소 상세 (한국) (nullable)
-              example: NHN 플레이뮤지엄 7층
-            city:
-              type: string
-              description: 도시 (해외) (nullable)
-              example: ""
+              description: 지번주소 상세 (nullable)^|도로명 주소 상세
+              nullable: true
             detailAddress:
               type: string
-              description: "도로명주소 상세 (한국) (nullable)^|(삼평동, NHN) 7층"
+              description: 도로명주소 상세 (nullable)^|72
+              nullable: true
             jibun:
               type: string
-              description: 지번주소 (한국) (nullable)
-              example: 경기도 성남시 분당구 삼평동 629
-          description: ""
-        supportsInternationalShipping:
-          type: boolean
-          description: 해외배송 여부
-          example: false
-        partnerNo:
-          type: number
-          description: 파트너 번호
-          example: 1
+              description: 지번주소 (nullable)^|도로명 주소
+              nullable: true
+          description: "사무실 주소 정보 (nullable)^|PartnerAddressUpdateRequest(zipCode=12345,\
+            \ address=서울시 구로구 디지털로 26길, detailAddress=72, jibun=도로명 주소, jibunDetail=도\
+            로명 주소 상세)"
         sampleUrl:
           type: string
-          description: 샘플 URL (nullable)
-          example: https://www.e-ncp.com.com/
+          description: 샘플 URL (nullable)^|sampleUrl
+          nullable: true
+        operationGroupNo:
+          type: number
+          description: 운영그룹 번호 (ENTERPRISE 플랜만 지정 가능) (nullable)^|1
+          nullable: true
+        faxNo:
+          type: string
+          description: "팩스 번호(제약조건 -최대길이: 50 ) (nullable)^|01234567890"
+          nullable: true
+        tradeBank:
+          type: object
+          properties:
+            depositorName:
+              type: string
+              description: "예금주 명(제약조건 - 최대길이: 50) (nullable)^|홍길동"
+              nullable: true
+            bank:
+              type: string
+              description: 은행코드 (nullable)^|KB
+              nullable: true
+              enum:
+              - "ANONYMOUS: 미확인은행"
+              - "KDB: 산업은행"
+              - "IBK: 기업은행"
+              - "KB: 국민은행"
+              - "KEB: 외환은행"
+              - "SUHYUP: 수협"
+              - "SUHYUP_LOCAL_BANK: 수협중앙회"
+              - "KEXIM: 수출입은행"
+              - "NH: NH농협은행"
+              - "NHLOCAL: 지역농축협"
+              - "WOORI: 우리은행"
+              - "SC: SC제일은행"
+              - "CITY: 한국씨티은행"
+              - "DAEGU: 아이엠뱅크"
+              - "PUSAN: 부산은행"
+              - "GWANGJU: 광주은행"
+              - "JEJU: 제주은행"
+              - "JEONBUK: 전북은행"
+              - "GYEONGNAM: 경남은행"
+              - "KFCC: 새마을금고"
+              - "CU: 신협"
+              - "SANGHO: 상호저축은행"
+              - "HSBC: HSBC은행"
+              - "DEUTSCHE: 도이치은행"
+              - "NFCF: 산림조합중앙회"
+              - "EPOST: 우체국"
+              - "KEBHANA: KEB하나은행"
+              - "SHINHAN: 신한은행"
+              - "KBANK: 케이뱅크"
+              - "KAKAO: 카카오뱅크"
+              - "TOSS: 토스뱅크"
+              - "YUANTA: 유안타증권"
+              - "KBSEC: KB증권"
+              - "MIRAE: 미래에셋증권"
+              - "MIRAEDAEWOO: 미래에셋대우증권"
+              - "SAMSUNG: 삼성증권"
+              - "HANKOOK: 한국투자증권"
+              - "NH_INVEST: NH투자증권"
+              - "KYOBO: 교보증권"
+              - "HI_INVEST: 하이투자증권"
+              - "HMC_INVEST: HMC투자증권"
+              - "KIWOOM: 키움증권"
+              - "EBEST: 이베스트투자증권"
+              - "SK: SK증권"
+              - "DAISHIN: 대신증권"
+              - "SOLOMON_INVEST: 솔로몬증권"
+              - "HANHWA: 한화투자증권"
+              - "HANA_INVEST: 하나금융투자"
+              - "SHINHAN_INVEST: 신한금융투자"
+              - "DONGBU: DB금융투자"
+              - "EUGENE_INVEST: 유진투자증권"
+              - "MERITZ_COMPREHENSIVE: 메리츠종합금융증권"
+              - "BOOKOOK: 부국증권"
+              - "SHINYOUNG: 신영증권"
+              - "CAPE: 케이프투자증권"
+              - "MIZUHO: 미즈호은행"
+              - "UFJ: UFJ은행"
+              - "SMBC: 미쓰이스미토모은행"
+              - "RESONA: 리소나은행"
+            bankName:
+              type: string
+              description: "은행명(제약조건 - 최대길이: 50) (nullable)^|국민은행"
+              nullable: true
+            account:
+              type: string
+              description: "계좌번호(제약조건 - 최대길이: 100) (nullable)^|12341234"
+              nullable: true
+          description: "계좌정보 (nullable)^|BankUpdateRequest(bank=KB, bankName=국민은행\
+            , account=12341234, depositorName=홍길동)"
+        representative:
+          type: object
+          properties:
+            name:
+              type: string
+              description: "대표자 이름(제약조건 - 최대길이: 50) (nullable)^|대표자이름"
+              nullable: true
+            email:
+              type: string
+              description: 대표자 이메일 (nullable)^|abcd@gmail.com
+              nullable: true
+            phoneNo:
+              type: string
+              description: 대표자 전화번호 (nullable)^|01012341234
+              nullable: true
+          description: "대표자 정보 (nullable)^|RepresentativeUpdateRequest(name=대표자이름\
+            , phoneNo=01012341234, email=abcd@gmail.com)"
+    currencies-currencyCode876039001:
+      required:
+      - exchangeRate
+      type: object
+      properties:
+        exchangeRate:
+          type: number
+          description: 비율^|1.3560000000000000941469124882132746279239654541015625
+    partners1677836238:
+      required:
+      - commissionRate
+      - companyName
+      - merchandiserNo
+      - partnerName
+      - promotionAgreedYn
+      - sellerTaxationType
+      type: object
+      properties:
+        csManager:
+          type: object
+          properties:
+            csManagerEmail:
+              type: string
+              description: 파트너 CS 담당자 email (nullable)^|nhn@nhn.com
+              nullable: true
+            csManagerOperationInfo:
+              type: string
+              description: "파트너 CS 운영시간(제약조건 - 최대길이: 255) (nullable)^|평일 10:00 ~ 19:00"
+              nullable: true
+            csManagerName:
+              type: string
+              description: "파트너 CS 담당자명(제약조건 - 최대길이: 30) (nullable)^|홍길동"
+              nullable: true
+            csManagerPhoneNo:
+              type: string
+              description: 파트너 CS 담당자 전화번호 (nullable)^|1800-3859
+              nullable: true
+        commissionRate:
+          type: number
+          description: "수수료율 (default : 0, 졔약조건 - 최소: 0.00, 최대:99.9)^|0"
+        merchandiserNo:
+          type: number
+          description: 담당 MD^|2345
+        manager:
+          type: object
+          properties:
+            jobDuty:
+              type: string
+              description: "담당자 직책(제약조건 - 최대길이: 50) (nullable)^|매니저"
+              nullable: true
+            name:
+              type: string
+              description: "담당자 이름(제약조건 - 최대길이: 30) (nullable)^|최매니저"
+              nullable: true
+            department:
+              type: string
+              description: "담당자 부서(제약조건 - 최대길이: 50) (nullable)^|전자판매A"
+              nullable: true
+            email:
+              type: string
+              description: 담당자 이메일 (nullable)^|
+              nullable: true
+            phoneNo:
+              type: string
+              description: 담당자 전화번호 (nullable)^|010-1111-1111
+              nullable: true
+            jobPosition:
+              type: string
+              description: "담당자 직급(제약조건 - 최대길이: 50) (nullable)^|대리"
+              nullable: true
+        business:
+          required:
+          - condition
+          - onlineMarketingDeclarationNo
+          - registrationNo
+          - type
+          type: object
+          properties:
+            condition:
+              type: string
+              description: "업태(제약조건 - 최대길이: 50)^|업태"
+            registrationNo:
+              type: string
+              description: "사업자 등록번호(제약조건 - 최대길이: 30)^|1234567890"
+            type:
+              type: string
+              description: "업종(제약조건 - 최대길이: 50)^|업종"
+            ecommerceBusinessCode:
+              type: string
+              description: "관세청 전자상거래업자 부호(제약조건 - 영문/숫자 9자리, 하이픈 입력 허용(저장 시 제거)) (nullable)^|null"
+              nullable: true
+            onlineMarketingDeclarationNo:
+              type: string
+              description: "통신판매 신고번호(제약조건 - 최대길이: 50)^|111"
+        partnerName:
+          type: string
+          description: 파트너명(제약 조건 - 파트너명 최대길이:63^|partner-name
+        privacyManager:
+          type: object
+          properties:
+            name:
+              type: string
+              description: "개인정보 관리 담당자명(제약조건 - 최대길이: 45) (nullable)^|개인정보책임자"
+              nullable: true
+            phoneNo:
+              type: string
+              description: 개인정보 관리 담당자 전화번호 (nullable)^|01012341234
+              nullable: true
+        sellerTaxationType:
+          type: string
+          description: 과세 형태^|NORMAL
+          enum:
+          - "NORMAL: 일반과세자"
+          - "SIMPLE: 간이과세자"
+          - "VAT_FREE: 부가세 면세사업자"
+          - "CORPORATION: 법인사업자"
+          - "FREE_CORPORATION: 면세법인사업자"
+          - "ETC: 기타"
+        companyName:
+          type: string
+          description: "회사명(제약조건 - 최대길이: 45)^|test-company"
+        admin:
+          required:
+          - email
+          - externalAccessEnabled
+          - id
+          - jobDuty
+          - mobileNo
+          - name
+          - password
+          - phoneNo
+          type: object
+          properties:
+            departmentName:
+              type: string
+              description: 마스터 부서 (nullable)^|개발부
+              nullable: true
+            password:
+              type: string
+              description: "마스터 패스워드(제약조건 - 최소길이: 8, 최대길이: 20)^|admin!@#123"
+            jobDuty:
+              type: string
+              description: 마스터 어드민 직책^|jobDuty
+            name:
+              type: string
+              description: "마스터 어드민 이름(제약조건 - 최대길이: 50)^|admin-test"
+            mobileNo:
+              type: string
+              description: 마스터 어드민 핸드폰번호^|010-1234-1234
+            id:
+              type: string
+              description: "마스터 어드민 아이디(제약조건 - 최소길이: 5, 최대길이: 20)^|adminTest"
+            phoneNo:
+              type: string
+              description: 마스터 어드민 전화번호^|010-1234-1234
+            email:
+              type: string
+              description: 마스터 어드민 이메일^|email@aa.cc
+            externalAccessEnabled:
+              type: boolean
+              description: "마스터 어드민 외부 접속 허용 여부 (default : true)^|false"
+            jobPosition:
+              type: string
+              description: 마스터 직급 (nullable)^|대리
+              nullable: true
+        partnerMappingKey:
+          type: string
+          description: 파트너 매핑키 (nullable)^|null
+          nullable: true
+        settlementManager:
+          required:
+          - email
+          - name
+          - phoneNo
+          type: object
+          properties:
+            name:
+              type: string
+              description: "정산담당자 이름(제약조건 - 최대길이: 50)^|정산담당자"
+            email:
+              type: string
+              description: 정산담당자 이메일^|abcd@gmail.com
+            phoneNo:
+              type: string
+              description: 정산담당자 전화번호^|01012341234
+        office:
+          required:
+          - streetAddress1
+          - streetAddress2
+          - zipCode
+          type: object
+          properties:
+            jibunAddress1:
+              type: string
+              description: 지번주소 (nullable)^|도로명 주소
+              nullable: true
+            zipCode:
+              type: string
+              description: 우편번호^|12345
+            jibunAddress2:
+              type: string
+              description: 지번주소 상세 (nullable)^|도로명 주소 상세
+              nullable: true
+            streetAddress1:
+              type: string
+              description: 도로명주소^|서울시 구로구 디지털로 26길
+            streetAddress2:
+              type: string
+              description: 도로명주소 상세^|72
+        operationGroupNo:
+          type: number
+          description: 운영그룹 번호 (ENTERPRISE 플랜에서만 지정 가능) (nullable)^|1
+          nullable: true
         settlementConfig:
+          required:
+          - settlementPeriodType
           type: object
           properties:
             overseasSettlementDayOfWeek:
               type: string
-              description: 해외파트너 주 정산요일 (nullable)
-              example: "null"
-            domesticProvisionRate:
-              type: number
-              description: 국내파트너 지급비율
-              example: 100
+              description: 해외파트너 주 정산요일 (nullable)^|MONDAY
+              nullable: true
             domesticSettlementDay:
               type: number
-              description: 국내파트너 정산예정일 (nullable)
-              example: 5
+              description: 국내파트너 정산예정일 (nullable)^|5
+              nullable: true
             domesticSettlementHolidayType:
               type: string
-              description: 국내파트너 휴일 정산타입 (nullable)
-              example: YESTERDAY
+              description: 국내파트너 휴일 정산타입 (nullable)^|YESTERDAY
+              nullable: true
               enum:
               - "TOMORROW: 익일"
               - "YESTERDAY: 전일"
             overseasSettlementDay:
               type: number
-              description: 해외파트너 정산예정일 (nullable)
-              example: 5
+              description: 해외파트너 정산예정일 (nullable)^|5
+              nullable: true
             overseasSettlementHolidayType:
               type: string
-              description: 해외파트너 휴일 정산타입 (nullable)
-              example: YESTERDAY
+              description: 해외파트너 휴일 정산타입 (nullable)^|YESTERDAY
+              nullable: true
               enum:
               - "TOMORROW: 익일"
               - "YESTERDAY: 전일"
             domesticSettlementDayOfWeek:
               type: string
-              description: 국내파트너 주 정산요일 (nullable)
-              example: "null"
-            overseasProvisionRate:
-              type: number
-              description: 해외파트너 지급비율
-              example: 100
+              description: 국내파트너 주 정산요일 (nullable)^|FRIDAY
+              nullable: true
             settlementPeriodType:
               type: string
-              description: 정산유형
-              example: MONTH
+              description: 정산유형^|MONTH
+              enum:
+              - "DAY: 일 정산"
+              - "WEEK: 주 정산"
+              - "MONTH: 월 정산"
+        faxNo:
+          type: string
+          description: "팩스 번호(제약조건 -최대길이: 50 ) (nullable)^|01234567890"
+          nullable: true
+        tradeBank:
+          required:
+          - account
+          - depositorName
+          type: object
+          properties:
+            depositorName:
+              type: string
+              description: "예금주 명(제약조건 - 최대길이: 50)^|홍길동"
+            bank:
+              type: string
+              description: 은행코드 (nullable)^|KB
+              nullable: true
+              enum:
+              - "ANONYMOUS: 미확인은행"
+              - "KDB: 산업은행"
+              - "IBK: 기업은행"
+              - "KB: 국민은행"
+              - "KEB: 외환은행"
+              - "SUHYUP: 수협"
+              - "SUHYUP_LOCAL_BANK: 수협중앙회"
+              - "KEXIM: 수출입은행"
+              - "NH: NH농협은행"
+              - "NHLOCAL: 지역농축협"
+              - "WOORI: 우리은행"
+              - "SC: SC제일은행"
+              - "CITY: 한국씨티은행"
+              - "DAEGU: 아이엠뱅크"
+              - "PUSAN: 부산은행"
+              - "GWANGJU: 광주은행"
+              - "JEJU: 제주은행"
+              - "JEONBUK: 전북은행"
+              - "GYEONGNAM: 경남은행"
+              - "KFCC: 새마을금고"
+              - "CU: 신협"
+              - "SANGHO: 상호저축은행"
+              - "HSBC: HSBC은행"
+              - "DEUTSCHE: 도이치은행"
+              - "NFCF: 산림조합중앙회"
+              - "EPOST: 우체국"
+              - "KEBHANA: KEB하나은행"
+              - "SHINHAN: 신한은행"
+              - "KBANK: 케이뱅크"
+              - "KAKAO: 카카오뱅크"
+              - "TOSS: 토스뱅크"
+              - "YUANTA: 유안타증권"
+              - "KBSEC: KB증권"
+              - "MIRAE: 미래에셋증권"
+              - "MIRAEDAEWOO: 미래에셋대우증권"
+              - "SAMSUNG: 삼성증권"
+              - "HANKOOK: 한국투자증권"
+              - "NH_INVEST: NH투자증권"
+              - "KYOBO: 교보증권"
+              - "HI_INVEST: 하이투자증권"
+              - "HMC_INVEST: HMC투자증권"
+              - "KIWOOM: 키움증권"
+              - "EBEST: 이베스트투자증권"
+              - "SK: SK증권"
+              - "DAISHIN: 대신증권"
+              - "SOLOMON_INVEST: 솔로몬증권"
+              - "HANHWA: 한화투자증권"
+              - "HANA_INVEST: 하나금융투자"
+              - "SHINHAN_INVEST: 신한금융투자"
+              - "DONGBU: DB금융투자"
+              - "EUGENE_INVEST: 유진투자증권"
+              - "MERITZ_COMPREHENSIVE: 메리츠종합금융증권"
+              - "BOOKOOK: 부국증권"
+              - "SHINYOUNG: 신영증권"
+              - "CAPE: 케이프투자증권"
+              - "MIZUHO: 미즈호은행"
+              - "UFJ: UFJ은행"
+              - "SMBC: 미쓰이스미토모은행"
+              - "RESONA: 리소나은행"
+            bankName:
+              type: string
+              description: "은행명(제약조건 - 최대길이: 50) (nullable)^|국민은행"
+              nullable: true
+            account:
+              type: string
+              description: "계좌번호(제약조건 - 최대길이: 100)^|12341234"
+        promotionAgreedYn:
+          type: boolean
+          description: "마케팅 수신동의 여부 (default : true)^|true"
+        representative:
+          required:
+          - email
+          - name
+          - phoneNo
+          type: object
+          properties:
+            name:
+              type: string
+              description: "대표자 이름(제약조건 - 최대길이: 50)^|대표자이름"
+            email:
+              type: string
+              description: 대표자 이메일^|abcd@gmail.com
+            phoneNo:
+              type: string
+              description: 대표자 전화번호^|01012341234
+    partners2123344608:
+      required:
+      - partnerNo
+      type: object
+      properties:
+        partnerNo:
+          type: number
+          description: 생성된 파트너 번호^|1
+    contracts-partnerNo-1667650392:
+      required:
+      - merchandiserNo
+      type: object
+      properties:
+        commissionRate:
+          type: number
+          description: "수수료율 ( null일 시, 변경 없음 ) (nullable)^|10"
+          nullable: true
+        merchandiserNo:
+          type: number
+          description: 신규 거래 진행 쇼핑몰 MD 의 운영자 번호^|10
+        settlementConfig:
+          required:
+          - settlementPeriodType
+          type: object
+          properties:
+            overseasSettlementDayOfWeek:
+              type: string
+              description: 해외파트너 주 정산요일 (nullable)^|MONDAY
+              nullable: true
+            domesticSettlementDay:
+              type: number
+              description: 국내파트너 정산예정일 (nullable)^|5
+              nullable: true
+            domesticSettlementHolidayType:
+              type: string
+              description: 국내파트너 휴일 정산타입 (nullable)^|YESTERDAY
+              nullable: true
+              enum:
+              - "TOMORROW: 익일"
+              - "YESTERDAY: 전일"
+            overseasSettlementDay:
+              type: number
+              description: 해외파트너 정산예정일 (nullable)^|5
+              nullable: true
+            overseasSettlementHolidayType:
+              type: string
+              description: 해외파트너 휴일 정산타입 (nullable)^|YESTERDAY
+              nullable: true
+              enum:
+              - "TOMORROW: 익일"
+              - "YESTERDAY: 전일"
+            domesticSettlementDayOfWeek:
+              type: string
+              description: 국내파트너 주 정산요일 (nullable)^|FRIDAY
+              nullable: true
+            settlementPeriodType:
+              type: string
+              description: 정산유형^|MONTH
+              enum:
+              - "DAY: 일 정산"
+              - "WEEK: 주 정산"
+              - "MONTH: 월 정산"
+          description: 정산 설정
+        contractType:
+          type: string
+          description: "계약 유형 - (ELECTRONIC: 전자계약, HANDWRITING: 수기계약) (nullable)^|null"
+          nullable: true
+        additionalInfo:
+          type: string
+          description: "추가 정보(jsonString 형식) (nullable)^|{\"key\": \"value\"}"
+          nullable: true
+        memo:
+          type: string
+          description: 전달 메모 (nullable)^|null
+          nullable: true
+        contractContent:
+          type: string
+          description: 입점 계약서 (nullable)^|<p>입점계약서</p>
+          nullable: true
+    contracts-216965276:
+      required:
+      - commissionRate
+      - partnerNo
+      type: object
+      properties:
+        partnerNo:
+          type: number
+          description: 파트너 번호^|5
+        commissionRate:
+          type: number
+          description: 수수료율^|10
+        merchandiserNo:
+          type: number
+          description: 신규 거래 진행 쇼핑몰 MD 의 운영자 번호 - null인 경우 해당 몰의 대표 운영자로 지정 (nullable)^|10
+          nullable: true
+        operationGroupNo:
+          type: number
+          description: 운영그룹 번호 (ENTERPRISE 플랜에서만 지정 가능) (nullable)^|1
+          nullable: true
+        settlementConfig:
+          required:
+          - settlementPeriodType
+          type: object
+          properties:
+            overseasSettlementDayOfWeek:
+              type: string
+              description: 해외파트너 주 정산요일 (nullable)^|MONDAY
+              nullable: true
+            domesticSettlementDay:
+              type: number
+              description: 국내파트너 정산예정일 (nullable)^|5
+              nullable: true
+            domesticSettlementHolidayType:
+              type: string
+              description: 국내파트너 휴일 정산타입 (nullable)^|YESTERDAY
+              nullable: true
+              enum:
+              - "TOMORROW: 익일"
+              - "YESTERDAY: 전일"
+            overseasSettlementDay:
+              type: number
+              description: 해외파트너 정산예정일 (nullable)^|5
+              nullable: true
+            overseasSettlementHolidayType:
+              type: string
+              description: 해외파트너 휴일 정산타입 (nullable)^|YESTERDAY
+              nullable: true
+              enum:
+              - "TOMORROW: 익일"
+              - "YESTERDAY: 전일"
+            domesticSettlementDayOfWeek:
+              type: string
+              description: 국내파트너 주 정산요일 (nullable)^|FRIDAY
+              nullable: true
+            settlementPeriodType:
+              type: string
+              description: 정산유형^|MONTH
+              enum:
+              - "DAY: 일 정산"
+              - "WEEK: 주 정산"
+              - "MONTH: 월 정산"
+          description: 정산 설정
+        contractType:
+          type: string
+          description: "계약 유형 - (ELECTRONIC: 전자계약, HANDWRITING: 수기계약) (nullable)^|null"
+          nullable: true
+        additionalInfo:
+          type: string
+          description: "추가 정보(jsonString 형식) (nullable)^|{\"key\": \"value\"}"
+          nullable: true
+        memo:
+          type: string
+          description: 전달 메모 (nullable)^|null
+          nullable: true
+        contractContent:
+          type: string
+          description: 입점 계약서 (nullable)^|<p>입점계약서</p>
+          nullable: true
+    admins-308708340:
+      required:
+      - authorityGroupName
+      - permitsPrivateInformation
+      type: object
+      properties:
+        authorityGroupName:
+          type: string
+          description: 권한그룹명^|권한그룹명
+        permitsPrivateInformation:
+          type: boolean
+          description: 개인정보 열람가능 여부^|false
+    configurations-admin-domains1755003981:
+      type: array
+      items:
+        required:
+        - deviceType
+        - domain
+        - mallId
+        - mallNo
+        - ssl
+        type: object
+        properties:
+          deviceType:
+            type: string
+            description: 디바이스 타입^|PC
+          mallId:
+            type: string
+            description: 쇼핑몰 ID^|abc
+          domain:
+            type: string
+            description: 대표 도메인^|abc.com
+          mallNo:
+            type: number
+            description: 쇼핑몰 번호^|1
+          ssl:
+            type: boolean
+            description: 보안서버 사용여부^|true
+    partners-partnerNo1138949786:
+      required:
+      - countryCode
+      - csManager
+      - partnerNo
+      - partnerStatus
+      - partnerType
+      - permittedIpAddress
+      - settlementConfig
+      - supportsInternationalShipping
+      type: object
+      properties:
+        csManager:
+          required:
+          - email
+          - name
+          - operationInfo
+          - phoneNo
+          type: object
+          properties:
+            operationInfo:
+              type: string
+              description: CS 운영시간^|평일 10:00 ~ 19:00
+            name:
+              type: string
+              description: 담당자명^|홍길동
+            email:
+              type: string
+              description: 담당자 email^|nhn@nhn.com
+            phoneNo:
+              type: string
+              description: 담당자 전화번호^|1800-3859
+          description: "고객 CS 운영자 정보^|PartnerCsManager(name=홍길동, phoneNo=1800-3859,\
+            \ email=nhn@nhn.com, operationInfo=평일 10:00 ~ 19:00)"
+        partnerStatus:
+          type: string
+          description: 파트너 상태^|ACTIVE
+        masterAdminNo:
+          type: number
+          description: 계약 담당자(마스터 어드민) 번호 (nullable)^|1
+          nullable: true
+        manager:
+          required:
+          - phoneNo
+          type: object
+          properties:
+            jobDuty:
+              type: string
+              description: 담당자 직책 (nullable)^|담당자
+              nullable: true
+            name:
+              type: string
+              description: 담당자명 (nullable)^|이관리
+              nullable: true
+            department:
+              type: string
+              description: 담당자 부서 (nullable)^|커머스 사업본부
+              nullable: true
+            email:
+              type: string
+              description: 담당자 e메일 주소 (nullable)^|manager.lee@nhn.com
+              nullable: true
+            phoneNo:
+              type: string
+              description: 담당자 전화번호^|01056785678
+            jobPosition:
+              type: string
+              description: 담당자 직급 (nullable)^|선임
+              nullable: true
+        business:
+          type: object
+          properties:
+            condition:
+              type: string
+              description: 업태 (nullable)^|도소매
+              nullable: true
+            registrationNo:
+              type: string
+              description: 사업자 등록번호 (nullable)^|1234567890
+              nullable: true
+            type:
+              type: string
+              description: 업종 (nullable)^|전자상거래업
+              nullable: true
+            ecommerceBusinessCode:
+              type: string
+              description: "관세청 전자상거래업자 부호 (하이픈 표기, 예: K-26-000074) (nullable)^|null"
+              nullable: true
+            onlineMarketingDeclarationNo:
+              type: string
+              description: 통신판매 신고번호 (nullable)^|2023-경기성남-0001
+              nullable: true
+        permittedIpAddress:
+          type: string
+          description: 접속 허용 IP 주소^|
+        partnerName:
+          type: string
+          description: 파트너명 (nullable)^|홍길동
+          nullable: true
+        internationalCode:
+          type: object
+          properties:
+            ibanCode:
+              type: string
+              description: IBAN Code (nullable)^|
+              nullable: true
+            abaRoutingNo:
+              type: string
+              description: ABA / Routing No. (nullable)^|
+              nullable: true
+            swiftCode:
+              type: string
+              description: SWIFT Code (nullable)^|
+              nullable: true
+            bsbCode:
+              type: string
+              description: BSB Code (nullable)^|
+              nullable: true
+        privacyManager:
+          required:
+          - phoneNo
+          type: object
+          properties:
+            name:
+              type: string
+              description: 개인정보 관리 담당자명 (nullable)^|박보호
+              nullable: true
+            phoneNo:
+              type: string
+              description: 개인정보 관리 담당자 전화번호^|01013572468
+        sellerTaxationType:
+          type: string
+          description: 과세 형태 (nullable)^|NORMAL
+          nullable: true
+        companyName:
+          type: string
+          description: 회사명 (nullable)^|NCP
+          nullable: true
+        settlementManager:
+          required:
+          - phoneNo
+          type: object
+          properties:
+            name:
+              type: string
+              description: 정산담당자 (nullable)^|최정산
+              nullable: true
+            email:
+              type: string
+              description: 정산담당자 e메일 (nullable)^|settlement.choi@nhn.com
+              nullable: true
+            phoneNo:
+              type: string
+              description: 정산담당자 전화번호^|01024681357
+        office:
+          required:
+          - country
+          type: object
+          properties:
+            stateOrRegion:
+              type: string
+              description: 주 (해외) (nullable)^|
+              nullable: true
+            zipCode:
+              type: string
+              description: 우편번호 (nullable)^|13487
+              nullable: true
+            country:
+              type: string
+              description: 국가^|KR
+            address:
+              type: string
+              description: 도로명주소 (한국) (nullable)^|경기도 성남시 분당구 대왕판교로645번길 16
+              nullable: true
+            jibunDetail:
+              type: string
+              description: 지번주소 상세 (한국) (nullable)^|NHN 플레이뮤지엄 7층
+              nullable: true
+            city:
+              type: string
+              description: 도시 (해외) (nullable)^|
+              nullable: true
+            detailAddress:
+              type: string
+              description: "도로명주소 상세 (한국) (nullable)^|(삼평동, NHN) 7층"
+              nullable: true
+            jibun:
+              type: string
+              description: 지번주소 (한국) (nullable)^|경기도 성남시 분당구 삼평동 629
+              nullable: true
+        supportsInternationalShipping:
+          type: boolean
+          description: 해외배송 여부^|false
+        partnerNo:
+          type: number
+          description: 파트너 번호^|1
+        sampleUrl:
+          type: string
+          description: 샘플 URL (nullable)^|https://www.e-ncp.com.com/
+          nullable: true
+        settlementConfig:
+          required:
+          - domesticProvisionRate
+          - overseasProvisionRate
+          - settlementPeriodType
+          type: object
+          properties:
+            overseasSettlementDayOfWeek:
+              type: string
+              description: 해외파트너 주 정산요일 (nullable)^|null
+              nullable: true
+            domesticProvisionRate:
+              type: number
+              description: 국내파트너 지급비율^|100
+            domesticSettlementDay:
+              type: number
+              description: 국내파트너 정산예정일 (nullable)^|5
+              nullable: true
+            domesticSettlementHolidayType:
+              type: string
+              description: 국내파트너 휴일 정산타입 (nullable)^|YESTERDAY
+              nullable: true
+              enum:
+              - "TOMORROW: 익일"
+              - "YESTERDAY: 전일"
+            overseasSettlementDay:
+              type: number
+              description: 해외파트너 정산예정일 (nullable)^|5
+              nullable: true
+            overseasSettlementHolidayType:
+              type: string
+              description: 해외파트너 휴일 정산타입 (nullable)^|YESTERDAY
+              nullable: true
+              enum:
+              - "TOMORROW: 익일"
+              - "YESTERDAY: 전일"
+            domesticSettlementDayOfWeek:
+              type: string
+              description: 국내파트너 주 정산요일 (nullable)^|null
+              nullable: true
+            overseasProvisionRate:
+              type: number
+              description: 해외파트너 지급비율^|100
+            settlementPeriodType:
+              type: string
+              description: 정산유형^|MONTH
               enum:
               - "DAY: 일 정산"
               - "WEEK: 주 정산"
@@ -2360,58 +3671,65 @@ components:
             \ overseasSettlementHolidayType=YESTERDAY, overseasSettlementDayOfWeek=null)"
         faxNo:
           type: string
-          description: 팩스 번호 (nullable)
-          example: ""
+          description: 팩스 번호 (nullable)^|
+          nullable: true
         countryCode:
           type: string
-          description: 국가 코드
-          example: KR
+          description: 국가 코드^|KR
         masterAdminSummary:
+          required:
+          - adminId
+          - adminName
+          - adminNo
+          - adminRole
+          - adminStatus
+          - adminType
+          - departmentName
+          - email
+          - externalAccessEnabled
+          - jobDutyName
+          - jobPositionName
+          - mobileNo
+          - permittedIpAddresses
+          - phoneCertificationYn
+          - phoneNo
           type: object
           properties:
             departmentName:
               type: string
-              description: 부서
-              example: ""
+              description: 부서^|
             expireDateTime:
               type: string
-              description: 만료일 (nullable)
-              example: "null"
+              description: 만료일 (nullable)^|null
+              nullable: true
             adminNo:
               type: number
-              description: 어드민 번호
-              example: 1
+              description: 어드민 번호^|1
             adminType:
               type: string
-              description: 어드민 타입
-              example: SERVICE
+              description: 어드민 타입^|SERVICE
             adminRole:
               type: string
-              description: 어드민 권한
-              example: MASTER
+              description: 어드민 권한^|MASTER
             mobileNo:
               type: string
-              description: 휴대전화번호
-              example: 010-1111-1111
+              description: 휴대전화번호^|010-1111-1111
             jobPositionName:
               type: string
-              description: 직급
-              example: ""
+              description: 직급^|
             phoneNo:
               type: string
-              description: 전화번호
-              example: 010-1111-1111
+              description: 전화번호^|010-1111-1111
             adminName:
               type: string
-              description: 운영자명
-              example: test
+              description: 운영자명^|test
             partnerNo:
               type: number
-              description: 파트너 번호 (nullable)
+              description: 파트너 번호 (nullable)^|null
+              nullable: true
             permittedIpAddresses:
               type: array
-              description: 접속 가능 IP
-              example: "[]"
+              description: "접속 가능 IP^|[]"
               items:
                 oneOf:
                 - type: object
@@ -2420,479 +3738,132 @@ components:
                 - type: number
             phoneCertificationYn:
               type: boolean
-              description: 휴대폰 인증 여부
-              example: false
+              description: 휴대폰 인증 여부^|false
             adminStatus:
               type: string
-              description: 어드민 상태
-              example: ACTIVE
+              description: 어드민 상태^|ACTIVE
             adminId:
               type: string
-              description: 어드민 Id
-              example: test
+              description: 어드민 Id^|test
             serviceNo:
               type: number
-              description: 서비스 번호 (nullable)
-              example: 3
+              description: 서비스 번호 (nullable)^|3
+              nullable: true
             jobDutyName:
               type: string
-              description: 직책
-              example: ""
+              description: 직책^|
             email:
               type: string
-              description: 이메일
-              example: nhn@nhncommerce.com
+              description: 이메일^|nhn@nhncommerce.com
             externalAccessEnabled:
               type: boolean
-              description: 외부접속 가능 여부
-              example: false
-          description: ""
+              description: 외부접속 가능 여부^|false
         tradeBank:
           type: object
           properties:
             depositorName:
               type: string
-              description: 예금주명 (nullable)
-              example: 최정산
+              description: 예금주명 (nullable)^|최정산
+              nullable: true
             bank:
               type: string
-              description: 은행 코드 (nullable)
-              example: SHINHAN
+              description: 은행 코드 (nullable)^|SHINHAN
+              nullable: true
             bankName:
               type: string
-              description: 은행명 (nullable)
-              example: 신한은행
+              description: 은행명 (nullable)^|신한은행
+              nullable: true
             account:
               type: string
-              description: 계좌번호 (nullable)
-              example: "110123123456"
-          description: ""
+              description: 계좌번호 (nullable)^|110123123456
+              nullable: true
         partnerType:
           type: string
-          description: 파트너 타입
-          example: NORMAL
+          description: 파트너 타입^|NORMAL
         representative:
+          required:
+          - phoneNo
           type: object
           properties:
             name:
               type: string
-              description: 대표자명 (nullable)
-              example: 김대표
+              description: 대표자명 (nullable)^|김대표
+              nullable: true
             email:
               type: string
-              description: 대표 e메일 (nullable)
-              example: representative.kim@nhn.com
+              description: 대표 e메일 (nullable)^|representative.kim@nhn.com
+              nullable: true
             phoneNo:
               type: string
-              description: 대표전화번호
-              example: "01012341234"
-          description: ""
-      description: ""
-    partners-1165227605:
+              description: 대표전화번호^|01012341234
+    partners-exist-admin-id836666887:
+      required:
+      - result
       type: object
       properties:
-        csManager:
-          type: object
-          properties:
-            csManagerEmail:
-              type: string
-              description: 파트너 CS 담당자 email (nullable)
-              example: nhn@nhn.com
-            csManagerOperationInfo:
-              type: string
-              description: "파트너 CS 운영시간(제약조건 - 최대길이: 255) (nullable)"
-              example: 평일 10:00 ~ 19:00
-            csManagerName:
-              type: string
-              description: "파트너 CS 담당자명(제약조건 - 최대길이: 30) (nullable)"
-              example: 홍길동
-            csManagerPhoneNo:
-              type: string
-              description: 파트너 CS 담당자 전화번호 (nullable)
-              example: 1800-3859
-          description: ""
-        commissionRate:
-          type: number
-          description: "수수료율 (default : 0, 졔약조건 - 최소: 0.00, 최대:99.9)"
-          example: 0
-        merchandiserNo:
-          type: number
-          description: 담당 MD
-          example: 2345
-        manager:
-          type: object
-          properties:
-            jobDuty:
-              type: string
-              description: "담당자 직책(제약조건 - 최대길이: 50) (nullable)"
-              example: 매니저
-            name:
-              type: string
-              description: "담당자 이름(제약조건 - 최대길이: 30) (nullable)"
-              example: 최매니저
-            department:
-              type: string
-              description: "담당자 부서(제약조건 - 최대길이: 50) (nullable)"
-              example: 전자판매A
-            email:
-              type: string
-              description: 담당자 이메일 (nullable)
-              example: ""
-            phoneNo:
-              type: string
-              description: 담당자 전화번호 (nullable)
-              example: 010-1111-1111
-            jobPosition:
-              type: string
-              description: "담당자 직급(제약조건 - 최대길이: 50) (nullable)"
-              example: 대리
-          description: ""
-        business:
-          type: object
-          properties:
-            condition:
-              type: string
-              description: "업태(제약조건 - 최대길이: 50)"
-              example: 업태
-            registrationNo:
-              type: string
-              description: "사업자 등록번호(제약조건 - 최대길이: 30)"
-              example: "1234567890"
-            type:
-              type: string
-              description: "업종(제약조건 - 최대길이: 50)"
-              example: 업종
-            onlineMarketingDeclarationNo:
-              type: string
-              description: "통신판매 신고번호(제약조건 - 최대길이: 50)"
-              example: "111"
-          description: ""
-        partnerName:
-          type: string
-          description: 파트너명(제약 조건 - 파트너명 최대길이:63
-          example: partner-name
-        privacyManager:
-          type: object
-          properties:
-            name:
-              type: string
-              description: "개인정보 관리 담당자명(제약조건 - 최대길이: 45) (nullable)"
-              example: 개인정보책임자
-            phoneNo:
-              type: string
-              description: 개인정보 관리 담당자 전화번호 (nullable)
-              example: "01012341234"
-          description: ""
-        sellerTaxationType:
-          type: string
-          description: 과세 형태
-          example: NORMAL
-          enum:
-          - "NORMAL: 일반과세자"
-          - "SIMPLE: 간이과세자"
-          - "VAT_FREE: 부가세 면세사업자"
-          - "CORPORATION: 법인사업자"
-          - "FREE_CORPORATION: 면세법인사업자"
-          - "ETC: 기타"
-        companyName:
-          type: string
-          description: "회사명(제약조건 - 최대길이: 45)"
-          example: test-company
-        admin:
-          type: object
-          properties:
-            departmentName:
-              type: string
-              description: 마스터 부서 (nullable)
-              example: 개발부
-            password:
-              type: string
-              description: "마스터 패스워드(제약조건 - 최소길이: 8, 최대길이: 20)"
-              example: admin!@#123
-            jobDuty:
-              type: string
-              description: 마스터 어드민 직책
-              example: jobDuty
-            name:
-              type: string
-              description: "마스터 어드민 이름(제약조건 - 최대길이: 50)"
-              example: admin-test
-            mobileNo:
-              type: string
-              description: 마스터 어드민 핸드폰번호
-              example: 010-1234-1234
-            id:
-              type: string
-              description: "마스터 어드민 아이디(제약조건 - 최소길이: 5, 최대길이: 20)"
-              example: adminTest
-            phoneNo:
-              type: string
-              description: 마스터 어드민 전화번호
-              example: 010-1234-1234
-            email:
-              type: string
-              description: 마스터 어드민 이메일
-              example: email@aa.cc
-            externalAccessEnabled:
-              type: boolean
-              description: "마스터 어드민 외부 접속 허용 여부 (default : true)"
-              example: false
-            jobPosition:
-              type: string
-              description: 마스터 직급 (nullable)
-              example: 대리
-          description: ""
-        partnerMappingKey:
-          type: string
-          description: 파트너 매핑키 (nullable)
-          example: "null"
-        settlementManager:
-          type: object
-          properties:
-            name:
-              type: string
-              description: "정산담당자 이름(제약조건 - 최대길이: 50)"
-              example: 정산담당자
-            email:
-              type: string
-              description: 정산담당자 이메일
-              example: abcd@gmail.com
-            phoneNo:
-              type: string
-              description: 정산담당자 전화번호
-              example: "01012341234"
-          description: ""
-        office:
-          type: object
-          properties:
-            jibunAddress1:
-              type: string
-              description: 지번주소 (nullable)
-              example: 도로명 주소
-            zipCode:
-              type: string
-              description: 우편번호
-              example: "12345"
-            jibunAddress2:
-              type: string
-              description: 지번주소 상세 (nullable)
-              example: 도로명 주소 상세
-            streetAddress1:
-              type: string
-              description: 도로명주소
-              example: 서울시 구로구 디지털로 26길
-            streetAddress2:
-              type: string
-              description: 도로명주소 상세
-              example: "72"
-          description: ""
-        operationGroupNo:
-          type: number
-          description: 운영그룹 번호
-          example: 1
-        settlementConfig:
-          type: object
-          properties:
-            overseasSettlementDayOfWeek:
-              type: string
-              description: 해외파트너 주 정산요일 (nullable)
-              example: MONDAY
-            domesticSettlementDay:
-              type: number
-              description: 국내파트너 정산예정일 (nullable)
-              example: 5
-            domesticSettlementHolidayType:
-              type: string
-              description: 국내파트너 휴일 정산타입 (nullable)
-              example: YESTERDAY
-              enum:
-              - "TOMORROW: 익일"
-              - "YESTERDAY: 전일"
-            overseasSettlementDay:
-              type: number
-              description: 해외파트너 정산예정일 (nullable)
-              example: 5
-            overseasSettlementHolidayType:
-              type: string
-              description: 해외파트너 휴일 정산타입 (nullable)
-              example: YESTERDAY
-              enum:
-              - "TOMORROW: 익일"
-              - "YESTERDAY: 전일"
-            domesticSettlementDayOfWeek:
-              type: string
-              description: 국내파트너 주 정산요일 (nullable)
-              example: FRIDAY
-            settlementPeriodType:
-              type: string
-              description: 정산유형
-              example: MONTH
-              enum:
-              - "DAY: 일 정산"
-              - "WEEK: 주 정산"
-              - "MONTH: 월 정산"
-          description: ""
-        faxNo:
-          type: string
-          description: "팩스 번호(제약조건 -최대길이: 50 ) (nullable)"
-          example: "01234567890"
-        tradeBank:
-          type: object
-          properties:
-            depositorName:
-              type: string
-              description: "예금주 명(제약조건 - 최대길이: 50)"
-              example: 홍길동
-            bank:
-              type: string
-              description: 은행코드 (nullable)
-              example: KB
-              enum:
-              - "ANONYMOUS: 미확인은행"
-              - "KDB: 산업은행"
-              - "IBK: 기업은행"
-              - "KB: 국민은행"
-              - "KEB: 외환은행"
-              - "SUHYUP: 수협"
-              - "SUHYUP_LOCAL_BANK: 수협중앙회"
-              - "KEXIM: 수출입은행"
-              - "NH: NH농협은행"
-              - "NHLOCAL: 지역농축협"
-              - "WOORI: 우리은행"
-              - "SC: SC제일은행"
-              - "CITY: 한국씨티은행"
-              - "DAEGU: 대구은행"
-              - "PUSAN: 부산은행"
-              - "GWANGJU: 광주은행"
-              - "JEJU: 제주은행"
-              - "JEONBUK: 전북은행"
-              - "GYEONGNAM: 경남은행"
-              - "KFCC: 새마을금고"
-              - "CU: 신협"
-              - "SANGHO: 상호저축은행"
-              - "HSBC: HSBC은행"
-              - "DEUTSCHE: 도이치은행"
-              - "NFCF: 산림조합중앙회"
-              - "EPOST: 우체국"
-              - "KEBHANA: KEB하나은행"
-              - "SHINHAN: 신한은행"
-              - "KBANK: 케이뱅크"
-              - "KAKAO: 카카오뱅크"
-              - "TOSS: 토스뱅크"
-              - "YUANTA: 유안타증권"
-              - "KBSEC: KB증권"
-              - "MIRAE: 미래에셋증권"
-              - "MIRAEDAEWOO: 미래에셋대우증권"
-              - "SAMSUNG: 삼성증권"
-              - "HANKOOK: 한국투자증권"
-              - "NH_INVEST: NH투자증권"
-              - "KYOBO: 교보증권"
-              - "HI_INVEST: 하이투자증권"
-              - "HMC_INVEST: HMC투자증권"
-              - "KIWOOM: 키움증권"
-              - "EBEST: 이베스트투자증권"
-              - "SK: SK증권"
-              - "DAISHIN: 대신증권"
-              - "SOLOMON_INVEST: 솔로몬증권"
-              - "HANHWA: 한화투자증권"
-              - "HANA_INVEST: 하나금융투자"
-              - "SHINHAN_INVEST: 신한금융투자"
-              - "DONGBU: DB금융투자"
-              - "EUGENE_INVEST: 유진투자증권"
-              - "MERITZ_COMPREHENSIVE: 메리츠종합금융증권"
-              - "BOOKOOK: 부국증권"
-              - "SHINYOUNG: 신영증권"
-              - "CAPE: 케이프투자증권"
-              - "MIZUHO: 미즈호은행"
-              - "UFJ: UFJ은행"
-              - "SMBC: 미쓰이스미토모은행"
-              - "RESONA: 리소나은행"
-            bankName:
-              type: string
-              description: "은행명(제약조건 - 최대길이: 50) (nullable)"
-              example: 국민은행
-            account:
-              type: string
-              description: "계좌번호(제약조건 - 최대길이: 100)"
-              example: "12341234"
-          description: ""
-        promotionAgreedYn:
+        result:
           type: boolean
-          description: "마케팅 수신동의 여부 (default : true)"
-          example: true
-        representative:
-          type: object
-          properties:
-            name:
-              type: string
-              description: "대표자 이름(제약조건 - 최대길이: 50)"
-              example: 대표자이름
-            email:
-              type: string
-              description: 대표자 이메일
-              example: abcd@gmail.com
-            phoneNo:
-              type: string
-              description: 대표자 전화번호
-              example: "01012341234"
-          description: ""
-      description: ""
-    partners-temp1179850777:
+          description: 중복 확인 결과
+    partners-temp-1419166608:
+      required:
+      - adminEmail
+      - adminName
+      - commissionRate
+      - merchandiserNo
+      - partnerName
       type: object
       properties:
         adminName:
           type: string
-          description: 운영자명
-          example: 홍길동
+          description: 운영자명^|홍길동
         commissionRate:
           type: number
-          description: 수수료율
-          example: 1
+          description: 수수료율^|1
         merchandiserNo:
           type: number
-          description: 담당MD 운영자 번호
-          example: 10
+          description: 담당MD 운영자 번호^|10
         operationGroupNo:
           type: number
-          description: 운영그룹 번호
-          example: 1
+          description: 운영그룹 번호 (ENTERPRISE 플랜에서만 지정 가능) (nullable)^|1
+          nullable: true
         settlementConfig:
+          required:
+          - settlementPeriodType
           type: object
           properties:
             overseasSettlementDayOfWeek:
               type: string
-              description: 해외파트너 주 정산요일 (nullable)
-              example: MONDAY
+              description: 해외파트너 주 정산요일 (nullable)^|MONDAY
+              nullable: true
             domesticSettlementDay:
               type: number
-              description: 국내파트너 정산예정일 (nullable)
-              example: 5
+              description: 국내파트너 정산예정일 (nullable)^|5
+              nullable: true
             domesticSettlementHolidayType:
               type: string
-              description: 국내파트너 휴일 정산타입 (nullable)
-              example: YESTERDAY
+              description: 국내파트너 휴일 정산타입 (nullable)^|YESTERDAY
+              nullable: true
               enum:
               - "TOMORROW: 익일"
               - "YESTERDAY: 전일"
             overseasSettlementDay:
               type: number
-              description: 해외파트너 정산예정일 (nullable)
-              example: 5
+              description: 해외파트너 정산예정일 (nullable)^|5
+              nullable: true
             overseasSettlementHolidayType:
               type: string
-              description: 해외파트너 휴일 정산타입 (nullable)
-              example: YESTERDAY
+              description: 해외파트너 휴일 정산타입 (nullable)^|YESTERDAY
+              nullable: true
               enum:
               - "TOMORROW: 익일"
               - "YESTERDAY: 전일"
             domesticSettlementDayOfWeek:
               type: string
-              description: 국내파트너 주 정산요일 (nullable)
-              example: FRIDAY
+              description: 국내파트너 주 정산요일 (nullable)^|FRIDAY
+              nullable: true
             settlementPeriodType:
               type: string
-              description: 정산유형
-              example: MONTH
+              description: 정산유형^|MONTH
               enum:
               - "DAY: 일 정산"
               - "WEEK: 주 정산"
@@ -2900,98 +3871,77 @@ components:
           description: 정산 설정
         partnerName:
           type: string
-          description: 파트너명
-          example: 신규 파트너
+          description: 파트너명^|신규 파트너
         dependencyYn:
           type: boolean
           description: "파트너 노출 설정 여부(해당 파트너가 몰에 종속적인지 여부, true: 노출안함, false: 노출함)\
-            \ (nullable)"
-          example: false
+            \ (nullable)^|false"
+          nullable: true
         memo:
           type: string
-          description: 전달 메모 (nullable)
-          example: 각 항목들을 정확히 입력해주세요
+          description: 전달 메모 (nullable)^|각 항목들을 정확히 입력해주세요
+          nullable: true
         contractContent:
           type: string
-          description: 입점 계약서 (nullable)
-          example: <p>입점 계약 내용</p>
+          description: 입점 계약서 (nullable)^|<p>입점 계약 내용</p>
+          nullable: true
         adminEmail:
           type: string
-          description: 운영자 이메일
-          example: gildong.hong@nhn.com
-      description: ""
-    configurations-admin-domains1790762806:
-      type: array
-      description: ""
-      items:
-        type: object
-        properties:
-          deviceType:
-            type: string
-            description: 디바이스 타입
-            example: PC
-          mallId:
-            type: string
-            description: 쇼핑몰 ID
-            example: abc
-          domain:
-            type: string
-            description: 대표 도메인
-            example: abc.com
-          mallNo:
-            type: number
-            description: 쇼핑몰 번호
-            example: 1
-          ssl:
-            type: boolean
-            description: 보안서버 사용여부
-            example: true
-    admins-adminNo933950945:
+          description: 운영자 이메일^|gildong.hong@nhn.com
+    admins-adminNo937821276:
+      required:
+      - adminId
+      - adminName
+      - adminNo
+      - adminRole
+      - adminStatus
+      - adminType
+      - departmentName
+      - email
+      - externalAccessEnabled
+      - jobDutyName
+      - jobPositionName
+      - mobileNo
+      - permittedIpAddresses
+      - phoneCertificationYn
+      - phoneNo
       type: object
       properties:
         departmentName:
           type: string
-          description: 부서
-          example: ""
+          description: 부서^|
         expireDateTime:
           type: string
-          description: 만료일 (nullable)
-          example: "null"
+          description: 만료일 (nullable)^|null
+          nullable: true
         adminNo:
           type: number
-          description: 어드민 번호
-          example: 1
+          description: 어드민 번호^|1
         adminType:
           type: string
-          description: 어드민 타입
-          example: SERVICE
+          description: 어드민 타입^|SERVICE
         adminRole:
           type: string
-          description: 어드민 권한
-          example: MASTER
+          description: 어드민 권한^|MASTER
         mobileNo:
           type: string
-          description: 휴대전화번호
-          example: 010-1111-1111
+          description: 휴대전화번호^|010-1111-1111
         jobPositionName:
           type: string
-          description: 직급
-          example: ""
+          description: 직급^|
         phoneNo:
           type: string
-          description: 전화번호
-          example: 010-1111-1111
+          description: 전화번호^|010-1111-1111
         adminName:
           type: string
-          description: 운영자명
-          example: test
+          description: 운영자명^|test
         partnerNo:
           type: number
-          description: 파트너 번호 (nullable)
+          description: 파트너 번호 (nullable)^|null
+          nullable: true
         permittedIpAddresses:
           type: array
-          description: 접속 가능 IP
-          example: "[]"
+          description: "접속 가능 IP^|[]"
           items:
             oneOf:
             - type: object
@@ -3000,854 +3950,37 @@ components:
             - type: number
         phoneCertificationYn:
           type: boolean
-          description: 휴대폰 인증 여부
-          example: false
+          description: 휴대폰 인증 여부^|false
         adminStatus:
           type: string
-          description: 어드민 상태
-          example: ACTIVE
+          description: 어드민 상태^|ACTIVE
         adminId:
           type: string
-          description: 어드민 Id
-          example: test
+          description: 어드민 Id^|test
         serviceNo:
           type: number
-          description: 서비스 번호 (nullable)
-          example: 3
+          description: 서비스 번호 (nullable)^|3
+          nullable: true
         jobDutyName:
           type: string
-          description: 직책
-          example: ""
+          description: 직책^|
         email:
           type: string
-          description: 이메일
-          example: nhn@nhncommerce.com
+          description: 이메일^|nhn@nhncommerce.com
         externalAccessEnabled:
           type: boolean
-          description: 외부접속 가능 여부
-          example: false
-      description: ""
-    malls-1901494364:
-      type: object
-      properties:
-        productDetailUrl:
-          type: object
-          properties:
-            pc:
-              type: string
-              description: PC 상품 상세페이지 URL (nullable)
-              example: pc
-            mobile:
-              type: string
-              description: 모바일 상품 상세페이지 URL (nullable)
-              example: mobile
-          description: ""
-        mallName:
-          type: string
-          description: 몰 이름
-          example: 몰 이름
-        url:
-          type: object
-          properties:
-            pc:
-              type: string
-              description: PC 웹 도메인 (nullable)
-              example: pc
-            android:
-              type: string
-              description: AOS 모바일 앱 정보 (nullable)
-              example: android
-            mobile:
-              type: string
-              description: 모바일 웹 도메인 (nullable)
-              example: mobile
-            ios:
-              type: string
-              description: iOS 모바일 앱 정보 (nullable)
-              example: ios
-          description: ""
-        mallType:
-          type: string
-          description: 몰 타입(deprecated)
-          example: NCP
-      description: ""
-    contracts1337707563:
-      type: object
-      properties:
-        contents:
-          type: array
-          description: 조회 결과
-          items:
-            type: object
-            properties:
-              partnerNo:
-                type: number
-                description: 파트너 번호
-                example: 1
-              commissionRate:
-                type: number
-                description: "수수료율(기본수수료 사용(usesDefaultCommissionRate == true) 시,\
-                  \ pureCommissionRate와 동일 / 미사용 시, 0으로 노출)"
-                example: 0
-              merchandiserNo:
-                type: number
-                description: 담당MD 번호
-                example: 1
-              settlementConfig:
-                type: object
-                properties:
-                  overseasSettlementDayOfWeek:
-                    type: string
-                    description: 해외파트너 주 정산요일 (nullable)
-                    example: MONDAY
-                  domesticProvisionRate:
-                    type: number
-                    description: 국내파트너 지급비율
-                    example: 100
-                  domesticSettlementDay:
-                    type: number
-                    description: 국내파트너 정산예정일 (nullable)
-                    example: 5
-                  domesticSettlementHolidayType:
-                    type: string
-                    description: 국내파트너 휴일 정산타입 (nullable)
-                    example: YESTERDAY
-                    enum:
-                    - "TOMORROW: 익일"
-                    - "YESTERDAY: 전일"
-                  overseasSettlementDay:
-                    type: number
-                    description: 해외파트너 정산예정일 (nullable)
-                    example: 5
-                  overseasSettlementHolidayType:
-                    type: string
-                    description: 해외파트너 휴일 정산타입 (nullable)
-                    example: YESTERDAY
-                    enum:
-                    - "TOMORROW: 익일"
-                    - "YESTERDAY: 전일"
-                  domesticSettlementDayOfWeek:
-                    type: string
-                    description: 국내파트너 주 정산요일 (nullable)
-                    example: FRIDAY
-                  overseasProvisionRate:
-                    type: number
-                    description: 해외파트너 지급비율
-                    example: 100
-                  settlementPeriodType:
-                    type: string
-                    description: 정산유형
-                    example: MONTH
-                    enum:
-                    - "DAY: 일 정산"
-                    - "WEEK: 주 정산"
-                    - "MONTH: 월 정산"
-                description: 정산 설정
-              contractType:
-                type: number
-                description: |-
-                  거래 유형 (- ELECTRONIC: 전자계약
-                  - HANDWRITING: 수기계약) (nullable)
-              contractNo:
-                type: number
-                description: 계약서 번호
-                example: 1
-              additionalInfo:
-                type: string
-                description: 추가 정보(jsonString 형식)  (nullable)
-                example: "{\"key\": \"value\"}"
-              promotionAgreed:
-                type: boolean
-                description: 프로모션 동의 여부 (nullable)
-                example: false
-              memo:
-                type: string
-                description: 전달할 메모 (옵션) (nullable)
-                example: "null"
-              mallNo:
-                type: number
-                description: 쇼핑몰 번호
-                example: 1
-              status:
-                type: string
-                description: |-
-                  계약서 상태 (- WAITING: 거래대기
-                  - INVESTIGATION: 검토중
-                  - ACTIVE: 거래중
-                  - SUSPEND: 일시중지
-                example: ACTIVE
-        totalCount:
-          type: number
-          description: 전체 조회건수
-      description: ""
-    partners-temp970273924:
+          description: 외부접속 가능 여부^|false
+    malls-shopby-partner1477777768:
+      required:
+      - partnerName
+      - partnerNo
       type: object
       properties:
         partnerNo:
           type: number
-          description: 생성된 파트너 번호
-          example: 1
-      description: ""
-    contracts-partnerNo1004672849:
+          description: 파트너 번호^|101
+        partnerName:
+          type: string
+          description: 파트너 이름^|쇼핑몰 자체 상품
+    malls-configurations-sitemap486549215:
       type: object
-      properties:
-        commissionRate:
-          type: number
-          description: "수수료율 ( null일 시, 변경 없음 ) (nullable)"
-          example: 10
-        merchandiserNo:
-          type: number
-          description: 신규 거래 진행 쇼핑몰 MD 의 운영자 번호
-          example: 10
-        settlementConfig:
-          type: object
-          properties:
-            overseasSettlementDayOfWeek:
-              type: string
-              description: 해외파트너 주 정산요일 (nullable)
-              example: MONDAY
-            domesticSettlementDay:
-              type: number
-              description: 국내파트너 정산예정일 (nullable)
-              example: 5
-            domesticSettlementHolidayType:
-              type: string
-              description: 국내파트너 휴일 정산타입 (nullable)
-              example: YESTERDAY
-              enum:
-              - "TOMORROW: 익일"
-              - "YESTERDAY: 전일"
-            overseasSettlementDay:
-              type: number
-              description: 해외파트너 정산예정일 (nullable)
-              example: 5
-            overseasSettlementHolidayType:
-              type: string
-              description: 해외파트너 휴일 정산타입 (nullable)
-              example: YESTERDAY
-              enum:
-              - "TOMORROW: 익일"
-              - "YESTERDAY: 전일"
-            domesticSettlementDayOfWeek:
-              type: string
-              description: 국내파트너 주 정산요일 (nullable)
-              example: FRIDAY
-            settlementPeriodType:
-              type: string
-              description: 정산유형
-              example: MONTH
-              enum:
-              - "DAY: 일 정산"
-              - "WEEK: 주 정산"
-              - "MONTH: 월 정산"
-          description: 정산 설정
-        contractType:
-          type: string
-          description: "계약 유형 - (ELECTRONIC: 전자계약, HANDWRITING: 수기계약) (nullable)"
-          example: "null"
-        additionalInfo:
-          type: string
-          description: 추가 정보(jsonString 형식) (nullable)
-          example: "{\"key\": \"value\"}"
-        memo:
-          type: string
-          description: 전달 메모 (nullable)
-          example: "null"
-        contractContent:
-          type: string
-          description: 입점 계약서 (nullable)
-          example: <p>입점계약서</p>
-      description: ""
-    contracts-1430861437:
-      type: object
-      properties:
-        partnerNo:
-          type: number
-          description: 파트너 번호
-          example: 5
-        commissionRate:
-          type: number
-          description: 수수료율
-          example: 10
-        merchandiserNo:
-          type: number
-          description: 신규 거래 진행 쇼핑몰 MD 의 운영자 번호 - null인 경우 해당 몰의 대표 운영자로 지정 (nullable)
-          example: 10
-        settlementConfig:
-          type: object
-          properties:
-            overseasSettlementDayOfWeek:
-              type: string
-              description: 해외파트너 주 정산요일 (nullable)
-              example: MONDAY
-            domesticSettlementDay:
-              type: number
-              description: 국내파트너 정산예정일 (nullable)
-              example: 5
-            domesticSettlementHolidayType:
-              type: string
-              description: 국내파트너 휴일 정산타입 (nullable)
-              example: YESTERDAY
-              enum:
-              - "TOMORROW: 익일"
-              - "YESTERDAY: 전일"
-            overseasSettlementDay:
-              type: number
-              description: 해외파트너 정산예정일 (nullable)
-              example: 5
-            overseasSettlementHolidayType:
-              type: string
-              description: 해외파트너 휴일 정산타입 (nullable)
-              example: YESTERDAY
-              enum:
-              - "TOMORROW: 익일"
-              - "YESTERDAY: 전일"
-            domesticSettlementDayOfWeek:
-              type: string
-              description: 국내파트너 주 정산요일 (nullable)
-              example: FRIDAY
-            settlementPeriodType:
-              type: string
-              description: 정산유형
-              example: MONTH
-              enum:
-              - "DAY: 일 정산"
-              - "WEEK: 주 정산"
-              - "MONTH: 월 정산"
-          description: 정산 설정
-        contractType:
-          type: string
-          description: "계약 유형 - (ELECTRONIC: 전자계약, HANDWRITING: 수기계약) (nullable)"
-          example: "null"
-        additionalInfo:
-          type: string
-          description: 추가 정보(jsonString 형식) (nullable)
-          example: "{\"key\": \"value\"}"
-        memo:
-          type: string
-          description: 전달 메모 (nullable)
-          example: "null"
-        contractContent:
-          type: string
-          description: 입점 계약서 (nullable)
-          example: <p>입점계약서</p>
-      description: ""
-    partners-partnerNo370412418:
-      type: object
-      properties:
-        csManager:
-          type: object
-          properties:
-            operationInfo:
-              type: string
-              description: "파트너 CS 운영시간(제약조건 - 최대길이: 255) (nullable)"
-              example: 평일 10:00 ~ 19:00
-            name:
-              type: string
-              description: "파트너 CS 담당자명(제약조건 - 최대길이: 30) (nullable)"
-              example: 홍길동
-            email:
-              type: string
-              description: 파트너 CS 담당자 email (nullable)
-              example: nhn@nhn.com
-            phoneNo:
-              type: string
-              description: 파트너 CS 담당자 전화번호 (nullable)
-              example: 1800-3859
-          description: "고객 CS 운영자 정보 (nullable)^|CsManagerUpdateRequest(name=홍길동,\
-            \ phoneNo=1800-3859, email=nhn@nhn.com, operationInfo=평일 10:00 ~ 19:00)"
-        manager:
-          type: object
-          properties:
-            jobDuty:
-              type: string
-              description: "담당자 직책(제약조건 - 최대길이: 50) (nullable)"
-              example: 매니저
-            name:
-              type: string
-              description: "담당자 이름(제약조건 - 최대길이: 30) (nullable)"
-              example: 최매니저
-            department:
-              type: string
-              description: "담당자 부서(제약조건 - 최대길이: 50) (nullable)"
-              example: 전자판매A
-            email:
-              type: string
-              description: 담당자 이메일 (nullable)
-              example: ""
-            phoneNo:
-              type: string
-              description: 담당자 전화번호 (nullable)
-              example: 010-1111-1111
-            jobPosition:
-              type: string
-              description: "담당자 직급(제약조건 - 최대길이: 50) (nullable)"
-              example: 대리
-          description: "담당자 정보 (nullable)^|ManagerUpdateRequest(name=최매니저, jobDuty=매\
-            니저, jobPosition=대리, department=전자판매A, phoneNo=010-1111-1111, email=)"
-        business:
-          type: object
-          properties:
-            condition:
-              type: string
-              description: "업태(제약조건 - 최대길이: 50) (nullable)"
-              example: 업태
-            registrationNo:
-              type: string
-              description: "사업자 등록번호(제약조건 - 최대길이: 30) (nullable)"
-              example: "1234567890"
-            type:
-              type: string
-              description: "업종(제약조건 - 최대길이: 50) (nullable)"
-              example: 업종
-            onlineMarketingDeclarationNo:
-              type: string
-              description: "통신판매 신고번호(제약조건 - 최대길이: 50) (nullable)"
-              example: "111"
-          description: "사업자 정보 (nullable)^|BusinessUpdateRequest(registrationNo=1234567890,\
-            \ condition=업태, type=업종, onlineMarketingDeclarationNo=111)"
-        permittedIpAddress:
-          type: string
-          description: 접속 허용 IP 주소 (nullable)
-          example: ""
-        privacyManager:
-          type: object
-          properties:
-            name:
-              type: string
-              description: "개인정보 관리 담당자명(제약조건 - 최대길이: 45) (nullable)"
-              example: 개인정보책임자
-            phoneNo:
-              type: string
-              description: 개인정보 관리 담당자 전화번호 (nullable)
-              example: "01012341234"
-          description: "개인정보 관리 책임자 정보 (nullable)^|PrivacyManagerUpdateRequest(name=개\
-            인정보책임자, phoneNo=01012341234)"
-        sellerTaxationType:
-          type: string
-          description: 과세 형태 (nullable)
-          example: NORMAL
-          enum:
-          - "NORMAL: 일반과세자"
-          - "SIMPLE: 간이과세자"
-          - "VAT_FREE: 부가세 면세사업자"
-          - "CORPORATION: 법인사업자"
-          - "FREE_CORPORATION: 면세법인사업자"
-          - "ETC: 기타"
-        companyName:
-          type: string
-          description: "회사명(제약조건 - 최대길이: 45) (nullable)"
-          example: test-company
-        settlementManager:
-          type: object
-          properties:
-            name:
-              type: string
-              description: "정산담당자 이름(제약조건 - 최대길이: 50) (nullable)"
-              example: 정산담당자
-            email:
-              type: string
-              description: 정산담당자 이메일 (nullable)
-              example: abcd@gmail.com
-            phoneNo:
-              type: string
-              description: 정산담당자 전화번호 (nullable)
-              example: "01012341234"
-          description: "정산 담당자 정보 (nullable)^|SettlementManagerUpdateRequest(name=정\
-            산담당자, phoneNo=01012341234, email=abcd@gmail.com)"
-        office:
-          type: object
-          properties:
-            zipCode:
-              type: string
-              description: 우편번호 (nullable)
-              example: "12345"
-            address:
-              type: string
-              description: 도로명주소 (nullable)
-              example: 서울시 구로구 디지털로 26길
-            jibunDetail:
-              type: string
-              description: 지번주소 상세 (nullable)
-              example: 도로명 주소 상세
-            detailAddress:
-              type: string
-              description: 도로명주소 상세 (nullable)
-              example: "72"
-            jibun:
-              type: string
-              description: 지번주소 (nullable)
-              example: 도로명 주소
-          description: "사무실 주소 정보 (nullable)^|PartnerAddressUpdateRequest(zipCode=12345,\
-            \ address=서울시 구로구 디지털로 26길, detailAddress=72, jibun=도로명 주소, jibunDetail=도\
-            로명 주소 상세)"
-        sampleUrl:
-          type: string
-          description: 샘플 URL (nullable)
-          example: sampleUrl
-        faxNo:
-          type: string
-          description: "팩스 번호(제약조건 -최대길이: 50 ) (nullable)"
-          example: "01234567890"
-        tradeBank:
-          type: object
-          properties:
-            depositorName:
-              type: string
-              description: "예금주 명(제약조건 - 최대길이: 50) (nullable)"
-              example: 홍길동
-            bank:
-              type: string
-              description: 은행코드 (nullable)
-              example: KB
-              enum:
-              - "ANONYMOUS: 미확인은행"
-              - "KDB: 산업은행"
-              - "IBK: 기업은행"
-              - "KB: 국민은행"
-              - "KEB: 외환은행"
-              - "SUHYUP: 수협"
-              - "SUHYUP_LOCAL_BANK: 수협중앙회"
-              - "KEXIM: 수출입은행"
-              - "NH: NH농협은행"
-              - "NHLOCAL: 지역농축협"
-              - "WOORI: 우리은행"
-              - "SC: SC제일은행"
-              - "CITY: 한국씨티은행"
-              - "DAEGU: 대구은행"
-              - "PUSAN: 부산은행"
-              - "GWANGJU: 광주은행"
-              - "JEJU: 제주은행"
-              - "JEONBUK: 전북은행"
-              - "GYEONGNAM: 경남은행"
-              - "KFCC: 새마을금고"
-              - "CU: 신협"
-              - "SANGHO: 상호저축은행"
-              - "HSBC: HSBC은행"
-              - "DEUTSCHE: 도이치은행"
-              - "NFCF: 산림조합중앙회"
-              - "EPOST: 우체국"
-              - "KEBHANA: KEB하나은행"
-              - "SHINHAN: 신한은행"
-              - "KBANK: 케이뱅크"
-              - "KAKAO: 카카오뱅크"
-              - "TOSS: 토스뱅크"
-              - "YUANTA: 유안타증권"
-              - "KBSEC: KB증권"
-              - "MIRAE: 미래에셋증권"
-              - "MIRAEDAEWOO: 미래에셋대우증권"
-              - "SAMSUNG: 삼성증권"
-              - "HANKOOK: 한국투자증권"
-              - "NH_INVEST: NH투자증권"
-              - "KYOBO: 교보증권"
-              - "HI_INVEST: 하이투자증권"
-              - "HMC_INVEST: HMC투자증권"
-              - "KIWOOM: 키움증권"
-              - "EBEST: 이베스트투자증권"
-              - "SK: SK증권"
-              - "DAISHIN: 대신증권"
-              - "SOLOMON_INVEST: 솔로몬증권"
-              - "HANHWA: 한화투자증권"
-              - "HANA_INVEST: 하나금융투자"
-              - "SHINHAN_INVEST: 신한금융투자"
-              - "DONGBU: DB금융투자"
-              - "EUGENE_INVEST: 유진투자증권"
-              - "MERITZ_COMPREHENSIVE: 메리츠종합금융증권"
-              - "BOOKOOK: 부국증권"
-              - "SHINYOUNG: 신영증권"
-              - "CAPE: 케이프투자증권"
-              - "MIZUHO: 미즈호은행"
-              - "UFJ: UFJ은행"
-              - "SMBC: 미쓰이스미토모은행"
-              - "RESONA: 리소나은행"
-            bankName:
-              type: string
-              description: "은행명(제약조건 - 최대길이: 50) (nullable)"
-              example: 국민은행
-            account:
-              type: string
-              description: "계좌번호(제약조건 - 최대길이: 100) (nullable)"
-              example: "12341234"
-          description: "계좌정보 (nullable)^|BankUpdateRequest(bank=KB, bankName=국민은행\
-            , account=12341234, depositorName=홍길동)"
-        representative:
-          type: object
-          properties:
-            name:
-              type: string
-              description: "대표자 이름(제약조건 - 최대길이: 50) (nullable)"
-              example: 대표자이름
-            email:
-              type: string
-              description: 대표자 이메일 (nullable)
-              example: abcd@gmail.com
-            phoneNo:
-              type: string
-              description: 대표자 전화번호 (nullable)
-              example: "01012341234"
-          description: "대표자 정보 (nullable)^|RepresentativeUpdateRequest(name=대표자이름\
-            , phoneNo=01012341234, email=abcd@gmail.com)"
-      description: ""
-    operation-groups125425807:
-      type: object
-      properties:
-        contents:
-          type: array
-          description: 조회 결과
-          items:
-            type: object
-            properties:
-              operationGroupNo:
-                type: number
-                description: 운영그룹 번호
-                example: 1
-              auditTypes:
-                type: array
-                description: 심사 항목
-                example: "[SALE_METHOD_TYPE]"
-                items:
-                  oneOf:
-                  - type: object
-                  - type: boolean
-                  - type: string
-                  - type: number
-              defaultConfig:
-                type: object
-                properties:
-                  salesCommission:
-                    type: object
-                    properties:
-                      type:
-                        type: string
-                        description: 판매 수수료 타입
-                        example: PRODUCT
-                      isFixed:
-                        type: boolean
-                        description: 판매 수수료 고정 여부
-                    description: 판매수수료
-                  shippingArea:
-                    type: object
-                    properties:
-                      type:
-                        type: string
-                        description: 배송구분 타입
-                        example: PARTNER_SHIPPING_AREA
-                      isFixed:
-                        type: boolean
-                        description: 배송구분 고정 여부
-                    description: 배송구분
-                description: 기본값 지정
-              creatorName:
-                type: string
-                description: 등록자
-                example: 생성자
-              name:
-                type: string
-                description: 운영그룹 명
-                example: 운영그룹 명
-              createdDateTime:
-                type: string
-                description: 등록일시
-                example: 2026-06-10 05:05:52
-              description:
-                type: string
-                description: 운영그룹 설명
-                example: 운영그룹 명
-              modifiedDateTime:
-                type: string
-                description: 최종 수정일자 (nullable)
-                example: "null"
-              auditStep:
-                type: string
-                description: 심사 절차
-                example: ALWAYS
-              modifierName:
-                type: string
-                description: 최종 수정자 (nullable)
-                example: "null"
-              authorities:
-                type: array
-                description: "권한 정보^|[OperationGroupPartnerAuthorityValue(authorityGroupType=PRODUCT_MANAGEMENT,\
-                  \ authorityTypes=[REGISTER_PRODUCT])]"
-                items:
-                  type: object
-                  properties:
-                    authorityTypes:
-                      type: array
-                      description: 권한타입 목록
-                      example: "[REGISTER_PRODUCT]"
-                      items:
-                        oneOf:
-                        - type: object
-                        - type: boolean
-                        - type: string
-                        - type: number
-                    authorityGroupType:
-                      type: string
-                      description: 권한그룹 타입
-                      example: PRODUCT_MANAGEMENT
-        totalCount:
-          type: number
-          description: 전체 조회건수
-      description: ""
-    contracts-partnerNo981751615:
-      type: object
-      properties:
-        startedDateTime:
-          type: string
-          description: 거래일시 (nullable)
-          example: 2023-12-11 18:25:34
-        commissionRate:
-          type: number
-          description: 수수료율
-          example: 1.100000000000000088817841970012523233890533447265625
-        merchandiserNo:
-          type: number
-          description: 담당MD 번호
-          example: 1
-        contractStatus:
-          type: string
-          description: 거래 상태
-          example: ACTIVE
-        contractType:
-          type: string
-          description: 거래 유형 (nullable)
-          example: ELECTRONIC
-        contractNo:
-          type: number
-          description: 계약번호
-          example: 1
-        promotionAgreed:
-          type: boolean
-          description: 프로모션 동의 여부
-          example: true
-        createdDateTime:
-          type: string
-          description: 생성일시
-          example: 2023-12-11 17:46:57
-        externalApiKey:
-          type: string
-          description: 쇼핑몰 외부 연동 키
-          example: key
-        partnerNo:
-          type: number
-          description: 파트너 번호
-          example: 1
-        settlementConfig:
-          type: object
-          properties:
-            overseasSettlementDayOfWeek:
-              type: string
-              description: 해외파트너 주 정산요일 (nullable)
-              example: MONDAY
-            domesticProvisionRate:
-              type: number
-              description: 국내파트너 지급비율
-              example: 100
-            domesticSettlementDay:
-              type: number
-              description: 국내파트너 정산예정일 (nullable)
-              example: 5
-            domesticSettlementHolidayType:
-              type: string
-              description: 국내파트너 휴일 정산타입 (nullable)
-              example: YESTERDAY
-              enum:
-              - "TOMORROW: 익일"
-              - "YESTERDAY: 전일"
-            overseasSettlementDay:
-              type: number
-              description: 해외파트너 정산예정일 (nullable)
-              example: 5
-            overseasSettlementHolidayType:
-              type: string
-              description: 해외파트너 휴일 정산타입 (nullable)
-              example: YESTERDAY
-              enum:
-              - "TOMORROW: 익일"
-              - "YESTERDAY: 전일"
-            domesticSettlementDayOfWeek:
-              type: string
-              description: 국내파트너 주 정산요일 (nullable)
-              example: FRIDAY
-            overseasProvisionRate:
-              type: number
-              description: 해외파트너 지급비율
-              example: 100
-            settlementPeriodType:
-              type: string
-              description: 정산유형
-              example: MONTH
-              enum:
-              - "DAY: 일 정산"
-              - "WEEK: 주 정산"
-              - "MONTH: 월 정산"
-          description: 정산 설정
-        entryContracts:
-          type: array
-          description: ""
-          items:
-            type: object
-            properties:
-              agreedDateTime:
-                type: string
-                description: 동의일시 (nullable)
-                example: 2023-12-11 19:04:22
-              changeReason:
-                type: string
-                description: 입점계액서 변경 사유
-                example: ""
-              contents:
-                type: string
-                description: 입점계약서 내용
-                example: <p>입점계약서</p>
-              createdDateTime:
-                type: string
-                description: 생성일시
-                example: 2023-12-11 17:46:57
-              agreed:
-                type: boolean
-                description: 입점계약서 동의 여부
-                example: true
-        mallNo:
-          type: number
-          description: 쇼핑몰 번호
-          example: 1
-      description: ""
-    currencies-currencyCode-1479264625:
-      type: object
-      properties:
-        exchangeRate:
-          type: number
-          description: 비율
-          example: 1.3560000000000000941469124882132746279239654541015625
-      description: ""
-    contracts-925074272:
-      type: object
-      properties:
-        contractNos:
-          type: array
-          description: 계약서 번호 목록
-          example: "[1, 2, 3]"
-          items:
-            type: number
-        status:
-          type: string
-          description: "변경할 상태 - (APPROVAL: 계약 동의, DISAPPROVAL: 계약 반려, SUSPEND: 계약\
-            \ 일시정지, UNSUSPEND: 계약 일시정지 해제)"
-          example: APPROVAL
-      description: ""
-    currencies495944049:
-      type: array
-      description: ""
-      items:
-        type: object
-        properties:
-          exchangeTo:
-            type: string
-            description: "통화 - cny, usd, jpy, krw"
-            example: KRW
-          exchangeRate:
-            type: number
-            description: 비율
-            example: 1

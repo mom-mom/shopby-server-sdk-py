@@ -4,6 +4,7 @@ from shopby_sdk.clients.order.models.base import (
     # Enum types
     ClaimStatusType,
     ClaimType,
+    CouponSubType,
     DeliveryCompanyType,
     OrderRequestType,
     OrderStatusType,
@@ -17,6 +18,7 @@ from shopby_sdk.clients.order.models.base import (
     BankInfo,
     CardInfo,
     ComplexPayInfo,
+    EasyPayInfo,
     ExternalPayInfo,
     MobileInfo,
     NaverPayInfo,
@@ -49,6 +51,7 @@ from shopby_sdk.clients.order.models.list import (
     OrderSheetInfo,
     OrdersResponse,
     PayProduct,
+    RecurringPaymentDelivery,
 )
 from shopby_sdk.clients.order.models.extra import (
     # Enum types
@@ -150,6 +153,7 @@ __all__ = [
     "PlatformType",
     "ClaimStatusType",
     "ClaimType",
+    "CouponSubType",
     # Common models
     "Balance",
     "BankInfo",
@@ -159,6 +163,7 @@ __all__ = [
     "ComplexPayInfo",
     "MobileInfo",
     "PaymentInfo",
+    "EasyPayInfo",
     "UserInput",
     "SetOption",
     "ExternalPayInfo",
@@ -171,6 +176,7 @@ __all__ = [
     "MemberGroupInfo",
     "OrderSheetInfo",
     "PayProduct",
+    "RecurringPaymentDelivery",
     "ApplyCoupon",
     "ApplyCouponProduct",
     "CartCouponUseKey",

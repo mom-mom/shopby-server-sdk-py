@@ -16,12 +16,13 @@ from pydantic import Field
 
 from shopby_sdk.base.dto import BaseDto
 from shopby_sdk.base.kst import KstDatetime
+from shopby_sdk.base.open_enum import UnknownEnumValue
 
 # ---------------------------------------------------------------------------
 # Literal 타입 별칭 (enum)
 # ---------------------------------------------------------------------------
 
-DeviceType = Literal["PC", "MOBILE"]
+DeviceType = Literal["PC", "MOBILE"] | UnknownEnumValue
 """디바이스 타입"""
 
 ScriptType = Literal[

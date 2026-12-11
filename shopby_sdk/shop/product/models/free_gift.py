@@ -8,9 +8,10 @@ from typing import Literal
 
 from shopby_sdk.base.dto import BaseDto
 from shopby_sdk.base.kst import KstDatetime
+from shopby_sdk.base.open_enum import UnknownEnumValue
 
-FreeGiftLimitedMemberType = Literal["ALL", "MEMBER", "TARGET"]
-FreeGiftOptionCountType = Literal["ALL", "SELECT"]
+FreeGiftLimitedMemberType = Literal["ALL", "MEMBER", "TARGET"] | UnknownEnumValue
+FreeGiftOptionCountType = Literal["ALL", "SELECT"] | UnknownEnumValue
 
 
 class FreeGiftItem(BaseDto):
